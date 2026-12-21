@@ -1220,6 +1220,16 @@ ol.cs li.ok{opacity:.72}ol.cs li.ok b{text-decoration:line-through}
 ol.cs p{margin:8px 0 0 58px;font-size:14px;line-height:1.45;color:var(--muted)}
 .cs-l{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 58px}
 @media(max-width:420px){ol.cs p,.cs-l{margin-left:0}}
+@media (max-width:560px){.hero .ctas{grid-template-columns:1fr 1fr}.hero .ctas .btn:nth-child(3){grid-column:1/-1}}
+.hero .ctas .btn{white-space:normal;line-height:1.15;overflow-wrap:anywhere;min-width:0}
+.mc-odo{position:relative;display:flex;align-items:flex-end;gap:8px;margin:8px 0 4px;padding:14px 16px 12px;border-radius:16px;background:radial-gradient(120% 140% at 50% 0%,#13232a 0%,#05090b 70%);box-shadow:inset 0 0 0 1px rgba(0,188,212,.25),inset 0 -12px 30px rgba(0,188,212,.08),0 8px 24px rgba(0,0,0,.25);overflow:hidden;width:100%;max-width:340px}
+.mc-odo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
+.mc-odo-g{display:flex;gap:4px}
+.mc-odo-g i{font-style:normal;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;font-size:clamp(26px,8.5vw,38px);line-height:1;color:#7df3ff;text-shadow:0 0 10px rgba(0,188,212,.75),0 0 22px rgba(0,188,212,.35);background:linear-gradient(#0c1519,#0a1013);border-radius:6px;padding:6px 4px;min-width:1.05ch;text-align:center;font-variant-numeric:tabular-nums;transition:color .2s}
+.mc-odo-g i.z{color:rgba(125,243,255,.22);text-shadow:none}
+.mc-odo-u{font:700 13px/1 Ubuntu,system-ui,sans-serif;color:#FF5722;letter-spacing:.12em;padding-bottom:6px}
+.mc-odo-t{position:absolute;top:6px;right:12px;font:600 9px/1 Ubuntu,system-ui,sans-serif;letter-spacing:.2em;color:rgba(125,243,255,.45)}
+@media (prefers-reduced-motion:reduce){.mc-odo-g i{transition:none}}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -6387,7 +6397,7 @@ function mcTela(c){
    <div class="mc-id"><span class="mc-kick">${esc(c.marca)} · ${esc(String(c.ano))} · ${esc(MCALC.tipoNome(c))}</span><h1>${esc(c.modelo)}</h1>${c.versao?`<p class="mc-sm mut">${esc(c.versao)}</p>`:''}<button class="mc-lk" data-h="mcEditar">Editar dados</button></div>
   </section>
   <div class="mc-stats">
-   <div class="mc-stat"><span class="mc-l">Quilometragem ${mcQ('s-km','quilometragem')}</span><b class="mc-n">${mcN(c.km_atual)}<small> km</small></b><span class="mc-u">${km?`~${mcN(km.kmMes)} km por mês`:'Atualize para estimar o uso'}</span>${mcQn('s-km')}
+   <div class="mc-stat"><span class="mc-l">Quilometragem ${mcQ('s-km','quilometragem')}</span>${mcOdo(c.km_atual)}<span class="mc-u">${km?`~${mcN(km.kmMes)} km por mês`:'Atualize para estimar o uso'}</span>${mcQn('s-km')}
     <form id="mc-kmform" class="mc-kmf" novalidate><span class="stp">${kmBtn(-100,'−','Diminuir 100 km')}<input class="field" id="mc-kmnovo" inputmode="numeric" maxlength="9" placeholder="${esc(mcN(c.km_atual))}" aria-label="Nova quilometragem" autocomplete="off">${kmBtn(100,'+','Aumentar 100 km')}</span><button class="btn btn-go btn-sm" type="submit">Atualizar</button></form>
     <span class="mc-chips">${kmBtn(500,'+500','Somar 500 km')}${kmBtn(1000,'+1.000','Somar 1.000 km')}${kmBtn(5000,'+5.000','Somar 5.000 km')}</span>
     ${MC.kmMsg?`<p class="notice" role="alert">${esc(MC.kmMsg)}</p>`:''}</div>
@@ -6501,6 +6511,9 @@ SCREENS.meucarro=function(){
    ${MC.erro?`<p class="notice" role="alert">${esc(MC.erro)}</p>`:''}<button class="btn btn-go" data-h="mcNovo">Cadastrar meu carro</button></section></main>`;
   return top+`<main class="wrap wide mc">${MC.erro?`<p class="notice" role="alert">${esc(MC.erro)}</p>`:''}${mcTela(c)}</main>`;
 };
+
+function mcOdo(km){const d=String(Math.max(0,Math.round(+km||0))).padStart(6,'0').split('');return `<div class="mc-odo" role="img" aria-label="${mcN(km)} quilômetros"><span class="mc-odo-g" aria-hidden="true">${d.map((x,i)=>`<i class="${i<d.length-String(Math.round(+km||0)).length?'z':''}">${x}</i>`).join('')}</span><span class="mc-odo-u" aria-hidden="true">KM</span><span class="mc-odo-t" aria-hidden="true">ODÔMETRO</span></div>`}
+if(typeof document!=='undefined')document.addEventListener('input',e=>{if(e.target&&e.target.id==='mc-kmnovo'){const v=parseInt(String(e.target.value).replace(/\D/g,''),10);const o=document.querySelector('.mc-odo');if(o&&v>=0&&v<=2e6)o.outerHTML=mcOdo(v)}});
 
 /* ===================== PAINEL DO ADMINISTRADOR ===================== */
 const AD={pend:null,nov:[],vagas:null,dens:[],erro:''};
