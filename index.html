@@ -1295,6 +1295,25 @@ h1 .selo-v svg{width:22px;height:22px}h1 .selo-pm{font-size:12px}
 .dq-c b{font:700 15px/1.2 Ubuntu,system-ui,sans-serif;color:#fff}
 .dq-d{font-size:12.5px;line-height:1.35;color:#9fbfc6}
 .dq-c i{position:absolute;right:12px;top:12px;font-style:normal;color:#FF5722;font-size:20px}
+.podio{display:grid;gap:10px;margin-top:12px}
+.pd{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"m t v" "m s v" "m d d";align-items:center;gap:2px 12px;text-align:left;width:100%;padding:14px 16px;border:0;border-radius:18px;cursor:pointer;color:#e9fbff;background:radial-gradient(130% 150% at 0% 0%,#13232a,#05090b 72%);box-shadow:inset 0 0 0 1px rgba(0,188,212,.2);transition:transform .15s,box-shadow .2s;animation:pdIn .5s both}
+.pd2{animation-delay:.08s}.pd3{animation-delay:.16s}
+@keyframes pdIn{from{opacity:0;transform:translateY(10px)}}
+.pd:hover{box-shadow:inset 0 0 0 1px rgba(0,188,212,.55),0 0 18px rgba(0,188,212,.18)}.pd:active{transform:scale(.98)}
+.pd1{background:radial-gradient(110% 120% at 100% 0%,rgba(255,87,34,.25),transparent 55%),radial-gradient(130% 150% at 0% 0%,#13232a,#05090b 72%);box-shadow:inset 0 0 0 1px rgba(255,87,34,.45)}
+.pd-m{grid-area:m;font-size:30px;line-height:1}
+.pd-s{display:none}
+.pd-t{grid-area:t;font:700 17px/1.2 Ubuntu,system-ui,sans-serif;color:#fff;min-width:0}
+.pd-sub{grid-area:s;font-size:12.5px;color:#8fb3ba;min-width:0}
+.pd-v{grid-area:v;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;font-size:18px;color:#7df3ff;text-shadow:0 0 10px rgba(0,188,212,.5);text-align:right}
+.pd-v small{display:block;font:500 10px/1.2 Ubuntu,system-ui,sans-serif;color:#8fb3ba;text-shadow:none}
+.pd-d{grid-area:d;display:inline-block;justify-self:start;margin-top:6px;margin-right:6px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;color:#cfe9ee;background:rgba(125,243,255,.08)}
+.pd-d+.pd-d{grid-area:auto;grid-column:2/4}
+@media (prefers-reduced-motion:reduce){.pd{animation:none}}
+.seg-tabs{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap!important}.seg-tabs::-webkit-scrollbar{display:none}.seg-tabs button{white-space:nowrap;flex:none}
+.tf-oculto{display:none!important}
+.tf-mais{grid-column:1/-1;justify-self:start;margin:4px 0;padding:10px 16px;border-radius:999px;border:1px solid rgba(0,188,212,.4);background:transparent;color:inherit;font:700 14px/1 Ubuntu,system-ui,sans-serif;cursor:pointer}
+.tf-mais span{color:#00BCD4;margin-left:4px}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -4043,11 +4062,13 @@ const HM={tab:'vendas'};
 const GAUGE='<svg class="gauge" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 9" opacity=".7"/><path d="M34 160A96 96 0 1 1 186 160" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M150 36A96 96 0 0 1 186 160" fill="none" stroke="var(--faixa)" stroke-width="5" stroke-linecap="round"/><g class="needle"><path d="M110 110L110 38" stroke="var(--faixa)" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="110" r="8" fill="var(--faixa)"/></g></svg>';
 const vendaLinha=(x,i,mx)=>`<li class="rv"><span class="pos p${Math.min(i+1,4)}">${i+1}</span>${silhouette(SILBODY[x.m.seg]||'hatch',{cor:'var(--faixa)',cls:'mini'})}<span class="nm"><b>${esc(x.m.modelo)}</b><span class="mut">${esc(x.m.marca)}</span></span><span class="bar"><i style="--w:${(x.cur/mx*100).toFixed(1)}%"></i></span><span class="vl" data-n="${x.cur}">${fmtN(x.cur)}</span></li>`;
 function painelRank(){
-  let rows=[],rot='',kind='vendas';
-  if(HM.tab==='vendas'){const r=vendasConsulta({per:ULT,grupo:'A'}),l=r.l.slice(0,10),mx=l[0]?l[0].cur:1;rows=l.map((x,i)=>vendaLinha(x,i,mx));rot=`Automóveis, ${mesNome(ULT)}. Fonte: Fenabrave.`}
-  else if(HM.tab==='econ'){const l=rankingCat('econ',{n:10})||[],mx=l[0]?l[0].v:1;rows=l.map((x,i)=>rkLinha(x,i,x.v/mx*100));rot='Consumo no ciclo combinado. Fonte: Inmetro.';kind='econ'}
-  else{const l=rankingCat('efic',{n:10})||[],b=l[0]?l[0].v:1;rows=l.map((x,i)=>rkLinha(x,i,b/x.v*100));rot='Elétricos que gastam menos energia. Fonte: Inmetro.';kind='efic'}
-  return `<ol class="rk big">${rows.slice(0,3).join('')}</ol>${xp('rank','<ol class="rk big">'+rows.slice(3).join('')+'</ol>')}<div class="xrow">${xpBtn('rank','Ver os 10 primeiros')}<button class="lk" data-h="rkIr" data-id="${kind}">Abrir ranking →</button></div><p class="mut rk-src">${rot}</p>`;
+  let it=[],rot='',kind='vendas';const md=['🥇','🥈','🥉'];
+  if(HM.tab==='vendas'){const r=vendasConsulta({per:ULT,grupo:'A'}),l=r.l.slice(0,3);it=l.map(x=>({sil:silhouette(SILBODY[x.m.seg]||'hatch',{cor:'#7df3ff',cls:'mini'}),t:x.m.modelo,s:x.m.marca,v:fmtN(x.cur),u:'emplacados',d:[x.var!=null?`${x.var>=0?'▲':'▼'} ${Math.abs(x.var).toFixed(1).replace('.',',')}% no mês`:'',x.dpct!=null?`${Math.round(x.dpct)}% venda direta`:''].filter(Boolean)}));rot=`Automóveis, ${mesNome(ULT)}. Fonte: Fenabrave.`}
+  else if(HM.tab==='alta'){const r=vendasConsulta({per:ULT,grupo:'A'}),l=r.l.filter(x=>x.var!=null&&x.ant>=1000).sort((a,b)=>b.var-a.var).slice(0,3);it=l.map(x=>({sil:'',t:x.m.modelo,s:x.m.marca,v:'▲ '+x.var.toFixed(0)+'%',u:'no mês',d:[fmtN(x.cur)+' emplacados',fmtN(x.ant)+' no mês anterior']}));rot=`Quem mais cresceu em ${mesNome(ULT)} (mínimo de 1.000 no mês anterior). Fonte: Fenabrave.`}
+  else if(HM.tab==='custokm'){const uf=(PM.me&&PM.me.uf)||'GO',l=rankCustoKm({uf}).l.slice(0,3);it=l.map(x=>({sil:'',t:tituloCarro(x.r),s:tipoRot(x.r)||'',v:'R$ '+x.c.rkm.toFixed(2).replace('.',','),u:'por km',d:[({energia:'Recarga em casa',gasolina:'Com gasolina',etanol:'Com etanol',diesel:'Com diesel'})[x.c.fonte]||'',x.r.cat||''].filter(Boolean)}));rot=`Com os preços de combustível e energia de ${uf}. Fontes: ANP, ANEEL e Inmetro.`;kind='custokm'}
+  else if(HM.tab==='econ'){const l=(rankingCat('econ',{n:3})||[]);it=l.map(x=>{const c=typeof custoKmCarro==='function'?custoKmCarro(x.r,precosUF((PM.me&&PM.me.uf)||'GO')):null;return {sil:silDeCat(x.r,'mini'),t:tituloCarro(x.r),s:[tipoRot(x.r),subCarro(x.r)].filter(Boolean).join(' · '),v:x.txt,u:'',d:[c?`R$ ${c.rkm.toFixed(2).replace('.',',')} por km`:'',x.r.cat||''].filter(Boolean)}});rot='Consumo no ciclo combinado. Fonte: Inmetro.';kind='econ'}
+  else{const l=(rankingCat('efic',{n:3})||[]);it=l.map(x=>{const c=typeof custoKmCarro==='function'?custoKmCarro(x.r,precosUF((PM.me&&PM.me.uf)||'GO')):null;return {sil:silDeCat(x.r,'mini'),t:tituloCarro(x.r),s:subCarro(x.r)||'',v:x.txt,u:'',d:[c?`R$ ${c.rkm.toFixed(2).replace('.',',')} por km`:'',c&&c.aut?`${Math.round(c.aut)} km de autonomia`:''].filter(Boolean)}});rot='Elétricos que gastam menos energia. Fonte: Inmetro.';kind='efic'}
+  return `<div class="podio">${it.map((x,i)=>`<button class="pd pd${i+1}" data-h="rkIr" data-id="${kind}"><span class="pd-m" aria-hidden="true">${md[i]}</span><span class="pd-s">${x.sil}</span><b class="pd-t">${esc(x.t)}</b><span class="pd-sub">${esc(x.s)}</span><span class="pd-v">${esc(x.v)}${x.u?`<small> ${x.u}</small>`:''}</span>${x.d.map(d=>`<span class="pd-d">${esc(d)}</span>`).join('')}</button>`).join('')}</div><div class="xrow"><button class="lk" data-h="rkIr" data-id="${kind}">Ver ranking completo →</button></div><p class="mut rk-src">${rot}</p>`;
 }
 const POPULARES2=['fipe','custo','financiamento','etanol','comparador','ipva','viagem','eletrico'];
 SCREENS.intro=function intro(){
@@ -4056,7 +4077,7 @@ SCREENS.intro=function intro(){
   const vit=(FV.vitrine||[]).slice(0,4);
   const cuidado=[['ipva','IPVA e documentos','Estimativa por estado',IC.check],['manutencao','Revisões','Óleo, filtros, freios e correia',IC.chave],['luzes','Luzes do painel','O que cada uma significa',IC.eye],['pneu','Pneus','Medida certa, velocímetro certo',IC.car],['pontos','Pontos da CNH','Quanto falta para suspender',IC.lock]];
   const care=c=>`<button class="ca" data-h="tool" data-id="${c[0]}"><span class="ci">${c[3]}</span><span class="ct"><b>${c[1]}</b><span>${c[2]}</span></span><i aria-hidden="true">›</i></button>`;
-  const tabs=[['vendas','Mais vendidos'],['econ','Mais econômicos'],['ev','Elétricos']];
+  const tabs=[['vendas','Mais vendidos'],['alta','Em alta'],['custokm','Mais barato de rodar'],['econ','Mais econômicos'],['ev','Elétricos']];
   const letras=(t,c)=>[...t].map((ch,i)=>`<i class="lt" style="--i:${i+c}">${ch}</i>`).join('');
   const fp=p=>`<button class="fpi" data-h="forum"><span class="k">${FT[p.tipo]||'Post'}</span><b>${esc(p.titulo||p.trecho)}</b><span class="m">${IC.lock} Entre para participar</span></button>`;
   const todas=TOOLS.map(t=>`<button class="qk" data-h="tool" data-id="${t[0]}" style="--gc:${grupoDe(t[0])[3]}"><span class="ti">${TICON[t[4]]}</span><b>${t[1]}</b></button>`).join('');
@@ -4702,7 +4723,7 @@ function termometro(fipe){if(!(fipe>0))return '';F0.fipeterm=F0.fipeterm||{preco
   return `<div class="term"><b class="term-t">Termômetro de preço</b>${campoP}<div class="term-bar" role="img" aria-label="${esc(f[1])}"><i style="left:${pos}%;background:${f[3]}"></i></div><div class="term-esc"><span>Barato</span><span>FIPE</span><span>Caro</span></div>
   <p class="term-r" style="--tc:${f[3]}"><b>${esc(f[1])}</b> · ${d>0?'+':''}${n1(d)}% em relação à FIPE (${brl(fipe)})</p><p class="mut">${esc(f[2])} A FIPE é a média de preços anunciados: quilometragem, estado e região mudam o valor justo.</p></div>`}
 /* ---------- Ficha ao vivo: resume tudo que a pessoa preencheu numa tela bonita para print ---------- */
-function fichaMonta(){const box=document.getElementById('toolbox');if(!box)return;
+function fichaMonta(){const box=document.getElementById('toolbox');if(!box)return;tfSimples(box);
   const linhas=[];box.querySelectorAll('.tf label').forEach(l=>{const c=l.querySelector('input.field,select.field');if(!c||c.closest('.ficha'))return;
     let v=c.tagName==='SELECT'?(c.selectedOptions[0]||{}).text||'':c.value;v=String(v||'').trim();if(!v||/^(Escolha|Selecione)/i.test(v))return;
     const rot=(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim().replace(/\s+/g,' ').slice(0,40);
@@ -4723,6 +4744,13 @@ if(typeof document!=='undefined'){let tm;const agenda=()=>{clearTimeout(tm);tm=s
   document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#toolbox'))agenda()});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#toolbox'))agenda()});
   if(typeof MutationObserver!=="undefined"&&document.body)new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.closest('.ficha')&&(n.id==='toolbox'||n.querySelector&&n.querySelector('#toolbox')||n.closest&&n.closest('#toolbox')))))agenda()}).observe(document.body,{childList:true,subtree:true})}
+
+window.TFABRE=window.TFABRE||{};
+function tfSimples(box){const tool=(typeof T!=='undefined'&&T.tool)||'';box.querySelectorAll('.tf').forEach((tf,ti)=>{const ls=[...tf.children].filter(e=>e.tagName==='LABEL'||e.classList.contains('fl'));if(ls.length<=5){return}
+  const k=tool+':'+ti,aberto=!!TFABRE[k];ls.slice(4).forEach(l=>l.classList.toggle('tf-oculto',!aberto));
+  let b=tf.querySelector(':scope>.tf-mais');if(!b){b=document.createElement('button');b.type='button';b.className='tf-mais';tf.appendChild(b)}
+  b.dataset.k=k;b.setAttribute('aria-expanded',aberto);b.innerHTML=aberto?'Menos detalhes <span aria-hidden="true">▲</span>':`Mais detalhes (${ls.length-4}) <span aria-hidden="true">▼</span>`})}
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tf-mais');if(!b)return;e.preventDefault();TFABRE[b.dataset.k]=!TFABRE[b.dataset.k];tfSimples(document.getElementById('toolbox'))});
 
 /* ===================== FERRAMENTAS, CATÁLOGO E GARAGEM ===================== */
 const TOOLS=[
