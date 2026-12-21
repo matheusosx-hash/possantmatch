@@ -4537,9 +4537,11 @@ function guardaPre(c){try{localStorage.setItem(PRE_K(c.email),JSON.stringify({no
 function lePre(email){try{return JSON.parse(localStorage.getItem(PRE_K(email))||'null')}catch(e){return null}}
 function apagaPre(email){try{localStorage.removeItem(PRE_K(email))}catch(e){}}
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!SH.auth)return;const h=t.dataset.h;
-  if(h==='auuf'){SH.auth={...SH.auth,...leCadastro(),cid:''};fsheet()}
-  else if(h==='aucm'){SH.auth={...SH.auth,...leCadastro(),cmod:''};fsheet()}
-  else if(h==='ausem'){SH.auth={...SH.auth,...leCadastro()};fsheet()}});
+  if(h==='auuf'){SH.auth={...SH.auth,...leCadastro(),cid:''};auRefaz()}
+  else if(h==='aucm'){SH.auth={...SH.auth,...leCadastro(),cmod:''};auRefaz()}
+  else if(h==='ausem'){SH.auth={...SH.auth,...leCadastro()};auRefaz()}});
+
+function auRefaz(){const keep={};document.querySelectorAll('#au-email,#au-senha,#au-senha2,input[type=password],input[type=email],input[type=checkbox][id^="au-"]').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value});const foco=document.activeElement&&document.activeElement.id;fsheet();for(const id in keep){const i=document.getElementById(id);if(!i||id==='au-sem')continue;if(i.type==='checkbox')i.checked=keep[id];else{i.value=keep[id];i.dispatchEvent(new Event("input",{bubbles:true}))}}const f=foco&&document.getElementById(foco);if(f)f.focus()}
 /* ---------- Imagem para Stories (1080×1920) do ranking ou do resultado da ferramenta ---------- */
 function dadosStory(){
   const main=document.querySelector('main');if(!main)return null;const L=[];
