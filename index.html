@@ -1283,6 +1283,18 @@ h1 .selo-v svg{width:22px;height:22px}h1 .selo-pm{font-size:12px}
 .fi-pe{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(125,243,255,.12);font-size:10px;color:#6f9198}
 .fi-logo{font:700 14px/1 Ubuntu,system-ui,sans-serif;color:#fff}.fi-logo em{font-style:normal;color:#FF5722}
 @media (prefers-reduced-motion:reduce){.fi-live i{animation:none}}
+.dq{margin-top:22px}.dq-h{margin-bottom:12px}
+.dq-k{font:700 11px/1 Ubuntu,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF5722}
+.dq-h h2{margin:6px 0 0;font:700 clamp(22px,6vw,30px)/1.15 Ubuntu,system-ui,sans-serif}
+.dq-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:900px){.dq-g{grid-template-columns:repeat(4,1fr)}}
+.dq-c{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;text-align:left;padding:16px 14px 14px;border:0;border-radius:18px;cursor:pointer;color:#e9fbff;background:radial-gradient(130% 150% at 0% 0%,#13232a,#05090b 72%);box-shadow:inset 0 0 0 1px rgba(0,188,212,.2),0 6px 18px rgba(0,0,0,.15);overflow:hidden;transition:transform .15s}
+.dq-c:active{transform:scale(.98)}
+.dq-c.big{grid-column:span 1;background:radial-gradient(120% 120% at 100% 0%,rgba(255,87,34,.22),transparent 50%),radial-gradient(130% 150% at 0% 0%,#13232a,#05090b 72%)}
+.dq-v{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;font-size:clamp(18px,5.4vw,24px);color:#7df3ff;text-shadow:0 0 12px rgba(0,188,212,.6);letter-spacing:.04em}
+.dq-c b{font:700 15px/1.2 Ubuntu,system-ui,sans-serif;color:#fff}
+.dq-d{font-size:12.5px;line-height:1.35;color:#9fbfc6}
+.dq-c i{position:absolute;right:12px;top:12px;font-style:normal;color:#FF5722;font-size:20px}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -4052,7 +4064,7 @@ SCREENS.intro=function intro(){
   return hubnav('home')+`<section class="hero compact"><video class="hv" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="hero.webm" type="video/webm"><source src="hero.mp4" type="video/mp4"></video>${GAUGE}
   <div class="wrap hero-in"><span class="kicker on-dark">O hub mais completo sobre carros</span><h1 aria-label="PossantMatch"><span class="w1" aria-hidden="true">${letras('Possant',0)}</span><span class="w2" aria-hidden="true">${letras('Match',7)}</span></h1><p class="slogan">Acelere a escolha do seu próximo carro</p><p class="claim">O site mais completo sobre carros: escolha, compare e cuide do seu, com dados oficiais do Brasil e notícias do mundo.</p>
   <div class="ctas"><button class="btn btn-go" data-h="rankings">Rankings</button><button class="btn btn-ghost on-dark" data-h="ferramentas">Ferramentas</button><button class="btn btn-ghost on-dark" data-go="start">${started?'Meu match':'Achar meu carro'}</button></div>
-  <p class="fontes"><span>${IC.check}Inmetro</span><span>${IC.barras}Fenabrave</span><span>${IC.eye}Tabela FIPE</span><span>${IC.check}ANP</span><span>${IC.barras}Senatran</span></p></div><div class="lane"></div></section><div class="wrap">${painelPrevia()}</div>
+  <p class="fontes"><span>${IC.check}Inmetro</span><span>${IC.barras}Fenabrave</span><span>${IC.eye}Tabela FIPE</span><span>${IC.check}ANP</span><span>${IC.barras}Senatran</span></p></div><div class="lane"></div></section>${destaquesHub()}<div class="wrap">${painelPrevia()}</div>
   <main class="wrap wide hm">${nov.length?`<p class="novstrip"><b>Novo:</b> ${esc(nov[0].titulo)}. ${esc(nov[0].texto)}</p>`:''}
   ${sec('r','Rankings','O que está na frente','',`<div class="seg-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-h="hmTab" data-id="${k}" aria-pressed="${HM.tab===k}">${l}</button>`).join('')}</div><div id="hm-rank">${painelRank()}</div>`)}
   ${sec('f','Ferramentas','Resolva em minutos',`<button class="lk" data-h="ferramentas">Abrir →</button>`,`<div class="hscroll">${POPULARES2.map(k=>TOOLS.find(t=>t[0]===k)).filter(Boolean).map(([k,t,d,kick,ic])=>`<button class="tcx" data-h="tool" data-id="${k}" style="--gc:${grupoDe(k)[3]}"><span class="ti">${TICON[ic]}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>${xp('ferr',`<div class="qks">${todas}</div>`)}<div class="xrow">${xpBtn('ferr','Ver todas as ferramentas')}</div>`)}
@@ -4094,6 +4106,19 @@ function painelPrevia(){
   ${nw?`<a class="pvn" href="${esc(nw.url)}" target="_blank" rel="noopener noreferrer"><span class="pvk">Notícia · ${esc(nw.fonte)}</span><b>${esc(nw.titulo)}</b></a>`:''}</section>`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-h="pvRk"]');if(!t)return;e.stopImmediatePropagation();RS.kind=t.dataset.k;ir('rankings')});
+/* ---------- Início: o que o PossantMatch tem de diferente ---------- */
+const DESTAQ=[
+ ['meucarro','h','Meu carro','Odômetro, revisões, pneus e documentos com alertas do que vence.','045.120'],
+ ['custokm','rk','Custo por km','Quanto cada carro gasta para rodar, com combustível e energia do seu estado.','R$ 0,10'],
+ ['alugar','t','Alugar, assinar ou comprar','Descubra qual sai mais barato no seu uso.','3 em 1'],
+ ['fipe','t','Tabela FIPE e termômetro','Preço do mês e se o anúncio está caro ou barato.','FIPE'],
+ ['vendas','rk','Mais vendidos','Ranking oficial do mês, por categoria e marca.','TOP 10'],
+ ['compra','t','Compra segura de usado','Passo a passo com os serviços oficiais do governo.','9 passos'],
+ ['frota','rk','Carros da sua cidade','A frota oficial da sua cidade e do seu estado.','Senatran'],
+ ['forum','h','Comunidade','Duelos, enquetes e perguntas de quem entende de carro.','ao vivo']];
+function destaquesHub(){return `<section class="wrap dq"><div class="dq-h"><span class="dq-k">Só aqui</span><h2>Tudo sobre carros em um lugar</h2></div>
+ <div class="dq-g">${DESTAQ.map(([id,tp,t,d,v],i)=>`<button class="dq-c${i<2?' big':''}" ${tp==='t'?`data-h="tool" data-id="${id}"`:tp==='rk'?`data-h="dqRk" data-id="${id}"`:`data-h="${id}"`}><span class="dq-v">${esc(v)}</span><b>${esc(t)}</b><span class="dq-d">${esc(d)}</span><i aria-hidden="true">›</i></button>`).join('')}</div></section>`}
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h="dqRk"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(typeof RS!=='undefined')RS.kind=b.dataset.id;ir('rankings')},true);
 
 /* ===================== DESCOBRIR: match + mini feed do TikTok ===================== */
 const TIKTOK_USER='mscarros';
