@@ -1246,6 +1246,21 @@ ol.cs p{margin:8px 0 0 58px;font-size:14px;line-height:1.45;color:var(--muted)}
 .al-fonte{font-size:13px}
 .tf .al-h{grid-column:1/-1}
 .toolbox.rf>.al-res{order:-1}.toolbox.rf>.al-det{order:-1}
+/* ===== Painel de instrumentos: linguagem visual de carro ===== */
+:root{--dash1:#13232a;--dash2:#05090b;--glow:#7df3ff}
+.pv{position:relative;overflow:hidden;background:radial-gradient(130% 150% at 0% 0%,var(--dash1),var(--dash2) 72%)!important;color:#e9fbff!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(0,188,212,.22),0 8px 22px rgba(0,0,0,.18)!important}
+.pv::before{content:"";position:absolute;right:-28px;top:-28px;width:92px;height:92px;border-radius:50%;background:repeating-conic-gradient(from 200deg,rgba(125,243,255,.35) 0 2deg,transparent 2deg 12deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 70%,transparent 72%);opacity:.7;pointer-events:none}
+.pv .pvk{color:var(--glow)!important;letter-spacing:.16em}
+.pv .pvv{color:#fff!important;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(0,188,212,.35)}
+.pv .pvt,.pv .pvs,.pv .pvn{color:#b9d6dc!important}
+.res-fipe{position:relative;overflow:hidden;background:radial-gradient(130% 150% at 0% 0%,var(--dash1),var(--dash2) 72%)!important;color:#e9fbff;border:0!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px rgba(0,188,212,.25),0 10px 28px rgba(0,0,0,.2)!important}
+.res-fipe .mut{color:#b9d6dc!important}.res-fipe>.mut:first-child{color:var(--glow)!important;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.res-fipe h3{color:#fff!important;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(0,188,212,.35)}
+.res-fipe p,.res-fipe li{color:#cfe9ee}.res-fipe b{color:#fff}.res-fipe a{color:var(--glow)}
+.res-fipe::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#00BCD4,#7df3ff 60%,#FF5722)}
+.kicker::before{background:linear-gradient(90deg,#FF5722 0 60%,transparent 60% 70%,#FF5722 70%)!important}
+.rk .pos{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.rk li:nth-child(-n+3) .pos{color:#FF5722;text-shadow:0 0 10px rgba(255,87,34,.35)}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
