@@ -1261,6 +1261,9 @@ ol.cs p{margin:8px 0 0 58px;font-size:14px;line-height:1.45;color:var(--muted)}
 .kicker::before{background:linear-gradient(90deg,#FF5722 0 60%,transparent 60% 70%,#FF5722 70%)!important}
 .rk .pos{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
 .rk li:nth-child(-n+3) .pos{color:#FF5722;text-shadow:0 0 10px rgba(255,87,34,.35)}
+.selo-v{display:inline-flex;vertical-align:-3px;margin-left:5px;filter:drop-shadow(0 0 4px rgba(0,188,212,.45))}
+.selo-pm{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#000;color:#fff;font:700 10px/1.4 Ubuntu,system-ui,sans-serif;letter-spacing:.06em;vertical-align:2px;box-shadow:inset 0 -2px 0 #FF5722}
+h1 .selo-v svg{width:22px;height:22px}h1 .selo-pm{font-size:12px}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -3611,6 +3614,7 @@ const Real={
   delDp(id){return this.rest('DELETE','despesas?id=eq.'+encodeURIComponent(id))},
   setNome(nome){return this.rest('PATCH','membros?uid=eq.'+encodeURIComponent(this.sess.uid),{nome:nomeLimpo(nome)})},
   vitrine(){return this.rest('GET','posts_vitrine?select=id,tipo,titulo,trecho,editorial,criado&order=criado.desc&limit=40')},
+  verificados(){return this.rest('GET','verificados?select=uid')},
   posts(){return this.rest('GET','posts?select=id,uid,tipo,titulo,texto,opcoes,carros,status,editorial,motivo,criado,foto&order=criado.desc&limit=60')},
   async totais(){
     const [v,c,k,mv,mc]=await Promise.all([
@@ -4106,6 +4110,7 @@ const meus=p=>PM.me&&p.uid===PM.me.uid;
 
 async function carregaForum(){
   if(S.screen!=='forum'&&S.screen!=='intro')return;
+  if(!window.VERIF){window.VERIF=new Set();try{const v=DB.verificados?await DB.verificados():[];(v||[]).forEach(x=>VERIF.add(x.uid))}catch(e){}}
   try{
     if(PM.me&&S.screen==='forum'){const [p,t]=await Promise.all([DB.posts(),DB.totais(),carregaSocial()]);FS.posts=p;FS.tot=t}
     else{FV.vitrine=await DB.vitrine()}
@@ -4136,7 +4141,7 @@ function fcard(p,i){
 function autorLinha(p){
   const nome=p.editorial?'PossantMatch':(meus(p)?'Você':perfNome(p.uid));
   const av=p.editorial?`<span class="av ini" style="width:36px;height:36px;background:#000">${PMSVG}</span>`:avatar(perfOf(p.uid),36);
-  const corpo=`${av}<span class="an"><b>${esc(nome)}</b><span class="mut">${perfUser(p.uid)&&!p.editorial?'@'+esc(perfUser(p.uid))+' · ':''}${ago(tms(p.criado))}</span></span>`;
+  const corpo=`${av}<span class="an"><b>${esc(nome)}${selos(p.editorial||(window.VERIF&&VERIF.has(p.uid)))}</b><span class="mut">${perfUser(p.uid)&&!p.editorial?'@'+esc(perfUser(p.uid))+' · ':''}${ago(tms(p.criado))}</span></span>`;
   return `<div class="fh">${p.editorial||meus(p)||!perfUser(p.uid)?corpo:`<button class="lkp" data-h="perfil" data-u="${esc(perfUser(p.uid))}">${corpo}</button>`}</div>`;
 }
 const fotoPost=p=>p.foto&&fotoGrandeOk(p.foto)?`<img class="fph" src="${p.foto}" alt="Foto do post" loading="lazy">`:'';
@@ -4226,6 +4231,8 @@ async function fAct(h,t){
   }else if(h==='apagarCom'){try{await DB.apagarComentario(t.dataset.id);const id=SH.open;FS.tot.comentarios[id]=Math.max(0,(FS.tot.comentarios[id]||1)-1);await abreComentarios(id);render()}catch(e){falha(e)}}
   else if(h==='apagarPost'){try{await DB.apagarPost(t.dataset.id);FS.posts=FS.posts.filter(p=>p.id!==t.dataset.id);render()}catch(e){falha(e)}}
 }
+
+function selos(on){return on?`<span class="selo-v" title="Conta verificada" aria-label="Conta verificada"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#00BCD4" d="M12 1l2.6 2.1 3.3-.4 1.2 3.1 3.1 1.2-.4 3.3L23 12l-2.1 2.6.4 3.3-3.1 1.2-1.2 3.1-3.3-.4L12 23l-2.6-2.1-3.3.4-1.2-3.1-3.1-1.2.4-3.3L1 12l2.1-2.6-.4-3.3 3.1-1.2 1.2-3.1 3.3.4z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.3l3 3 6-6.3"/></svg></span><span class="selo-pm" title="Equipe PossantMatch">PossantMatch</span>`:''}
 
 /* ===================== SILHUETAS DE CARRO (desenhos próprios, por carroceria) ===================== */
 /* São ilustrações genéricas do tipo de carro, nunca de um modelo específico: assim não existe foto errada nem direito autoral de terceiros. */
@@ -4379,7 +4386,7 @@ SCREENS.perfil=function(){
   else if(tab==='garagem')corpo=`<div class="gcols">${GT.map(([k,tit,,,vz1,vz2,vz3,vz4])=>{const l=g.filter(x=>x.tipo===k);return `<div id="gt-${k}"><h3>${tit} ${eu?`<button class="btn btn-ghost btn-sm" data-h="addGar" data-tipo="${k}">Adicionar</button>`:''}</h3>${l.length?l.map(c=>gcard(c,eu)).join(''):vazioPerfil(eu?vz1:vz3,eu?vz2:vz4)}</div>`}).join('')}</div>`;
   else corpo=po.length?`<div class="posts">${po.map(x=>`<button class="post" data-h="forum"><span class="k">${FT[x.tipo]||'Post'}</span><h3>${esc(x.titulo||(x.texto||'').slice(0,80))}</h3><p>${esc((x.texto||'').slice(0,110))}</p><span class="m">${ago(tms(x.criado))}</span></button>`).join('')}</div>`:vazioPerfil('Nenhum post publicado','Os posts aprovados aparecem aqui.');
   const dest=GT.map(([k,tit,rot])=>({k,rot,n:g.filter(x=>x.tipo===k).length,f:(g.find(x=>x.tipo===k&&x.foto)||{}).foto}));
-  return hubnav('perfil')+`<main class="wrap perfil ig"><section class="ig-head"><span class="ring">${avatar(p,92)}</span><div class="ig-main"><div class="ig-top"><h1>${esc(p.nome||'@'+p.usuario)}</h1><span class="mut">@${esc(p.usuario)}${PF.meSegue.has(p.uid)&&!eu?' · segue você':''}</span></div>
+  return hubnav('perfil')+`<main class="wrap perfil ig"><section class="ig-head"><span class="ring">${avatar(p,92)}</span><div class="ig-main"><div class="ig-top"><h1>${esc(p.nome||'@'+p.usuario)}${selos(window.VERIF&&VERIF.has(p.uid))}</h1><span class="mut">@${esc(p.usuario)}${PF.meSegue.has(p.uid)&&!eu?' · segue você':''}</span></div>
    <ul class="ig-st"><li><b>${st.posts}</b>posts</li><li><b>${st.seguidores}</b>seguidores</li><li><b>${st.seguindo}</b>seguindo</li></ul></div></section>
    ${p.bio?`<p class="bio">${esc(p.bio)}</p>`:eu?'<p class="bio mut">Conte um pouco sobre você e o seu jeito de gostar de carro.</p>':''}
    ${(p.cidade||p.uf||p.idade||p.carro)?`<p class="ig-meta">${p.carro?`<span>${IC.car} ${esc(carroBonito(p.carro))}</span>`:''}${(p.cidade||p.uf)?`<span>${IC.eye} ${p.cidade&&p.uf?`${esc(p.cidade)}, ${esc(p.uf)}`:esc(p.cidade||p.uf)}</span>`:''}${p.idade?`<span>${p.idade} anos</span>`:''}</p>`:''}
