@@ -993,7 +993,6 @@ label .pw{display:flex;align-items:stretch}
 }
 /* ===== movimento: transição de tela, progresso, sheets, toques ===== */
 #prog{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:40;background:linear-gradient(90deg,var(--ciano),var(--faixa));transform:scaleX(0);transform-origin:0 50%;pointer-events:none;transition:transform .12s linear}
-#app.pgin>*:not(.hubnav):not(.bnav){animation:pgin .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .fsheet-bg{animation:fadein .3s ease both}.fsheet{animation:sheetup .42s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -1014,7 +1013,7 @@ label .pw{display:flex;align-items:stretch}
 .ring{animation-duration:10s}
 .seg-tabs button,.chip{transition:background .3s,color .3s,transform .15s,border-color .3s}
 .hubnav .tabs2 button{transition:background .3s,color .3s}
-@media (prefers-reduced-motion:reduce){#prog,.rk .bar i::after,.rk .pos.p1,.hero h1 span,.ring,.fsheet,.fsheet-bg,#app.pgin>*{animation:none!important}.tcx,.tc,.fpi,.bcx,.tile,.hb{transform:none!important}}
+@media (prefers-reduced-motion:reduce){#prog,.rk .bar i::after,.rk .pos.p1,.hero h1 span,.ring,.fsheet,.fsheet-bg{animation:none!important}.tcx,.tc,.fpi,.bcx,.tile,.hb{transform:none!important}}
 
 /* ===== expandir na mesma tela ===== */
 .xp{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),opacity .4s ease}
@@ -1098,7 +1097,8 @@ table.vtbl tbody th{padding-right:6px}
 @media (max-width:760px){
   .hubnav .tema::after,:root[data-theme] .hubnav .tema::after,:root[data-theme="dark"] .hubnav .tema::after{content:none!important}
   .hubnav .tema{width:40px!important;height:40px!important;padding:0!important;border-radius:50%}
-  .hubnav .acct{height:40px;display:inline-flex;align-items:center}
+  .hubnav .acct{height:40px;display:inline-flex;align-items:center;justify-content:center;max-width:34vw;padding:0 14px}
+  .hubnav .acct>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 }
 
 /* venda direta x varejo */
@@ -1188,13 +1188,22 @@ textarea.field,.fform textarea{font-family:"Archivo",system-ui,sans-serif!import
 .toolbox{scroll-margin-top:120px}
 .toolbox .res-fipe{position:relative;border:1.5px solid color-mix(in srgb,var(--ciano) 45%,var(--line))}
 .toolbox .res-fipe h3{font-size:22px}
-@media(max-width:760px){.toolbox .tf{grid-template-columns:1fr 1fr;gap:10px}.toolbox .tf label.fl{grid-column:span 1}}
-@media(max-width:360px){.toolbox .tf{grid-template-columns:1fr}}
 .tb-a i{font-style:normal;font-size:16px}
 .qch{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .qc{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;min-height:32px;touch-action:manipulation}
 .qc[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.toolbox .tf{align-items:start}.toolbox .tf label.fl{align-content:start}
+/* campos das ferramentas em linhas iguais: nome à esquerda, valor à direita, atalhos embaixo */
+#toolbox .tf{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px;align-items:start}
+#toolbox .tf label{min-width:0;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.3;overflow-wrap:normal}
+#toolbox .tf label.fl{display:grid;grid-template-columns:minmax(0,1fr) clamp(148px,46%,190px);align-items:center;align-content:start;gap:8px 12px}
+#toolbox .tf label.fl .fl-r .mut{display:block;font-size:12.5px;font-weight:500}
+#toolbox .tf label.fl>.qch,#toolbox .tf label.fl>.fl-a{grid-column:1/-1;margin:0}
+#toolbox .tf label.fl>.qch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+#toolbox .tf label.fl>.qch::-webkit-scrollbar{display:none}
+#toolbox .tf label.fl .qc{flex:none;white-space:nowrap}
+#toolbox .tf label.fl .stp{grid-template-columns:40px minmax(0,1fr) 40px;height:46px}
+#toolbox .tf label.fl .stp .field{height:100%;min-height:0;font-size:16px;font-variant-numeric:tabular-nums}
+#toolbox .tf label .fl-a{font-size:12.5px;font-weight:500;line-height:1.35}
 /* sensação de app: transição suave entre telas e toques sem atraso */
 html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
 button,a,.field{touch-action:manipulation}
@@ -1360,6 +1369,30 @@ h1 .selo-v svg{width:22px;height:22px}h1 .selo-pm{font-size:12px}
 .vchip,.vchips.sub .vchip{min-height:44px}
 @media (min-width:1000px){.hubnav .in{max-width:1240px;flex-wrap:nowrap;gap:10px}.hubnav .tabs2 button{padding:8px 11px;font-size:13.5px;white-space:nowrap}.hubnav .brand,.hubnav .acct,.hubnav .tema{flex:none}}
 @media (min-width:1000px) and (max-width:1180px){.hubnav .tabs2 button{padding:8px 8px;font-size:12.5px}.hubnav .tema{width:40px;padding:0}.hubnav .tema::after,:root[data-theme] .hubnav .tema::after{content:none!important}}
+
+.esc3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+.esc3 label{display:grid;gap:6px;font-size:14px;font-weight:700;min-width:0}.esc3 select{width:100%;min-width:0}.esc3 select:disabled{opacity:.5}
+
+@media(max-width:340px){.tbar-in{gap:4px}.tbar .tb-t *{font-size:14px!important}}
+
+/* mesma tela redesenhada: sem repetir as animações de entrada */
+html.quieto #app :is(.fc,.res-fipe .big,.silrow>span,.hero .slogan,.hero .kicker.on-dark,.hero .ctas,.hero .ctas .btn,.hero .fontes span){animation:none!important}
+html.quieto .hero h1,html.quieto .hero h1 .lt{animation:none!important;opacity:1;transform:none;filter:none}
+html.quieto #app .rv.in{transition:none!important}
+
+/* Rankings: uma linha de filtros e a lista logo em seguida */
+.rk-head .rk-hrow{align-items:center}.rk-head h1{margin:0}
+.rk-bar{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 4px;padding:2px 16px}
+.rk-bar::-webkit-scrollbar{display:none}
+.rk-status{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 6px;font-size:14px;color:var(--muted)}
+.rk-status .lk{flex:none;padding:6px 0}
+.rk-nota{margin-top:20px;display:grid;gap:6px}
+.fgrp{display:grid;gap:6px;font-weight:700;font-size:14px}.fgrp .seg-tabs{margin:0}
+.fsheet.filtro .fform>.btn-go{position:sticky;bottom:0;z-index:2}
+@media(min-width:760px){.rk-bar{margin-inline:0;padding-inline:0;flex-wrap:wrap}}
+.vf .fgrp{grid-column:1/-1;min-width:0}.vf .fgrp .seg-tabs{display:flex;width:100%}.vf .fgrp .seg-tabs button{flex:1;min-width:0;padding-inline:6px}
+.rk-vendas{padding-top:0;margin-top:12px}.rk-status span::first-letter{text-transform:uppercase}.rk-status span{display:inline-block}
+.rk-bar .rk-sel{width:auto;flex:none;min-height:44px;border-radius:999px;padding-block:8px}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -2895,12 +2928,13 @@ function topbar(p,label){
   return `<header class="topbar"><div class="in"><div class="row"><button class="brand" data-h="home" aria-label="Voltar ao início"><svg class="pm" viewBox="293 345 1426 1023" aria-hidden="true"><path fill="#00BCD4" d="M617.9 1326.7C606.7 1320.9 605.1 1307.5 605.0 1217.6C605.0 1186.5 605.4 1156.8 606.0 1149.8C616.1 1032.4 665.7 961.2 776.0 906.0C801.2 893.4 831.2 882.3 877.5 868.4C902.4 860.9 964.7 840.0 973.0 836.3C1014.8 817.9 1042.9 783.5 1055.0 736.0C1065.1 696.3 1045.1 646.0 1012.4 629.2C988.2 616.8 972.8 615.2 932.0 620.5C921.8 621.9 905.2 623.9 895.2 625.0C885.1 626.1 870.7 628.1 863.2 629.5C855.6 630.8 845.7 632.4 841.0 633.0C836.3 633.6 819.2 636.1 803.0 638.5C774.1 642.9 738.3 647.7 712.5 650.6C705.4 651.4 692.5 653.1 684.0 654.5C675.5 655.8 662.6 657.4 655.5 658.0C648.4 658.6 638.5 659.7 633.5 660.5C628.5 661.3 616.2 662.6 606.0 663.5C595.8 664.4 583.0 665.5 577.5 666.0C501.4 672.9 416.7 650.4 368.3 610.3C314.6 565.8 319.5 553.4 394.1 546.0C410.8 544.3 428.6 542.3 433.5 541.4C438.4 540.5 450.4 538.8 460.0 537.5C485.3 534.0 510.6 530.3 525.5 528.0C532.6 526.9 545.0 525.3 553.0 524.4C561.0 523.6 578.8 521.4 592.5 519.5C606.2 517.6 623.4 515.4 630.5 514.5C655.8 511.5 688.7 506.9 705.0 504.0C714.1 502.4 734.1 499.5 749.5 497.5C805.7 490.3 817.0 488.8 845.0 484.9C860.7 482.7 882.5 479.4 893.5 477.5C952.4 467.5 1013.9 466.0 1057.7 473.5C1110.1 482.5 1167.1 510.0 1198.5 541.5C1259.9 602.8 1278.5 665.1 1262.6 756.4C1261.2 764.1 1259.6 775.0 1259.0 780.5C1256.1 807.2 1250.8 814.0 1232.5 814.8C1204.4 816.0 1184.2 803.3 1151.2 763.8C1129.0 737.1 1124.5 737.3 1117.0 765.2C1107.9 798.5 1090.9 818.7 1055.9 837.9C1030.8 851.6 1030.7 857.4 1055.5 865.6C1096.6 879.2 1119.2 893.9 1130.1 914.4C1140.7 934.0 1131.0 942.7 1082.4 957.3C1059.5 964.2 1035.2 973.2 1014.6 982.4C984.3 996.1 974.6 999.6 949.0 1006.0C852.2 1030.4 813.0 1054.4 797.7 1098.6C787.0 1129.3 783.7 1157.7 786.4 1194.5C794.3 1301.7 793.0 1304.8 738.5 1313.5C729.7 1314.9 713.0 1317.6 701.5 1319.5C647.9 1328.3 624.8 1330.3 617.9 1326.7Z"/><path fill="#FF5722" d="M1142.7 1192.5C1133.6 1189.1 1119.9 1175.8 1098.0 1149.1C1090.6 1140.0 1081.6 1129.4 1078.0 1125.6C1072.2 1119.2 1060.7 1106.0 1025.4 1064.5C991.6 1024.9 988.1 1018.4 994.5 1007.5C1000.6 997.1 1030.9 983.5 1092.9 963.4C1141.6 947.7 1141.1 947.6 1157.0 964.1C1171.8 979.5 1176.5 975.5 1181.1 944.0C1188.8 890.8 1208.9 864.5 1261.0 839.2C1285.7 827.3 1288.4 823.2 1278.9 812.3C1260.4 791.2 1267.2 747.8 1294.9 710.0C1298.8 704.8 1305.9 694.9 1310.7 688.1C1321.9 672.3 1344.8 641.7 1356.1 627.5C1364.8 616.5 1375.6 602.4 1412.1 554.1C1422.6 540.2 1435.8 523.3 1441.4 516.7C1451.4 504.7 1463.8 488.7 1489.1 455.2C1525.6 406.8 1531.2 402.1 1563.5 393.5C1618.6 378.8 1622.2 381.5 1626.0 441.5C1626.6 450.9 1627.5 462.3 1628.0 467.0C1628.5 471.7 1629.8 488.8 1631.0 505.0C1632.1 521.2 1633.7 543.0 1634.5 553.5C1635.3 564.0 1636.3 576.1 1636.6 580.5C1636.9 584.9 1637.5 592.8 1638.0 598.0C1638.6 603.2 1640.3 624.8 1642.0 646.0C1643.6 667.2 1645.7 691.2 1646.5 699.5C1647.3 707.8 1648.7 726.9 1649.5 742.0C1651.5 779.4 1652.7 797.1 1655.0 819.5C1656.0 830.0 1657.4 845.2 1658.0 853.5C1658.6 861.8 1659.3 869.6 1659.5 871.0C1660.2 874.7 1664.8 937.4 1665.5 953.0C1665.8 960.4 1667.7 982.6 1669.6 1002.4C1671.5 1022.1 1673.9 1049.3 1675.0 1062.9C1676.1 1076.4 1677.7 1095.5 1678.6 1105.4C1682.0 1145.0 1677.5 1150.2 1633.5 1157.1C1623.0 1158.7 1609.8 1160.9 1604.0 1162.0C1598.2 1163.0 1589.7 1164.3 1585.0 1165.0C1580.3 1165.6 1567.7 1167.4 1556.9 1169.0C1505.7 1176.8 1506.3 1177.8 1500.0 1077.6C1498.7 1057.0 1496.2 1027.7 1494.9 1017.1C1493.4 1004.9 1491.2 970.3 1489.5 933.2C1488.7 915.4 1487.8 899.4 1487.5 897.7C1486.2 890.2 1482.0 831.8 1481.5 814.0C1480.5 780.5 1477.8 772.0 1468.3 772.0C1462.0 772.0 1454.5 780.1 1437.1 805.5C1432.6 812.1 1423.4 825.1 1416.5 834.5C1409.7 843.9 1400.4 856.7 1395.9 863.0C1391.3 869.3 1382.2 881.9 1375.5 891.0C1368.8 900.1 1361.4 910.4 1359.0 914.0C1356.6 917.6 1352.8 923.0 1350.5 926.0C1345.6 932.4 1329.0 956.0 1314.1 978.0C1308.2 986.5 1300.1 998.0 1296.1 1003.5C1292.0 1009.0 1280.5 1025.0 1270.7 1039.0C1260.8 1053.0 1249.3 1069.0 1245.0 1074.5C1240.8 1080.0 1232.1 1091.7 1225.8 1100.5C1207.2 1126.5 1197.4 1139.9 1189.3 1150.5C1185.1 1156.0 1177.9 1166.2 1173.3 1173.2C1160.6 1192.4 1154.0 1196.6 1142.7 1192.5Z"/></svg><span>Possant<b>Match</b></span></button><span class="km">${label}</span></div>
   <div class="road" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}" aria-label="Progresso"><div class="done" style="width:${p}%"></div><div class="car" style="left:${Math.max(10,p)}%">${carSvg}</div><div class="flag"></div></div></div></header>`;
 }
+let HTMLTELA=null;
+const htmlDaTela=()=>S.screen==='q'?question():S.screen==='resumo'?resumo():S.screen==='res'?results():(SCREENS[S.screen]||SCREENS.intro)()+rodape();
 function render(){
   const app=document.getElementById('app');
-  if(S.screen==='q')app.innerHTML=question();
-  else if(S.screen==='resumo')app.innerHTML=resumo();
-  else if(S.screen==='res')app.innerHTML=results();
-  else app.innerHTML=(SCREENS[S.screen]||SCREENS.intro)()+rodape();
+  const h=htmlDaTela();
+  if(typeof antesRender==='function')antesRender();
+  app.innerHTML=h;HTMLTELA=h;
   save();
   if(typeof aposRender==='function')aposRender();
 }
@@ -3870,7 +3904,7 @@ const IC={
 const NAVTABS=[['home','Início'],['rankings','Rankings'],['ferramentas','Ferramentas'],['meucarro','Meu carro'],['forum','Feed'],['noticias','Notícias'],['blog','Blog'],['discover','Descobrir'],['catalogo','Catálogo']];
 function hubnav(cur){
   const b=([k,l])=>`<button data-h="${k}" ${cur===k?'aria-current="page"':''}>${l}</button>`;
-  const conta=PM.me?`<button class="acct" data-h="conta" aria-label="Minha conta">${esc(PM.me.nome||PM.me.email.split('@')[0])}</button>`:`<button class="acct go" data-h="entrar">Entrar</button>`;
+  const conta=PM.me?`<button class="acct" data-h="conta" aria-label="Minha conta"><span>${esc(String(PM.me.nome||PM.me.email.split('@')[0]).trim().split(/\s+/)[0])}</span></button>`:`<button class="acct go" data-h="entrar">Entrar</button>`;
   const dk=document.documentElement.dataset.theme==='dark';
   const tema=`<button class="tema" data-h="tema" aria-label="${dk?'Mudar para o tema claro':'Mudar para o tema escuro'}" title="${dk?'Tema claro':'Tema escuro'}">${dk?IC.sun:IC.moon}</button>`;
   const bn=[['home','Início',IC.home],['rankings','Rankings',IC.trofeu],['ferramentas','Ferramentas',IC.chave],['forum','Feed',IC.feed],['meucarro','Meu carro',IC.car]];
@@ -4237,7 +4271,7 @@ async function carregaForum(){
     else{FV.vitrine=await DB.vitrine()}
     FS.erro='';
   }catch(e){FS.erro=e.message||ERR.generico;if(e.tipo==='sessao'){PM.me=null}}
-  FS.ok=true;const y=scrollY;if(S.screen==='forum'||S.screen==='intro'){render();scrollTo(0,y)}
+  FS.ok=true;if(S.screen==='forum'||S.screen==='intro')atualizaTela()
 }
 function fcard(p,i){
   const t=FS.tot,tp=FT[p.tipo]||'Post',ed=p.editorial;
@@ -4949,7 +4983,7 @@ function toolEtanol(){
     out=`<div class="res-fipe"><span class="mut">Preço do etanol ÷ gasolina = ${n1(r*100)}% · ponto de virada deste carro = ${n1(rel*100)}%</span><h3>${vale?'Abasteça com etanol':'Abasteça com gasolina'}</h3>
     <p>Por quilômetro: etanol ${brl2(ce)} · gasolina ${brl2(cg)}. Em 1.000 km, a economia é de <b>${brl2(Math.abs(ce-cg)*1000)}</b> usando ${vale?'etanol':'gasolina'}.</p><span class="mut">${car?'Consumo médio entre cidade e estrada do carro escolhido.':'Sem carro escolhido, a conta usa 10 km/l na gasolina como exemplo.'}</span></div>`;
   }else out='<p class="notice">Informe os dois preços, em reais por litro.</p>';
-  return `<div class="tf"><label class="fl">Etanol (R$/litro)${stepIn('eta','e',0.05,`<input class="field" id="et-e" data-h="etSet" data-k="e" inputmode="decimal" enterkeyhint="done" value="${esc(E.e)}">`)}</label><label class="fl">Gasolina (R$/litro)${stepIn('eta','g',0.05,`<input class="field" id="et-g" data-h="etSet" data-k="g" inputmode="decimal" enterkeyhint="done" value="${esc(E.g)}">`)}</label></div>
+  return `<div class="tf"><label class="fl"><span class="fl-r">Etanol <span class="mut">(R$/litro)</span></span>${stepIn('eta','e',0.05,`<input class="field" id="et-e" data-h="etSet" data-k="e" inputmode="decimal" enterkeyhint="done" value="${esc(E.e)}">`)}</label><label class="fl"><span class="fl-r">Gasolina <span class="mut">(R$/litro)</span></span>${stepIn('eta','g',0.05,`<input class="field" id="et-g" data-h="etSet" data-k="g" inputmode="decimal" enterkeyhint="done" value="${esc(E.g)}">`)}</label></div>
   ${carPicker('eta',{rotulo:'Seu carro flex (opcional)',filtro:flex})}
   <p class="mut">Relação usada: ${txt}. A conta compara o preço por quilômetro rodado.</p>${out}`;
 }
@@ -4966,7 +5000,7 @@ function toolFin(){
     ${pct<30?`<p class="notice">A entrada de ${Math.round(pct)}% está abaixo dos 30% recomendados (${brl(v*.3)}).</p>`:`<p class="mut">Entrada de ${Math.round(pct)}%, acima dos 30% recomendados.</p>`}</div>
     <div class="cmp"><table><thead><tr><th>Prazo</th><th>Parcela</th><th>Juros</th><th>Total pago</th></tr></thead><tbody>${[24,36,48,60].map(m=>{const q=pmt(pv,i,m);return `<tr><td>${m}x</td><td>${brl(q)}</td><td>${brl(q*m-pv)}</td><td>${brl(q*m+e)}</td></tr>`}).join('')}</tbody></table></div><p class="mut">Simulação pela tabela Price, sem seguro, tarifas ou IOF. Peça o CET na proposta.</p>`;
   }else out='<p class="notice">Confira os valores: a entrada precisa ser menor que o valor do carro e o prazo fica entre 1 e 96 meses.</p>';
-  const f=(k,l,m)=>`<label class="fl">${l}${stepIn('fin',k,k==='taxa'?0.05:k==='n'?6:passoDe('R$',k,num2(F[k])),`<input class="field" id="fn-${k}" data-h="finSet" data-k="${k}" inputmode="decimal" enterkeyhint="done" value="${esc(F[k])}" ${m||''}>`)}${k==='n'?`<span class="qch">${[24,36,48,60,72].map(n=>`<button type="button" class="qc" data-h="fldSet" data-t="fin" data-k="n" data-v="${n}" aria-pressed="${String(F.n)===String(n)}">${n}x</button>`).join('')}</span>`:k==='ent'?`<span class="qch">${[20,30,40,50].map(p=>{const v=Math.round((num2(F.valor)||0)*p/100);return `<button type="button" class="qc" data-h="fldSet" data-t="fin" data-k="ent" data-v="${v.toLocaleString('pt-BR')}" aria-pressed="${num2(F.ent)===v}">${p}%</button>`}).join('')}</span>`:''}</label>`;
+  const f=(k,l,m)=>`<label class="fl"><span class="fl-r">${l.replace(/ \((.+)\)$/,' <span class="mut">($1)</span>')}</span>${stepIn('fin',k,k==='taxa'?0.05:k==='n'?6:passoDe('R$',k,num2(F[k])),`<input class="field" id="fn-${k}" data-h="finSet" data-k="${k}" inputmode="decimal" enterkeyhint="done" value="${esc(F[k])}" ${m||''}>`)}${k==='n'?`<span class="qch">${[24,36,48,60,72].map(n=>`<button type="button" class="qc" data-h="fldSet" data-t="fin" data-k="n" data-v="${n}" aria-pressed="${String(F.n)===String(n)}">${n}x</button>`).join('')}</span>`:k==='ent'?`<span class="qch">${[20,30,40,50].map(p=>{const v=Math.round((num2(F.valor)||0)*p/100);return `<button type="button" class="qc" data-h="fldSet" data-t="fin" data-k="ent" data-v="${v.toLocaleString('pt-BR')}" aria-pressed="${num2(F.ent)===v}">${p}%</button>`}).join('')}</span>`:''}</label>`;
   return `<div class="tf">${f('valor','Valor do carro (R$)')}${f('ent','Entrada (R$)')}${f('n','Prazo (meses)')}${f('taxa','Taxa de juros (% ao mês)')}</div>${out}`;
 }
 
@@ -5149,7 +5183,7 @@ const campo=(t,k,rot,{suf='',tipo='num',opts=null,ajuda=''}={})=>{
   const id=`f-${t}-${k}`,v=fget(t,k);
   if(opts)return `<label>${rot}<select class="field" id="${id}" data-h="fld" data-t="${t}" data-k="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v)?'selected':''}>${esc(b)}</option>`).join('')}</select>${ajuda?`<span class="mut">${ajuda}</span>`:''}</label>`;
   const st=/quilometragem|odômetro/i.test(rot)?100:passoDe(suf,k,num2(v)),qa=atalhosCampo(t,k,rot,suf);
-  return `<label class="fl">${rot}${suf?` <span class="mut">(${suf})</span>`:''}${stepIn(t,k,st,`<input class="field" id="${id}" data-h="fld" data-t="${t}" data-k="${k}" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(v)}">`,rot)}${qa}${ajuda?`<span class="mut">${ajuda}</span>`:''}</label>`;
+  return `<label class="fl"><span class="fl-r">${rot}${suf?` <span class="mut">(${suf})</span>`:''}</span>${stepIn(t,k,st,`<input class="field" id="${id}" data-h="fld" data-t="${t}" data-k="${k}" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(v)}">`,rot)}${qa}${ajuda?`<span class="mut fl-a">${ajuda}</span>`:''}</label>`;
 };
 const bad='<p class="notice">Preencha os campos com números maiores que zero para ver o resultado.</p>';
 const R2=v=>brl2(v),RK=v=>`R$ ${v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
@@ -5324,23 +5358,24 @@ function vendasOpts(){
 function vendasControles(){
   const {marcas,per,segs}=vendasOpts();
   const sel=(id,k,rot,arr,val)=>`<label>${rot}<select class="field" id="${id}" data-h="vsSet" data-k="${k}">${arr.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(val)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
-  return `<div class="tf vf">${sel('vs-per','per','Período',per,VS.per)}<label>Buscar modelo<input class="field" id="vs-q" data-h="vsBusca" placeholder="Ex.: Strada, Dolphin" value="${esc(VS.q)}" autocomplete="off"></label>${sel('vs-grupo','grupo','Tipo',[['','Todos'],['A','Automóveis'],['C','Comerciais leves']],VS.grupo)}${sel('vs-seg','seg','Segmento',segs,VS.seg)}${sel('vs-marca','marca','Marca',[['','Todas as marcas'],...marcas.map(m=>[m,m])],VS.marca)}${VS.aba==='modelos'?sel('vs-ord','ord','Ordenar por',[['vendas','Mais vendidos'],['var','Maior variação'],['nome','Nome']],VS.ord):''}</div>`;
+  const seg=(rot,h,arr,val)=>`<div class="fgrp"><span>${rot}</span><div class="seg-tabs vt" role="group" aria-label="${rot}">${arr.map(([k,l])=>`<button data-h="${h}" data-id="${k}" aria-pressed="${val===k}">${l}</button>`).join('')}</div></div>`;
+  const mod=VS.aba==='modelos',grupos=CATG_N.slice(1).filter(([v])=>v!=='g:suv').map(([v,l])=>[v,l+(v==='g:outros'?'':' (todos)')]);
+  return `<div class="tf vf">${sel('vs-per','per','Período',per,VS.per)}
+  ${mod?`<label>Buscar modelo<input class="field" id="vs-q" data-h="vsBusca" type="search" placeholder="Ex.: Strada, Dolphin" value="${esc(VS.q)}" autocomplete="off"></label>${sel('vs-marca','marca','Marca',[['','Todas as marcas'],...marcas.map(m=>[m,m])],VS.marca)}`:''}
+  ${seg('Mostrar','vsAba',[['modelos','Por modelo'],['marcas','Por marca']],VS.aba)}
+  ${seg('Tipo de venda','vsTipo',TIPOS_V,VS.tipo)}
+  ${sel('vs-grupo','grupo','Tipo de veículo',[['','Carros e comerciais leves'],['A','Só automóveis'],['C','Só comerciais leves']],VS.grupo)}
+  ${mod?sel('vs-seg','seg','Segmento',[segs[0],...grupos,...segs.slice(1)],VS.seg)+sel('vs-ord','ord','Ordenar por',[['vendas','Mais vendidos'],['var','Maior alta'],['nome','Nome']],VS.ord):''}</div>`;
 }
 /* Categorias simples (toque rápido) e, dentro delas, os segmentos da Fenabrave */
 const CATG={hatch:['entrada','hatch_pequeno','hatch_medio'],seda:['sedan_pequeno','sedan_compacto','sedan_medio','sedan_grande'],suv:['suv'],picape:['picape_pequena','picape_grande'],outros:['perua_media','perua_grande','monovolume','minivan','esportivo','furgao','furgao_pequeno','outros']};
 const CATG_N=[['','Todos'],['g:hatch','Hatch'],['g:seda','Sedã'],['g:suv','SUV'],['g:picape','Picape'],['g:outros','Outros']];
+const vsAtivos=()=>[VS.per!==ULT,VS.grupo,VS.tipo!=='total',VS.aba!=='modelos',...(VS.aba==='modelos'?[VS.marca,VS.q.trim(),VS.ord!=='vendas',VS.seg&&!VS.seg.startsWith('g:')]:[])].filter(Boolean).length;
+const filtroBtn=(rot,n)=>`<button class="fbtn" data-h="abreFiltro" data-id="rank" aria-haspopup="dialog">${IC.filtro}<span>${rot}</span>${n?`<b>${n}</b>`:''}</button>`;
+/* Uma única linha: o botão Filtrar e as categorias mais usadas. O resto mora na folha de filtros. */
 function fbarVendas(){
-  const {marcas,per}=vendasOpts();const gsel=VS.seg.startsWith('g:')?VS.seg:(Object.keys(CATG).find(k=>CATG[k].includes(VS.seg))?'g:'+Object.keys(CATG).find(k=>CATG[k].includes(VS.seg)):'');
-  const chip=(k,v,l,on)=>`<button class="vchip" data-h="vsChip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
-  const subs=gsel?CATG[gsel.slice(2)].filter(sg=>VENDAS.modelos.some(m=>m.seg===sg)):[];
-  const sel=(id,k,arr,val,rot)=>`<label class="vqsel"><span>${rot}</span><select class="field" id="${id}" data-h="vsSet" data-k="${k}">${arr.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(val)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
-  const algum=VS.grupo||VS.seg||VS.marca||VS.q.trim()||VS.per!==ULT;
-  return `<div class="vq" role="group" aria-label="Filtros dos mais vendidos">
-   <div class="vrow vchips" aria-label="Categoria">${CATG_N.map(([v,l])=>chip('seg',v,l,v===''?!VS.seg:gsel===v)).join('')}</div>
-   ${subs.length>1?`<div class="vrow vchips sub">${chip('seg',gsel,'Todos os '+(CATG_N.find(x=>x[0]===gsel)||['',''])[1].toLowerCase(),VS.seg===gsel)}${subs.map(sg=>chip('seg',sg,VENDAS.segmentos[sg]||sg,VS.seg===sg)).join('')}</div>`:''}
-   <div class="vrow vchips" aria-label="Tipo de veículo">${[['','Carros e comerciais'],['A','Só automóveis'],['C','Só comerciais leves']].map(([v,l])=>chip('grupo',v,l,VS.grupo===v)).join('')}</div>
-   <div class="vrow vsels">${sel('vs-per','per',per,VS.per,'Período')}${sel('vs-marca','marca',[['','Todas'],...marcas.map(m=>[m,m])],VS.marca,'Marca')}<label class="vqsel"><span>Modelo</span><input class="field" id="vs-q" data-h="vsBusca" placeholder="Buscar: Strada, Onix…" value="${esc(VS.q)}" autocomplete="off"></label>${VS.aba==='modelos'?sel('vs-ord','ord',[['vendas','Mais vendidos'],['var','Maior alta'],['nome','Nome']],VS.ord,'Ordem'):''}</div>
-   ${algum?'<button class="lk vlimpa" data-h="limpaFiltro" data-id="rank">Limpar filtros</button>':''}</div>`;
+  const g=Object.keys(CATG).find(k=>CATG[k].includes(VS.seg)),gsel=VS.seg.startsWith('g:')?VS.seg:g?'g:'+g:'';
+  return `<div class="rk-bar" role="group" aria-label="Filtros dos mais vendidos">${filtroBtn('Filtrar',vsAtivos())}${VS.aba==='modelos'?CATG_N.map(([v,l])=>`<button class="vchip" data-h="vsChip" data-k="seg" data-v="${v}" aria-pressed="${v===''?!VS.seg:gsel===v}">${l}</button>`).join(''):''}</div>`;
 }
 function rankControles(){
   if(RS.kind==='vendas')return vendasControles();
@@ -5348,11 +5383,7 @@ function rankControles(){
   return `<div class="tf"><label>Categoria<select class="field" id="rk-cat" data-h="rkCat"><option value="">Todas as categorias</option>${cats.map(c=>`<option value="${esc(c)}" ${RS.cat===c?'selected':''}>${esc(catCurta(c))}</option>`).join('')}</select></label></div>`;
 }
 function vendasCorpo(){
-  const opts=[...VENDAS.meses].reverse().map(m=>[m,mesNome(m)]);
-  const r=vendasConsulta(VS),marcas=[...new Set(VENDAS.modelos.map(m=>m.marca))].sort((a,b)=>a.localeCompare(b,'pt'));
-  const sel=(id,k,rot,arr,val)=>`<label>${rot}<select class="field" id="${id}" data-h="vsSet" data-k="${k}">${arr.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(val)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
-  const per=[['m3','Últimos 3 meses'],['m6','Últimos 6 meses'],['m12','Últimos 12 meses'],['m24','Últimos 24 meses'],['ano26','Acumulado de 2026'],['ano25','Acumulado de 2025'],...opts.map(([a,b])=>[a,'Mês: '+b])];
-  const segs=[['','Todos os segmentos'],...Object.entries(VENDAS.segmentos).filter(([k])=>!VS.grupo||(VS.grupo==='C'?/picape|furgao/.test(k):!/picape|furgao/.test(k)))];
+  const r=vendasConsulta(VS);
   let corpo='';
   if(VS.aba==='marcas'){
     const mk=vendasMarcas(VS.per,VS.grupo,VS.tipo),mx=mk[0]?mk[0].v:0,tot=mk.reduce((a,x)=>a+x.v,0);
@@ -5363,15 +5394,13 @@ function vendasCorpo(){
     <ol class="rk big vlist">${r.l.slice(0,VS.n).map((x,i)=>`<li class="rv" data-h="vsDet" data-id="${esc(x.m.id)}" tabindex="0" role="button" aria-label="Ver os 24 meses de ${esc(x.m.modelo)}"><span class="pos p${Math.min(i+1,4)}">${i+1}</span><span class="nm"><b>${esc(x.m.modelo)}</b><span class="mut">${esc(x.m.marca)} · ${esc(VENDAS.segmentos[x.m.seg])}</span>${dvMini(x)?`<span class="dvrow">${dvMini(x)}</span>`:''}</span><span class="vl2"><b>${fmtN(x.cur)}</b><i class="${x.var==null?'':x.var>=0?'up':'dn'}">${x.var==null?'':(x.var>=0?'+':'')+n1(x.var)+'%'}</i></span></li>`).join('')}</ol>
     ${r.l.length>VS.n?`<p class="more"><button class="btn btn-ghost" data-h="vsMais">Mostrar mais (${r.l.length-VS.n})</button></p>`:''}${r.l.length?'':'<div class="empty2"><b>Nada encontrado</b>Mude os filtros ou a busca.</div>'}`;
   }
-  return `<p class="mut rk-src">Emplacamentos por modelo, direto dos informativos da Fenabrave (${esc(VENDAS.edicao)}).</p>
-  <section class="sec rk-vendas">
-  <div class="seg-tabs vt" role="tablist" aria-label="Tipo de venda">${TIPOS_V.map(([k,l])=>`<button role="tab" data-h="vsTipo" data-id="${k}" aria-pressed="${VS.tipo===k}">${l}</button>`).join('')}</div>
-  ${(()=>{const dr=dvResumo(VS.per);return dr?`<p class="dvres"><b>Venda direta no período:</b> automóveis ${n1(dr.A)}% · comerciais leves ${n1(dr.C)}%</p>`:''})()}
-  <div class="xrow" style="margin:0 0 8px">${xpBtn('dvinfo','O que é venda direta?')}</div>${xp('dvinfo','<div class="dvinfo"><p><b>Venda direta</b> é quando a nota fiscal é emitida pela própria montadora: vendas corporativas para frotistas e locadoras e, nas concessionárias, vendas a taxistas, produtores rurais, pessoas com deficiência e outros enquadramentos.</p><p><b>Varejo</b> são as demais vendas, feitas pela rede de concessionárias ao consumidor.</p><p>A Fenabrave recomenda cautela: o percentual de venda direta sobe também quando o varejo cai.</p></div>')}
-  <div class="trail static" role="tablist"><button class="chip" data-h="vsAba" data-id="modelos" aria-pressed="${VS.aba==='modelos'}">Por modelo</button><button class="chip" data-h="vsAba" data-id="marcas" aria-pressed="${VS.aba==='marcas'}">Por marca</button></div>
-  ${fbarVendas()}
-  ${r?`<p class="mut" role="status">${esc(r.p.rot)}${r.p.ant?` · variação contra ${esc(r.p.antRot)}`:''} · ${r.l.length} ${plural(r.l.length,'modelo','modelos')} · ${fmtN(r.total)} emplacamentos nos modelos listados.</p>`:''}
-  ${corpo}<p class="foot">Fonte: Fenabrave, Informativo de Emplacamentos. Os números são de emplacamentos (registros de veículos novos), não de unidades produzidas. A Fenabrave lista os modelos mais emplacados de cada segmento, então a soma dos modelos fica entre 93% e 98% do total oficial de cada mês. Valores de meses anteriores seguem a revisão publicada pela própria Fenabrave na edição seguinte.</p></section>`;
+  const dr=dvResumo(VS.per),partes=[r&&r.p.rot,VS.tipo==='total'?'':VS.tipo==='direta'?'só venda direta':'só varejo',VS.marca,VS.q.trim()&&'“'+VS.q.trim()+'”',VS.seg&&!VS.seg.startsWith('g:')&&VENDAS.segmentos[VS.seg]].filter(Boolean);
+  return `<section class="sec rk-vendas">${fbarVendas()}
+  ${r?`<p class="rk-status" role="status"><span>${esc(partes.join(' · '))}${VS.aba==='modelos'?` · ${r.l.length} ${plural(r.l.length,'modelo','modelos')}`:''}</span>${vsAtivos()||VS.seg?'<button class="lk" data-h="limpaFiltro" data-id="rank">Limpar</button>':''}</p>`:''}
+  ${corpo}
+  <div class="rk-nota">${dr?`<p class="dvres"><b>Venda direta no período:</b> automóveis ${n1(dr.A)}% · comerciais leves ${n1(dr.C)}%</p>`:''}
+  <div class="xrow">${xpBtn('dvinfo','O que é venda direta?')}</div>${xp('dvinfo','<div class="dvinfo"><p><b>Venda direta</b> é quando a nota fiscal é emitida pela própria montadora: vendas corporativas para frotistas e locadoras e, nas concessionárias, vendas a taxistas, produtores rurais, pessoas com deficiência e outros enquadramentos.</p><p><b>Varejo</b> são as demais vendas, feitas pela rede de concessionárias ao consumidor.</p><p>A Fenabrave recomenda cautela: o percentual de venda direta sobe também quando o varejo cai.</p></div>')}</div>
+  <p class="foot">Fonte: Fenabrave, Informativo de Emplacamentos (${esc(VENDAS.edicao)}). São registros de veículos novos, não unidades produzidas.${r&&r.p.ant?` A variação compara com ${esc(r.p.antRot)}.`:''} A soma dos modelos listados fica entre 93% e 98% do total oficial de cada mês, e meses anteriores seguem a revisão da própria Fenabrave.</p></section>`;
 };
 function graficoDV(meses,d,r){
   const W=560,H=190,pl=46,pr=8,pt=10,pb=30,n=meses.length,tot=meses.map((_,i)=>(d[i]||0)+(r[i]||0)),mx=Math.max(...tot,1),bw=(W-pl-pr)/n*.68,x=i=>pl+(W-pl-pr)*(i+.5)/n,y=a=>pt+(H-pt-pb)*(1-a/mx);
@@ -5426,20 +5455,21 @@ function miniRanking(n=5){
   return `<ol class="rk">${l.map((x,i)=>rkLinha(x,i,x.v/mx*100)).join('')}</ol>`;
 }
 SCREENS.vendas=function(){RS.kind='vendas';return SCREENS.rankings()};
+const RK_EXPL={econ:'Quantos km por litro cada carro faz',etanol:'Km por litro com etanol, só carros flex',autonomia:'Quantos km cada elétrico roda com a bateria cheia',efic:'Energia gasta em 100 km: quanto menor, melhor',co2:'Gramas de CO₂ por km: quanto menor, melhor',plugin:'Quantos km rodam só na bateria'};
 SCREENS.rankings=function(){
-  const ex=RK_EXTRA[RS.kind];if(ex){const chips=[['vendas','Mais vendidos'],...Object.entries(RK_EXTRA).map(([k,o])=>[k,o.t]),...Object.entries(RK_TIPOS).map(([k,[t]])=>[k,t])];
-    return hubnav('rankings')+`<main class="wrap wide"><section class="sec rk-head"><div class="rk-hrow"><span class="kicker">Rankings</span><button class="story-b" data-h="story" aria-label="Criar imagem para Stories">${IC.camera}<span>Stories</span></button></div><h1>${ex.h}</h1></section>${rkChipsHtml(chips)}${ex.corpo()}</main>`}
-  const vend=RS.kind==='vendas';
-  const cats=[...new Set(CAT.map(r=>r.cat))].sort();const asc=RS.kind==='efic'||RS.kind==='co2';
-  const l=vend?[]:(rankingCat(RS.kind,{cat:RS.cat,n:15})||[]);const best=l[0]?l[0].v:1;
-  const usaCat=!vend&&!['autonomia','efic','plugin'].includes(RS.kind);
+  const ex=RK_EXTRA[RS.kind],vend=RS.kind==='vendas',tp=RK_TIPOS[RS.kind];
   const chips=[['vendas','Mais vendidos'],...Object.entries(RK_EXTRA).map(([k,o])=>[k,o.t]),...Object.entries(RK_TIPOS).map(([k,[t]])=>[k,t])];
-  return hubnav('rankings')+`<main class="wrap wide"><section class="sec rk-head"><div class="rk-hrow"><span class="kicker">Rankings</span><button class="story-b" data-h="story" aria-label="Criar imagem para Stories">${IC.camera}<span>Stories</span></button></div><h1>${vend?'Mais vendidos do Brasil':RK_TIPOS[RS.kind][0]}</h1></section>
-  ${rkChipsHtml(chips)}
-  ${vend?vendasCorpo():`${usaCat?fbarHtml('rank','Categoria',RS.cat?[catCurta(RS.cat)]:['Todas'],RS.cat?1:0):''}
-  <p class="mut rk-src">${esc(RK_TIPOS[RS.kind][1])}. Mostra a melhor versão de cada modelo e motor.</p>
-  ${l.length?`<ol class="rk big">${l.slice(0,5).map((x,i)=>rkLinha(x,i,asc?best/x.v*100:x.v/best*100)).join('')}</ol>${l.length>5?xp('rk-'+RS.kind,'<ol class="rk big">'+l.slice(5).map((x,i)=>rkLinha(x,i+5,asc?best/x.v*100:x.v/best*100)).join('')+'</ol>')+'<div class="xrow">'+xpBtn('rk-'+RS.kind,'Ver os 15 primeiros')+'</div>':''}`:'<div class="empty2"><b>Nada nesta combinação</b>Escolha outra categoria.</div>'}
-  <p class="foot">Fonte: Tabela PBE Veicular 2026 (Inmetro/Conpet). O consumo do Inmetro é medido em laboratório e costuma ser mais favorável que o uso real.</p>`}</main>`;
+  let corpo;
+  if(ex)corpo=ex.corpo();else if(vend)corpo=vendasCorpo();
+  else{
+    const asc=RS.kind==='efic'||RS.kind==='co2',l=rankingCat(RS.kind,{cat:RS.cat,n:15})||[],best=l[0]?l[0].v:1,usaCat=!['autonomia','efic','plugin'].includes(RS.kind);
+    const lin=(x,i)=>rkLinha(x,i,asc?best/x.v*100:x.v/best*100);
+    corpo=`${usaCat?`<div class="rk-bar">${filtroBtn(RS.cat?esc(catCurta(RS.cat)):'Todas as categorias',0)}${RS.cat?'<button class="lk" data-h="limpaFiltro" data-id="rank">Limpar</button>':''}</div>`:''}
+  <p class="rk-status"><span>${esc(RK_EXPL[RS.kind]||tp[1])}</span></p>
+  ${l.length?`<ol class="rk big">${l.slice(0,5).map(lin).join('')}</ol>${l.length>5?xp('rk-'+RS.kind,'<ol class="rk big">'+l.slice(5).map((x,i)=>lin(x,i+5)).join('')+'</ol>')+'<div class="xrow">'+xpBtn('rk-'+RS.kind,'Ver os 15 primeiros')+'</div>':''}`:'<div class="empty2"><b>Nada nesta combinação</b>Escolha outra categoria.</div>'}
+  <p class="foot">Fonte: Tabela PBE Veicular 2026 (Inmetro/Conpet), com a melhor versão de cada modelo e motor. O consumo do Inmetro é medido em laboratório e costuma ser mais favorável que o uso real.</p>`}
+  return hubnav('rankings')+`<main class="wrap wide"><section class="sec rk-head"><div class="rk-hrow"><h1>${ex?ex.h:vend?'Mais vendidos do Brasil':tp[0]}</h1><button class="story-b" data-h="story" aria-label="Criar imagem para Stories">${IC.camera}<span>Stories</span></button></div></section>
+  ${rkChipsHtml(chips)}${corpo}</main>`;
 };
 
 function catControles(){
@@ -5631,13 +5661,13 @@ RK_EXTRA.custokm={t:'Mais barato de rodar',h:'Os carros mais baratos por quilôm
   const {p,l}=rankCustoKm({uf:CK.uf,tipo:CK.tipo,modoPlug:CK.modo}),top=l.slice(0,CK.n),mx=top.length?top[top.length-1].c.rkm:1;
   const tipos=[['','Todos'],['Combustão','Combustão'],['Híbrido','Híbridos'],['Plug-in','Plug-in'],['Elétrico','Elétricos']];
   const fonte=c=>c.fonte==='energia'?(c.plug?`na tomada · ${n1(c.kwhKm*100)} kWh/100 km · ${Math.round(c.aut||0)} km elétricos`:`${n1(c.kwhKm*100)} kWh/100 km`):c.fonte;
-  return `<p class="mut rk-src">Custo de energia para rodar 1 km, com o consumo oficial do Inmetro (média cidade e estrada), o preço do combustível da semana no estado (ANP) e a tarifa de energia. Nos flex vale o combustível mais barato para aquele carro.</p>
-  <div class="vrow vsels"><label class="vqsel"><span>Estado</span><select class="field" data-h="ckUf"><option value="">Brasil (média)</option>${UFS.map(u=>`<option ${CK.uf===u?'selected':''}>${u}</option>`).join('')}</select></label>
-  <label class="vqsel"><span>Plug-in</span><select class="field" data-h="ckModo"><option value="ele" ${CK.modo==='ele'?'selected':''}>Carregando na tomada</option><option value="comb" ${CK.modo==='comb'?'selected':''}>Só no combustível</option></select></label></div>
-  <div class="vq" role="group" aria-label="Tipo">${tipos.map(([k,t])=>`<button class="vchip" data-h="ckTipo" data-k="${k}" aria-pressed="${CK.tipo===k}">${t}</button>`).join('')}</div>
-  <p class="mut">Preços usados: gasolina ${reais(p.gas)}, etanol ${reais(p.eta)}, diesel ${reais(p.die)} por litro e energia ${reais(p.kwh)} por kWh.</p>
+  return `<div class="rk-bar" role="group" aria-label="Filtros">
+  <select class="field rk-sel" data-h="ckUf" aria-label="Estado"><option value="">Brasil</option>${UFS.map(u=>`<option ${CK.uf===u?'selected':''}>${u}</option>`).join('')}</select>${tipos.map(([k,t])=>`<button class="vchip" data-h="ckTipo" data-k="${k}" aria-pressed="${CK.tipo===k}">${t}</button>`).join('')}</div>
+  ${CK.tipo==='Plug-in'?`<label class="vqsel"><span>Como você usaria o plug-in</span><select class="field" data-h="ckModo"><option value="ele" ${CK.modo==='ele'?'selected':''}>Carregando na tomada</option><option value="comb" ${CK.modo==='comb'?'selected':''}>Só no combustível</option></select></label>`:''}
+  <p class="rk-status"><span>Só energia ou combustível, com os preços ${CK.uf?'em '+esc(CK.uf):'médios do Brasil'}</span></p>
   <ol class="rk big">${top.map((x,i)=>rkL(i,x.r.modelo,`${x.r.marca} · ${fonte(x.c)} · ${reais(x.c.rkm*1000)} a cada 1.000 km`,Math.max(8,(mx?x.c.rkm/mx:1)*100),reais(x.c.rkm)+'/km','')).join('')}</ol>
   ${l.length>CK.n?'<p class="more"><button class="btn btn-ghost" data-h="ckMais">Ver mais</button></p>':''}
+  <p class="foot">Preços usados: gasolina ${reais(p.gas)}, etanol ${reais(p.eta)}, diesel ${reais(p.die)} por litro e energia ${reais(p.kwh)} por kWh. Nos flex vale o combustível mais barato para aquele carro.</p>
   <p class="foot">Fontes: Inmetro, PBE Veicular 2026; ANP, levantamento semanal de preços${typeof D_ANP!=='undefined'?' ('+esc(D_ANP.semana)+')':''}; ${typeof D_TARIFA!=='undefined'?'ANEEL, tarifa residencial com impostos':'tarifa de energia residencial de referência (ajuste na ferramenta Recarga do elétrico)'}. Não inclui seguro, IPVA, revisões e desvalorização: veja a ferramenta Custo real de ter o carro.</p>`}};
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;if(t.dataset.h==='ckUf'){CK.uf=t.value;render()}else if(t.dataset.h==='ckModo'){CK.modo=t.value;render()}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-h="ckTipo"],[data-h="ckMais"]');if(!t)return;e.stopImmediatePropagation();if(t.dataset.h==='ckMais')CK.n+=20;else{CK.tipo=t.dataset.k;CK.n=20}render()});
@@ -5773,7 +5803,7 @@ function toolManutencao(){
 TOOLFN.eletrico=toolEletrico;TOOLFN.manutencao=toolManutencao;
 /* ===================== NOTÍCIAS (coletadas de 3 em 3 horas de feeds públicos; só título, resumo curto e link para a fonte) ===================== */
 const NW={itens:[],gerado:'',carregado:false,aba:'BR',n:20};
-async function carregaNoticias(){if(NW.carregado)return;try{const r=await fetch('noticias.json?v='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const d=await r.json();NW.itens=Array.isArray(d.itens)?d.itens.filter(x=>x&&/^https:\/\//.test(x.url||'')):[];NW.gerado=d.gerado||''}}catch(e){}NW.carregado=true;if(['intro','noticias'].includes(S.screen))render()}
+async function carregaNoticias(quieto){if(NW.carregado)return;try{const r=await fetch('noticias.json?v='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const d=await r.json();NW.itens=Array.isArray(d.itens)?d.itens.filter(x=>x&&/^https:\/\//.test(x.url||'')):[];NW.gerado=d.gerado||''}}catch(e){}NW.carregado=true;if(!quieto&&['intro','noticias'].includes(S.screen))atualizaTela()}
 function quando(iso){const t=new Date(iso).getTime();if(!t)return '';const m=Math.round((Date.now()-t)/6e4);if(m<60)return m<=1?'agora':`há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
 const nwItem=x=>`<a class="nw" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="nwf">${esc(x.fonte)}${x.pais==='INT'?' · internacional':''} · ${quando(x.data)}</span><b>${esc(x.titulo)}</b>${x.resumo?`<span class="nwr">${esc(String(x.resumo).slice(0,160))}${String(x.resumo).length>160?'…':''}</span>`:''}${x.traduzido?'<span class="nwt">Título traduzido automaticamente</span>':''}<span class="nwl2">Ler na fonte ↗</span></a>`;
 SCREENS.noticias=function(){
@@ -5792,7 +5822,7 @@ const precoUF=(uf,tipo)=>{const o=ANP&&ANP.uf&&ANP.uf[uf];const v=o&&o[tipo];ret
 const ufPerfil=()=>(PM.me&&UFS.includes(PM.me.uf))?PM.me.uf:'';
 const fmtBR=v=>String(Math.round(v*100)/100).replace('.',',');
 F0.bolso={orc:'3500',ent:'30000',n:'48',taxa:'1,79',km:'1000',uf:'GO',gas:'6,39',tipo:'',ord:'preco'};
-F0.recarga={id:'',casa:'0,85',pub:'2,20',kw:'7',km:'1000',gas:'6,39'};
+F0.recarga={ma:'',mo:'',id:'',casa:'0,85',pub:'2,20',kw:'7',km:'1000',gas:'6,39'};
 function aliqMedia(uf){const f=IPVA_FAIXA[uf];return f?(f[0]+f[1])/2:3}
 function custoMensalCarro(c,o){const fin=Math.max(0,c.p-o.ent),i=o.taxa/100,parc=fin>0?pmt(fin,i,o.n):0;
   const kml=c.fuel==='ev'?null:((c.cg||[10,12])[0]+(c.cg||[10,12])[1])/2;const comb=c.fuel==='ev'?o.km*0.14*0.85:o.km/kml*o.gas;
@@ -5815,16 +5845,21 @@ function toolBolso(){
   <p class="foot">Estimativas: tabela Price, IPVA pela alíquota média do estado, seguro por perfil de risco do modelo e consumo oficial do Inmetro. Confirme na concessionária e na seguradora.</p>`;
 }
 function toolRecarga(){
-  const evs=CAT.filter(r=>r.tipo==='Elétrico'&&r.mj>0&&r.aut>0).sort((a,b)=>(a.marca+a.modelo+a.versao).localeCompare(b.marca+b.modelo+b.versao,'pt'));
-  const id=fget('recarga','id')||'0',r=evs[+id]||evs[0];
+  const evs=CAT.filter(r=>r.tipo==='Elétrico'&&r.mj>0&&r.aut>0),nat=(a,b)=>a.localeCompare(b,'pt',{numeric:true}),uni=l=>[...new Set(l)].sort(nat);
+  const marcas=uni(evs.map(r=>r.marca)),ma=marcas.includes(fget('recarga','ma'))?fget('recarga','ma'):'';
+  const mods=ma?uni(evs.filter(r=>r.marca===ma).map(r=>r.modelo)):[],mo=mods.length===1?mods[0]:mods.includes(fget('recarga','mo'))?fget('recarga','mo'):'';
+  const vers=mo?evs.filter(r=>r.marca===ma&&r.modelo===mo).sort((a,b)=>nat(a.versao,b.versao)):[],r=vers.length===1?vers[0]:vers.find(x=>x.versao===fget('recarga','id'))||null;
+  const sel=(k,rot,v,l,vazio,off)=>`<label>${rot}<select class="field" id="f-recarga-${k}" data-h="fld" data-t="recarga" data-k="${k}" ${off?'disabled':''}><option value="">${vazio}</option>${l.map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+  const escolha=`<div class="esc3">${sel('ma','Marca',ma,marcas,'Escolha a marca')}${sel('mo','Modelo',mo,mods,ma?'Escolha o modelo':'Primeiro a marca',!ma)}${sel('id','Versão',r?r.versao:'',[...new Set(vers.map(x=>x.versao))],mo?'Escolha a versão':'Primeiro o modelo',!mo)}</div>`;
   const casa=fnum('recarga','casa'),pub=fnum('recarga','pub'),kw=fnum('recarga','kw'),km=fnum('recarga','km'),gas=fnum('recarga','gas');
-  let out=bad;
+  let out=r?bad:'';
   if(r&&casa>0&&pub>0&&kw>0&&km>0&&gas>0){const kwhKm=r.mj/3.6,bat=r.aut*kwhKm,h=bat*0.9/(kw*0.9),hp=bat*0.7/50;
     out=resBox(`${esc(r.marca+' '+r.modelo)} · ${esc(r.versao)}`,`${R2(km*kwhKm*casa)} por mês carregando em casa`,`<p>Consumo oficial: <b>${n1(kwhKm*100)} kWh a cada 100 km</b>. Autonomia oficial: <b>${Math.round(r.aut)} km</b> (bateria útil estimada em ${Math.round(bat)} kWh).</p>
     <p>Carga de 10% a 100% no carregador de ${n1(kw)} kW: cerca de <b>${(h).toFixed(1).replace('.',',')} h</b>. Num carregador rápido de 50 kW, de 10% a 80%: cerca de <b>${Math.round(hp*60)} min</b>.</p>
     <div class="cmp"><table><thead><tr><th></th><th>Em casa</th><th>Carregador público</th><th>Carro a gasolina (12 km/l)</th></tr></thead><tbody><tr><td>Carga completa</td><td>${R2(bat*casa)}</td><td>${R2(bat*pub)}</td><td>—</td></tr><tr><td>Por km</td><td>${RK(kwhKm*casa)}</td><td>${RK(kwhKm*pub)}</td><td>${RK(gas/12)}</td></tr><tr><td>Por mês (${Math.round(km)} km)</td><td>${R2(km*kwhKm*casa)}</td><td>${R2(km*kwhKm*pub)}</td><td>${R2(km/12*gas)}</td></tr></tbody></table></div>`)}
   const pg=precoUF(ufPerfil(),'gasolina');
-  return `<label>Carro elétrico<select class="field" id="f-recarga-id" data-h="fld" data-t="recarga" data-k="id">${evs.map((x,i)=>`<option value="${i}" ${String(i)===String(id)?'selected':''}>${esc(x.marca+' '+x.modelo+' · '+x.versao)}</option>`).join('')}</select><span class="mut">Lista oficial do Inmetro (PBE Veicular 2026).</span></label>
+  if(!r)return `<p class="mut">Escolha o elétrico para ver quanto custa e quanto demora para carregar.</p>${escolha}<p class="foot">${evs.length} versões elétricas na lista oficial do Inmetro (PBE Veicular 2026).</p>`;
+  return `${escolha}
   <div class="tf">${campo('recarga','casa','Preço do kWh em casa',{suf:'R$'})}${campo('recarga','pub','Preço do kWh no carregador público',{suf:'R$'})}${campo('recarga','kw','Potência do seu carregador',{suf:'kW'})}${campo('recarga','km','Quanto roda por mês',{suf:'km'})}${campo('recarga','gas','Preço da gasolina, para comparar',{suf:'R$/l',ajuda:pg?`Média no seu estado: R$ ${fmtBR(pg)} (ANP).`:''})}</div>${out}`;
 }
 Object.assign(TOOLFN,{bolso:toolBolso,recarga:toolRecarga});
@@ -6248,8 +6283,8 @@ const MCALC={
 const MC={aj:{},seg:'',hseg:'serv',uid:null,carros:null,sel:null,serv:[],leit:[],abs:[],dps:[],busy:false,erro:'',form:null,f:{},msg:'',view:'painel',fipe:{},fl:{},plano:false,confirma:null,nServ:20,nAb:20,nDp:20,salvando:false};
 const mcCarro=()=>(MC.carros||[]).find(c=>c.id===MC.sel)||(MC.carros||[])[0]||null;
 const mcReg=()=>({servicos:MC.serv,leituras:MC.leit,abast:MC.abs,despesas:MC.dps});
-function mcPinta(){if(typeof S==='undefined'||S.screen!=='meucarro')return;const y=typeof scrollY==='number'?scrollY:0;render();try{scrollTo(0,y)}catch(e){}}
-async function carregaMeuCarro(silencioso){
+function mcPinta(){if(typeof S==='undefined'||S.screen!=='meucarro')return;const y=typeof scrollY==='number'?scrollY:0;render();try{scrollTo({top:y,behavior:'instant'})}catch(e){}}
+async function carregaMeuCarro(silencioso,semPintar){
   if(!PM.me){MC.carros=null;MC.uid=null;return}
   if(MC.uid!==PM.me.uid){Object.assign(MC,{uid:PM.me.uid,carros:null,sel:null,serv:[],leit:[],abs:[],dps:[],fipe:{},form:null,view:'painel'})}
   MC.busy=true;MC.erro='';
@@ -6261,7 +6296,7 @@ async function carregaMeuCarro(silencioso){
   }catch(e){MC.erro=e.message||ERR.generico;if(MC.carros===null)MC.carros=[]}
   MC.busy=false;
   const c=mcCarro();if(c&&c.fipe_ano&&!MC.fipe[c.id])mcFipe(c,false);
-  if(!silencioso||S.screen==='meucarro')mcPinta();else if(S.screen==='intro'&&typeof render==='function'){const y=scrollY;render();try{scrollTo(0,y)}catch(e){}}
+  if(!silencioso||S.screen==='meucarro')mcPinta();else if(S.screen==='intro'&&!semPintar&&typeof atualizaTela==='function')atualizaTela();
 }
 
 /* ---------- Tabela FIPE do carro (reaproveita a consulta e o limite por pessoa) ---------- */
@@ -6880,21 +6915,49 @@ function tituloAtual(){
   return NOMES[S.screen]?NOMES[S.screen]+' | PossantMatch':'PossantMatch | Acelere a escolha do seu próximo carro';
 }
 /* Chamada ao fim de cada render: ajusta título e endereço (o botão Voltar do navegador passa a funcionar). */
-let telaAnim='';
+let telaAnim='',COMVT=false;
+const chaveTela=()=>S.screen+(S.screen==='perfil'?':'+S.perfil:S.screen==='post'?':'+S.post:S.screen==='ferramentas'?':'+(T.hub?'hub':T.tool):S.screen==='q'?':'+S.step:'');
+/* A entrada animada só toca quando a tela muda. Redesenhar a mesma tela (dado novo, filtro) é imediato, sem repetir animação. */
+let TROCANDO=false,CAPAVISTA=false;
+function antesRender(){
+  try{const k=chaveTela(),mesma=k===telaAnim,r=document.documentElement;
+    r.classList.toggle('quieto',mesma||(S.screen==='intro'&&CAPAVISTA));
+    TROCANDO=!mesma;if(S.screen==='intro')CAPAVISTA=true}catch(e){}
+}
+/* Atualiza a tela atual trocando só os pedaços que mudaram: nada pisca, rola ou perde o foco. */
+function atualizaTela(){
+  try{
+    const app=document.getElementById('app'),h=htmlDaTela();
+    if(h===HTMLTELA)return;
+    const a=document.createElement('template'),b=document.createElement('template');
+    if(HTMLTELA===null||!a.content||chaveTela()!==telaAnim)return render();
+    a.innerHTML=HTMLTELA;b.innerHTML=h;
+    if(!remenda(app,a.content,b.content,0))return render();
+    HTMLTELA=h;TROCANDO=false;animaTela();
+  }catch(e){render()}
+}
+function remenda(vivo,velho,novo,nivel){
+  const V=[...vivo.childNodes],A=[...velho.childNodes],B=[...novo.childNodes];
+  if(V.length!==A.length){if(!nivel)return false;vivo.replaceChildren(...B);return true}
+  let i=0,j=0;const ig=(x,y)=>x.isEqualNode(y);
+  while(i<A.length&&i<B.length&&ig(A[i],B[i]))i++;
+  while(j<A.length-i&&j<B.length-i&&ig(A[A.length-1-j],B[B.length-1-j]))j++;
+  const mv=V.slice(i,V.length-j),ma=A.slice(i,A.length-j),mb=B.slice(i,B.length-j),ref=V[V.length-j]||null;
+  if(ma.length===mb.length){ma.forEach((x,n)=>{const y=mb[n];if(ig(x,y))return;
+      if(nivel<8&&x.nodeType===1&&y.nodeType===1&&x.childNodes.length&&ig(x.cloneNode(false),y.cloneNode(false)))remenda(mv[n],x,y,nivel+1);
+      else mv[n].replaceWith(y)});return true}
+  mv.forEach(x=>x.remove());mb.forEach(x=>vivo.insertBefore(x,ref));return true;
+}
 function aposRender(){
-  try{const k=S.screen+'|'+(S.screen==='ferramentas'?(T.hub?'hub':T.tool):'');if(k!==telaAnim){telaAnim=k;const m=document.querySelector('main');if(m)m.classList.add('entra')}}catch(e){}
+  try{telaAnim=chaveTela();const m=document.querySelector('main');if(m&&TROCANDO&&!COMVT&&!REDUZ())m.classList.add('entra')}catch(e){}
   try{parY=scrollY||0;if(typeof parallax==='function')parallax()}catch(e){}
-  animaTela();transicaoTela();
+  animaTela();
   try{document.title=tituloAtual()}catch(e){}
   const r=rotaAtual(),h=r?'#/'+r:'';
   if((location.hash||'')!==h&&!(r===''&&!location.hash)){try{if(history.state&&history.state.pmSheet)history.replaceState(null,'',location.pathname+h);else history.pushState(null,'',location.pathname+h)}catch(e){}}
 }
 const REDUZ=()=>{try{return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function contaValor(el){const n=+el.dataset.n;if(!(n>0)||REDUZ()||typeof requestAnimationFrame!=='function')return;const t0=Date.now(),D=900;const f=()=>{const k=Math.min(1,(Date.now()-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmtN(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-let ULTTELA=null;
-function transicaoTela(){
-  try{const k=S.screen+(S.screen==='perfil'?':'+S.perfil:'')+(S.screen==='ferramentas'?':'+(T.hub?'hub':T.tool):'');if(ULTTELA!==null&&k!==ULTTELA&&!REDUZ()){const a=document.getElementById('app');if(a&&a.classList){a.classList.remove('pgin');void a.offsetWidth;a.classList.add('pgin')}}ULTTELA=k}catch(e){}
-}
 function progressoScroll(){const el=document.getElementById('prog');if(!el)return;const h=document.documentElement.scrollHeight-innerHeight;el.style.transform='scaleX('+(h>0?Math.min(1,(scrollY||0)/h):0)+')'}
 if(typeof document!=='undefined'&&document.addEventListener&&!REDUZ()){
   document.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const c=e.target&&e.target.closest&&e.target.closest('.tcx,.tc,.fpi,.bcx,.tile,.hb');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--rx',(-y*5).toFixed(2)+'deg');c.style.setProperty('--ry',(x*7).toFixed(2)+'deg')},{passive:true});
@@ -6908,7 +6971,8 @@ function animaTela(){
     if(REDUZ()||typeof IntersectionObserver!=='function'){alvos.forEach(e=>e.classList.add('in'));return}
     root.classList.add('rvon');if(IO)IO.disconnect();
     IO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');IO.unobserve(en.target);en.target.querySelectorAll&&en.target.querySelectorAll('.vl[data-n]').forEach(contaValor);if(en.target.matches&&en.target.matches('li')){const v=en.target.querySelector('.vl[data-n]');v&&contaValor(v)}}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
-    alvos.forEach((e,i)=>{if(!e.classList.contains('rv'))e.classList.add('rv');e.style.setProperty('--d',((i%5)*70)+'ms');IO.observe(e)});
+    const alt=innerHeight||800,ja=!TROCANDO;
+    alvos.forEach((e,i)=>{if(e.classList.contains('in'))return;if(ja||e.getBoundingClientRect().top<alt){e.classList.add('rv','in');return}if(!e.classList.contains('rv'))e.classList.add('rv');e.style.setProperty('--d',((i%5)*70)+'ms');IO.observe(e)});
     setTimeout(()=>{document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in'))},2800);
   }catch(e){}
 }
@@ -6924,18 +6988,26 @@ function telaDaRota(hash){
   const e=Object.entries(ROTAS).find(([k,v])=>v===a&&!['q','resumo','res'].includes(k));
   return e?e[0]:'intro';
 }
-function irAgora(tela){S.screen=tela;fechaSh();fsheet();render();scrollTo(0,0);entrou(tela)}
-function ir(tela){if(typeof document!=='undefined'&&document.startViewTransition&&!REDUZ()){try{const vt=document.startViewTransition(()=>irAgora(tela));[vt.ready,vt.finished,vt.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}));return}catch(e){}}irAgora(tela)}
+const topo=()=>{try{scrollTo({top:0,left:0,behavior:'instant'})}catch(e){scrollTo(0,0)}};
+function irAgora(tela){S.screen=tela;fechaSh();fsheet();render();topo();entrou(tela)}
+function ir(tela){if(typeof document!=='undefined'&&document.startViewTransition&&!REDUZ()){try{COMVT=true;const vt=document.startViewTransition(()=>{try{irAgora(tela)}finally{COMVT=false}});[vt.ready,vt.finished,vt.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}));return}catch(e){}}irAgora(tela)}
 function entrou(tela){
   if(tela==='rankings')rkCentra();
   if(tela==='forum')carregaForum();else if(tela==='garagem')carregaGaragem();else if(tela==='admin')carregaAdmin();else if(tela==='meucarro')carregaMeuCarro();
-  else if(tela==='intro'){carregaHome();carregaNoticias()}
+  else if(tela==='intro')carregaHome()
   else if(tela==='noticias')carregaNoticias();
   else if(tela==='perfil')carregaPerfil(S.perfil);
-  else if(tela==='pessoas')carregaSocial().then(()=>{if(S.screen==='pessoas')render()});
-  else if(tela==='mensagens'){PF.conv=null;Promise.all([carregaSocial(),carregaNaoLidas()]).then(()=>{if(S.screen==='mensagens')render()})}
+  else if(tela==='pessoas')carregaSocial().then(()=>{if(S.screen==='pessoas')atualizaTela()});
+  else if(tela==='mensagens'){PF.conv=null;Promise.all([carregaSocial(),carregaNaoLidas()]).then(()=>{if(S.screen==='mensagens')atualizaTela()})}
 }
-async function carregaHome(){if(PM.me&&typeof carregaMeuCarro==='function')carregaMeuCarro(true);try{FV.vitrine=await DB.vitrine()}catch(e){FV.vitrine=[]}try{Novas.lista=await DB.novidades()}catch(e){Novas.lista=[]}if(S.screen==='intro'){const y=scrollY;render();scrollTo(0,y)}}
+async function carregaHome(){
+  await Promise.all([
+    PM.me&&typeof carregaMeuCarro==='function'?carregaMeuCarro(true,true):null,
+    DB.vitrine().then(v=>{FV.vitrine=v},()=>{FV.vitrine=FV.vitrine||[]}),
+    DB.novidades().then(v=>{Novas.lista=v},()=>{Novas.lista=Novas.lista||[]}),
+    carregaNoticias(true)]);
+  if(S.screen==='intro')atualizaTela();
+}
 async function toggleFav(id){
   if(!exigeConta('Crie sua conta para salvar carros na sua garagem.',()=>toggleFav(id)))return;
   try{if(GA.lista===null)GA.lista=await DB.favoritos();const on=!GA.lista.includes(id);await DB.favoritar(id,on);GA.lista=on?[id,...GA.lista]:GA.lista.filter(x=>x!==id);aviso(on?'Salvo na garagem.':'Removido da garagem.');if(S.screen==='garagem')render()}
@@ -6956,7 +7028,7 @@ document.addEventListener('click',e=>{
     case 'ferrHub':T.hub=true;return ir('ferramentas');
     case 'thGrupo':T.g=t.dataset.id;render();if(SH.filtro)fsheet();return;
     case 'abreFiltro':SH.filtro=t.dataset.id;return fsheet();
-    case 'limpaFiltro':{const k=t.dataset.id;if(k==='ferr'){T.q='';T.g=''}else if(k==='rank'){if(RS.kind==='vendas'){Object.assign(VS,{per:ULT,grupo:'',seg:'',marca:'',q:'',ord:'vendas',n:30})}else RS.cat=''}else if(k==='cat'){Object.assign(CT,{q:'',tipo:'',pbe:'',cat:'',ord:'marca',n:30})}else if(k==='pes'){PF.busca='';PF.uf=''}render();fsheet();return}
+    case 'limpaFiltro':{const k=t.dataset.id;if(k==='ferr'){T.q='';T.g=''}else if(k==='rank'){if(RS.kind==='vendas'){Object.assign(VS,{per:ULT,grupo:'',seg:'',marca:'',q:'',ord:'vendas',n:30,tipo:'total',aba:'modelos'})}else RS.cat=''}else if(k==='cat'){Object.assign(CT,{q:'',tipo:'',pbe:'',cat:'',ord:'marca',n:30})}else if(k==='pes'){PF.busca='';PF.uf=''}render();fsheet();return}
     case 'entrar':return abreAuth(t.dataset.m||'entrar',t.dataset.why||'');
     case 'amodo':{const g=id=>(document.getElementById(id)||{}).value||'';SH.auth={...SH.auth,...(document.getElementById('au-nome')?leCadastro():{email:g('au-email')}),criada:false,modo:t.dataset.m,enviado:false};return fsheet()}
     case 'verSenha':{const i=document.getElementById(t.dataset.for||'au-senha');if(i)i.type=i.type==='password'?'text':'password';return}
@@ -7001,9 +7073,9 @@ document.addEventListener('click',e=>{
     case 'msgApagar':return DB.apagarMsg(t.dataset.id).then(()=>{PF.msgs=PF.msgs.filter(x=>x.id!==t.dataset.id);render()}).catch(x=>aviso(x.message||ERR.generico));
     case 'nwAba':NW.aba=t.dataset.id;NW.n=20;return render();
     case 'nwMais':NW.n+=20;return render();
-    case 'vsChip':VS[t.dataset.k]=t.dataset.v;if(t.dataset.k==='grupo'&&VS.seg){const pc=/picape|furgao/.test(VS.seg);if((VS.grupo==='A'&&pc)||(VS.grupo==='C'&&!pc&&VS.seg!=='g:outros'))VS.seg=''}VS.n=30;return render();
-    case 'vsTipo':VS.tipo=t.dataset.id;VS.n=30;return render();
-    case 'vsAba':VS.aba=t.dataset.id;VS.n=30;return render();
+    case 'vsChip':VS[t.dataset.k]=t.dataset.v;if(t.dataset.k==='grupo'&&VS.seg){const pc=/picape|furgao/.test(VS.seg);if((VS.grupo==='A'&&pc)||(VS.grupo==='C'&&!pc&&VS.seg!=='g:outros'))VS.seg=''}VS.n=30;return vsPinta();
+    case 'vsTipo':VS.tipo=t.dataset.id;VS.n=30;return vsPinta();
+    case 'vsAba':VS.aba=t.dataset.id;VS.n=30;return vsPinta();
     case 'vsMais':VS.n+=30;return render();
     case 'vsDet':VS.det=t.dataset.id;SH.vs=true;return fsheet();
     case 'rkTipo':RS.kind=t.dataset.id;render();rkCentra();return;
@@ -7037,7 +7109,7 @@ document.addEventListener('change',e=>{
   else if(h==='pk'){const sn=SH.gar?gSnap():null;pkSet(t.dataset.pk,t.dataset.nivel,t.value);if(sn){fsheet();gRest(sn)}else pintaTool()}
   else if(h==='catSet'&&t.tagName==='SELECT'){CT[t.dataset.k]=t.value;CT.n=30;pintaCat()}
   else if(h==='pessoaUf'){PF.uf=t.value;render()}
-  else if(h==='vsSet'){VS[t.dataset.k]=t.value;if(t.dataset.k==='grupo'&&VS.seg&&(VS.grupo==='C'?!/picape|furgao/.test(VS.seg):VS.grupo==='A'&&/picape|furgao/.test(VS.seg)))VS.seg='';VS.n=30;render()}
+  else if(h==='vsSet'){VS[t.dataset.k]=t.value;if(t.dataset.k==='grupo'&&VS.seg&&(VS.grupo==='C'?!/picape|furgao/.test(VS.seg):VS.grupo==='A'&&/picape|furgao/.test(VS.seg)))VS.seg='';VS.n=30;vsPinta()}
   else if(h==='rkCat'){RS.cat=t.value;render()}
   else if(h==='garOutro'){const sn=gSnap();SH.gar={...SH.gar,outro:t.checked};fsheet();gRest(sn)}
   else if(h==='vsel'){const s=t.dataset.s,n=t.dataset.n;vsIniciar();if(n==='m')VS2[s]={m:t.value,mod:'',i:'',manual:false};else if(n==='mod')VS2[s]={...VS2[s],mod:t.value,i:''};else VS2[s]={...VS2[s],i:t.value};pintaTool()}
@@ -7062,11 +7134,13 @@ document.addEventListener('submit',e=>{const id=e.target&&e.target.id;if(!id)ret
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.dataset&&e.target.dataset.h==='vsDet'){e.preventDefault();e.target.click()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!(SH.obrig&&SH.perfil)&&(SH.auth||SH.compose||SH.open||SH.conta||SH.perfil||SH.gar||SH.den||SH.vs||SH.ver||SH.filtro)){const f=SH.filtro;fechaSh();fsheet();if(f)render()}});
-window.addEventListener('hashchange',()=>{const t=telaDaRota(location.hash);if(t!==S.screen||t==='post'||t==='ferramentas'){S.screen=t;fechaSh();fsheet();render();scrollTo(0,0);entrou(t)}});
+window.addEventListener('hashchange',()=>{const t=telaDaRota(location.hash);if(t!==S.screen||t==='post'||t==='ferramentas'){S.screen=t;fechaSh();fsheet();render();topo();entrou(t)}});
 setInterval(()=>{if(S.screen==='forum'&&!SH.open&&!SH.compose&&!SH.auth&&!document.hidden)carregaForum()},30000);
 const snapCompose=()=>{const g=id=>{const x=document.getElementById(id);return x?x.value:''};const c=SH.compose||{};return {...c,title:g('fc-title'),body:g('fc-body'),a:g('fc-a'),b:g('fc-b'),o:[0,1,2,3].map(k=>g('fc-o'+k)),cars:g('fc-cars')}};
 const gSnap=()=>{const g=id=>(document.getElementById(id)||{}).value||'';return {ano:g('gr-ano'),apelido:g('gr-apelido'),nota:g('gr-nota'),livre:g('gr-livre'),vlivre:g('gr-vlivre')}};
 const gRest=sn=>{for(const [k,id] of [['ano','gr-ano'],['apelido','gr-apelido'],['nota','gr-nota'],['livre','gr-livre'],['vlivre','gr-vlivre']]){const e=document.getElementById(id);if(e&&sn[k])e.value=sn[k]}};
+/* Com a folha de filtros aberta, a lista atrás e a folha se atualizam juntas */
+function vsPinta(){render();if(SH.filtro){const f=document.querySelector('.fsheet .fform')||document.querySelector('.fsheet'),y=f?f.scrollTop:0;fsheet();document.querySelectorAll('.fsheet,.fsheet-bg').forEach(e=>{e.style.animation='none'});const g=document.querySelector('.fsheet .fform');if(g)g.scrollTop=y}}
 function refoca(id){render();const i=document.getElementById(id);if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}}
 const lePerfilForm=()=>{const g=id=>{const e=document.getElementById(id);return e?e.value:null},c=id=>{const e=document.getElementById(id);return !!(e&&e.checked)},p=SH.perfil||{},k=(id,v)=>{const x=g(id);return x===null?v:x};
   return {...p,nome:k('pf-nome',p.nome),usuario:k('pf-usuario',p.usuario),bio:k('pf-bio',p.bio),cidade:k('pf-cidade',p.cidade),uf:k('pf-uf',p.uf),semCarro:c('pf-semcarro'),cm:k('pf-cm',p.cm),cmod:k('pf-cmod',p.cmod),cano:k('pf-cano',p.cano),mostrarCidade:c('pf-mcid'),mostrarIdade:c('pf-mid')}};
@@ -7126,7 +7200,7 @@ async function bloquearAct(uid){
   render();
   if(rec&&rec.ok){SH.auth={modo:'nova'};fsheet()}
   else if(rec&&rec.erro){SH.auth={modo:'recuperar',motivo:ERR.link_vencido};fsheet()}
-  await carregaEu();render();entrou(S.screen);if(PM.me){carregaSocial().then(()=>carregaNaoLidas());exigePerfil()}
+  await carregaEu();if(S.screen!=='intro'||!PM.me)atualizaTela();entrou(S.screen);if(PM.me){carregaSocial().then(()=>carregaNaoLidas());exigePerfil()}
 })();
 
 </script>
