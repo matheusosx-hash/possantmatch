@@ -1230,6 +1230,22 @@ ol.cs p{margin:8px 0 0 58px;font-size:14px;line-height:1.45;color:var(--muted)}
 .mc-odo-u{font:700 13px/1 Ubuntu,system-ui,sans-serif;color:#FF5722;letter-spacing:.12em;padding-bottom:6px}
 .mc-odo-t{position:absolute;top:6px;right:12px;font:600 9px/1 Ubuntu,system-ui,sans-serif;letter-spacing:.2em;color:rgba(125,243,255,.45)}
 @media (prefers-reduced-motion:reduce){.mc-odo-g i{transition:none}}
+.al-h{margin:18px 0 6px;font:700 13px/1.2 Ubuntu,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut,#7a8a90)}
+.al-res{margin:18px 0 10px;padding:20px 18px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#13232a,#05090b 70%);color:#e9fbff;box-shadow:inset 0 0 0 1px rgba(0,188,212,.25),0 10px 30px rgba(0,0,0,.25)}
+.al-k{display:block;font:600 11px/1 Ubuntu,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7df3ff}
+.al-win{display:block;margin:8px 0 2px;font:700 clamp(26px,7vw,36px)/1.05 Ubuntu,system-ui,sans-serif;color:#fff}
+.al-v{font:700 18px/1.2 Ubuntu,system-ui,sans-serif;color:#FF5722}
+.al-bars{display:grid;gap:10px;margin-top:16px}
+.al-bar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;color:#b9d6dc}
+.al-bar i{grid-column:1/-1;height:10px;border-radius:6px;background:rgba(125,243,255,.12);position:relative;overflow:hidden}
+.al-bar i::after{content:"";position:absolute;inset:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#2b5560,#5f8f99)}
+.al-bar.on i::after{background:linear-gradient(90deg,#00BCD4,#7df3ff);box-shadow:0 0 12px rgba(0,188,212,.6)}
+.al-bar.on{color:#fff}.al-bar b{grid-row:1;grid-column:2;font-variant-numeric:tabular-nums}
+.al-dica{margin:14px 0 0;font-size:14px;color:#cfe9ee}
+.al-det{margin:8px 0}.al-det ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
+.al-fonte{font-size:13px}
+.tf .al-h{grid-column:1/-1}
+.toolbox.rf>.al-res{order:-1}.toolbox.rf>.al-det{order:-1}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -5674,6 +5690,53 @@ function toolCompra(){T.cseg=T.cseg||lsGet('pm-cseg',{});const feitos=CSEG.filte
 TOOLS.push(['compra','Compra segura de usado','O passo a passo para comprar sem cair em golpe, com os serviços oficiais.','Usados','list']);
 TGRUPOS[0][4].push('compra');RESFIRST.push('compra');TOOLFN.compra=toolCompra;
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.h!=='csChk')return;T.cseg=T.cseg||{};T.cseg[t.dataset.k]=t.checked?1:0;try{localStorage.setItem('pm-cseg',JSON.stringify(T.cseg))}catch(_){}pintaTool()});
+/* ---------- Alugar, assinar ou comprar: qual compensa ---------- */
+const ALUGA={
+  pmt(pv,i,n){if(!(pv>0)||!(n>0))return 0;if(!(i>0))return pv/n;return pv*i/(1-Math.pow(1+i,-n))},
+  calc(o){
+    const v=o.valor,km=o.km;if(!(v>0)||!(km>=0))return null;
+    const comb=o.kml>0&&o.preco>0?km/o.kml*o.preco:0;
+    const aluguel=o.diaria>0&&o.dias>0?o.diaria*o.dias+comb:null;
+    const assin=o.assin>0?o.assin+(o.kmAssin>0&&km>o.kmAssin?(km-o.kmAssin)*(o.kmExtra||0):0)+comb:null;
+    const ent=Math.min(1,Math.max(0,(o.ent||0)/100)),fin=v*(1-ent),n=Math.max(1,Math.round(o.n||48));
+    const parc=ALUGA.pmt(fin,(o.taxa||0)/100,n),juros=Math.max(0,parc*n-fin)/n;
+    const fixos=(v*(o.ipva||0)/100+v*(o.seguro||0)/100+(o.manut||0))/12;
+    const deprec=v*(o.deprec||0)/100/12,oport=v*ent*(o.rend||0)/100/12;
+    const compra=fixos+deprec+oport+juros+comb;
+    const itens=[['Alugar por diária',aluguel],['Assinar',assin],['Comprar',compra]].filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);
+    const semComb=compra-comb;const diasEq=o.diaria>0?semComb/o.diaria:null;
+    return {itens,compra,parte:{fixos,deprec,oport,juros,comb},parc,diasEq,aluguel,assin};
+  }
+};
+F0.alugar={valor:'100.000',km:'1.000',kml:'11',preco:'',dias:'8',diaria:'150',assin:'2.800',kmAssin:'1.500',kmExtra:'0,80',ent:'30',n:'48',taxa:'1,99',seguro:'4',manut:'2.000',deprec:'10',rend:'10'};
+function toolAlugar(){
+  const uf=(PM.me&&PM.me.uf)||'GO';const o=T.f.alugar=T.f.alugar||{...F0.alugar};
+  if(!o.preco&&typeof precosUF==='function'){const p=precosUF(uf);if(p&&p.gas)o.preco=String(p.gas.toFixed(2)).replace('.',',')}
+  const ipva=typeof aliqMedia==='function'?aliqMedia(uf):3;
+  const g=k=>fnum('alugar',k);
+  const r=ALUGA.calc({valor:g('valor'),km:g('km'),kml:g('kml'),preco:g('preco'),dias:g('dias'),diaria:g('diaria'),assin:g('assin'),kmAssin:g('kmAssin'),kmExtra:g('kmExtra'),ent:g('ent'),n:g('n'),taxa:g('taxa'),ipva,seguro:g('seguro'),manut:g('manut'),deprec:g('deprec'),rend:g('rend')});
+  const sec=(t,h)=>`<p class="al-h">${t}</p>${h}`;
+  let out='<p class="notice">Informe o valor do carro e quantos km você roda por mês.</p>';
+  if(r&&r.itens.length){const max=r.itens[r.itens.length-1][1]||1,best=r.itens[0];
+    out=`<div class="al-res"><span class="al-k">Compensa mais para você</span><b class="al-win">${esc(best[0])}</b><span class="al-v">${R2(best[1])} por mês</span>
+    <div class="al-bars">${r.itens.map(([n,v],i)=>`<div class="al-bar${i?'':' on'}"><span>${esc(n)}</span><i style="--p:${Math.max(6,v/max*100).toFixed(1)}%"></i><b>${R2(v)}</b></div>`).join('')}</div>
+    ${r.diasEq!=null?`<p class="al-dica">Com diária de ${R2(g('diaria'))}, alugar sai mais barato que ter o carro até <b>${Math.floor(r.diasEq)} dias por mês</b>.</p>`:''}</div>
+    <details class="al-det"><summary>De onde vem o custo de comprar</summary><ul>
+    <li>IPVA (${String(ipva).replace('.',',')}% em ${esc(uf)}), seguro e manutenção: ${R2(r.parte.fixos)} por mês</li>
+    <li>Desvalorização: ${R2(r.parte.deprec)} por mês</li>
+    <li>Juros do financiamento: ${R2(r.parte.juros)} por mês (parcela de ${R2(r.parc)})</li>
+    <li>Rendimento que a entrada deixaria de ter: ${R2(r.parte.oport)} por mês</li>
+    <li>Combustível: ${R2(r.parte.comb)} por mês (entra nas três opções)</li></ul></details>`}
+  return `<p class="mut">Compare quanto custa por mês usar um carro alugado, por assinatura ou comprado. A assinatura já inclui IPVA, seguro e manutenção.</p>
+  <div class="tf">${sec('Seu uso',`${campo('alugar','km','Quilômetros por mês',{suf:'km'})}${campo('alugar','kml','Consumo médio',{suf:'km/l'})}${campo('alugar','preco','Preço do litro',{suf:'R$'})}`)}
+  ${sec('Alugar',`${campo('alugar','dias','Dias de aluguel por mês',{suf:'dias'})}${campo('alugar','diaria','Valor da diária',{suf:'R$'})}`)}
+  ${sec('Assinar',`${campo('alugar','assin','Mensalidade',{suf:'R$'})}${campo('alugar','kmAssin','Franquia de km por mês',{suf:'km'})}${campo('alugar','kmExtra','Valor do km excedente',{suf:'R$'})}`)}
+  ${sec('Comprar',`${campo('alugar','valor','Valor do carro (FIPE)',{suf:'R$'})}${campo('alugar','ent','Entrada',{suf:'%'})}${campo('alugar','n','Prazo',{suf:'meses'})}${campo('alugar','taxa','Juros ao mês',{suf:'%'})}${campo('alugar','seguro','Seguro por ano',{suf:'% do valor'})}${campo('alugar','manut','Manutenção por ano',{suf:'R$'})}${campo('alugar','deprec','Desvalorização por ano',{suf:'%'})}${campo('alugar','rend','Rendimento do dinheiro por ano',{suf:'%'})}`)}</div>
+  ${out}
+  <p class="mut al-fonte">Preço do combustível: ANP, média da semana no seu estado. IPVA: alíquota da Sefaz do seu estado. Diária e mensalidade não têm base oficial pública: os valores iniciais são só exemplo, troque pela sua cotação.</p>`;
+}
+TOOLS.push(['alugar','Alugar, assinar ou comprar','Descubra qual sai mais barato no seu uso.','Custos','list']);
+TGRUPOS[0][4].push('alugar');RESFIRST.push('alugar');TOOLFN.alugar=toolAlugar;
 
 /* ===================== MEU CARRO: cuidar do próprio carro ===================== */
 /* Plano de manutenção, alertas por km e por tempo, pneus, documentos, histórico, custos, FIPE do mês, agenda e relatório. */
