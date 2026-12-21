@@ -1264,6 +1264,25 @@ ol.cs p{margin:8px 0 0 58px;font-size:14px;line-height:1.45;color:var(--muted)}
 .selo-v{display:inline-flex;vertical-align:-3px;margin-left:5px;filter:drop-shadow(0 0 4px rgba(0,188,212,.45))}
 .selo-pm{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#000;color:#fff;font:700 10px/1.4 Ubuntu,system-ui,sans-serif;letter-spacing:.06em;vertical-align:2px;box-shadow:inset 0 -2px 0 #FF5722}
 h1 .selo-v svg{width:22px;height:22px}h1 .selo-pm{font-size:12px}
+.ficha{order:9;margin:18px 0 6px;padding:20px 18px 14px;border-radius:22px;color:#e9fbff;background:radial-gradient(120% 120% at 100% 0%,rgba(255,87,34,.16),transparent 45%),radial-gradient(130% 150% at 0% 0%,#13232a,#05090b 72%);box-shadow:inset 0 0 0 1px rgba(0,188,212,.25),0 12px 30px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.ficha::before{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:repeating-conic-gradient(from 200deg,rgba(125,243,255,.3) 0 2deg,transparent 2deg 12deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 70%,transparent 72%);pointer-events:none}
+.fi-top{display:flex;justify-content:space-between;align-items:center}
+.fi-k{font:700 11px/1 Ubuntu,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7df3ff}
+.fi-live{font:600 11px/1 Ubuntu,system-ui,sans-serif;color:#b9d6dc;display:flex;gap:6px;align-items:center}
+.fi-live i{width:7px;height:7px;border-radius:50%;background:#2ee66b;box-shadow:0 0 8px #2ee66b;animation:fiP 1.6s infinite}
+@keyframes fiP{50%{opacity:.35}}
+.fi-t{display:block;margin:8px 0 12px;font:700 22px/1.15 Ubuntu,system-ui,sans-serif;color:#fff}
+.fi-res{padding:12px 14px;margin-bottom:12px;border-radius:14px;background:rgba(0,188,212,.1);box-shadow:inset 0 0 0 1px rgba(0,188,212,.3)}
+.fi-res span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7df3ff}
+.fi-res b{display:block;font:700 clamp(20px,6vw,28px)/1.15 Ubuntu,system-ui,sans-serif;color:#fff;text-shadow:0 0 14px rgba(0,188,212,.4)}
+.fi-res em{font-style:normal;color:#FF5722;font-weight:700}
+.fi-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.fi-g div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(125,243,255,.1);min-width:0}
+.fi-g dt{font-size:11px;color:#8fb3ba;margin:0 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi-g dd{margin:0;font:700 15px/1.2 Ubuntu,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fi-pe{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(125,243,255,.12);font-size:10px;color:#6f9198}
+.fi-logo{font:700 14px/1 Ubuntu,system-ui,sans-serif;color:#fff}.fi-logo em{font-style:normal;color:#FF5722}
+@media (prefers-reduced-motion:reduce){.fi-live i{animation:none}}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -4657,6 +4676,28 @@ function termometro(fipe){if(!(fipe>0))return '';F0.fipeterm=F0.fipeterm||{preco
   const f=faixas.find(x=>d<x[0])||faixas[4];const pos=Math.max(2,Math.min(98,50+d*2.5));
   return `<div class="term"><b class="term-t">Termômetro de preço</b>${campoP}<div class="term-bar" role="img" aria-label="${esc(f[1])}"><i style="left:${pos}%;background:${f[3]}"></i></div><div class="term-esc"><span>Barato</span><span>FIPE</span><span>Caro</span></div>
   <p class="term-r" style="--tc:${f[3]}"><b>${esc(f[1])}</b> · ${d>0?'+':''}${n1(d)}% em relação à FIPE (${brl(fipe)})</p><p class="mut">${esc(f[2])} A FIPE é a média de preços anunciados: quilometragem, estado e região mudam o valor justo.</p></div>`}
+/* ---------- Ficha ao vivo: resume tudo que a pessoa preencheu numa tela bonita para print ---------- */
+function fichaMonta(){const box=document.getElementById('toolbox');if(!box)return;
+  const linhas=[];box.querySelectorAll('.tf label').forEach(l=>{const c=l.querySelector('input.field,select.field');if(!c||c.closest('.ficha'))return;
+    let v=c.tagName==='SELECT'?(c.selectedOptions[0]||{}).text||'':c.value;v=String(v||'').trim();if(!v||/^(Escolha|Selecione)/i.test(v))return;
+    const rot=(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim().replace(/\s+/g,' ').slice(0,40);
+    const suf=(l.querySelector('.mut')||{}).textContent||'';let u=suf.replace(/[()]/g,'').trim();
+    if(u==='R$'||/^R\$/.test(u)){v='R$ '+v;u=u.replace(/^R\$\s*/,'')}
+    linhas.push([rot,v+(u&&!/^R\$/.test(v+' ')||u&&u!=='R$'?(u.startsWith('%')||u==='%'?'':' ')+u:'')])});
+  let f=box.querySelector('.ficha');if(!linhas.length){if(f)f.remove();return}
+  const tit=(document.querySelector('.tb-t b,.tb-t strong,.toolbox>h2,.toolbox h2')||{}).textContent||document.title.split('|')[0];
+  const res=box.querySelector('.al-win,.res-fipe h3');const resv=res?res.textContent.trim():'';const resk=res?((box.querySelector('.al-res .al-v')||{}).textContent||''):'';
+  const html=`<div class="fi-top"><span class="fi-k">Minha ficha</span><span class="fi-live"><i></i>ao vivo</span></div><b class="fi-t">${esc(tit.trim())}</b>
+   ${resv?`<div class="fi-res"><span>Resultado</span><b>${esc(resv)}</b>${resk?`<em>${esc(resk)}</em>`:''}</div>`:''}
+   <dl class="fi-g">${linhas.slice(0,14).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+   <div class="fi-pe"><span class="fi-logo">Possant<em>Match</em></span><span class="fi-url">possantmatch · dados oficiais</span></div>`;
+  if(!f){f=document.createElement('section');f.className='ficha';f.setAttribute('aria-label','Resumo do que você preencheu');box.appendChild(f)}
+  if(f.innerHTML!==html)f.innerHTML=html}
+if(typeof document!=='undefined'){let tm;const agenda=()=>{clearTimeout(tm);tm=setTimeout(fichaMonta,60)};
+  document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#toolbox'))agenda()});
+  document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#toolbox'))agenda()});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#toolbox'))agenda()});
+  if(typeof MutationObserver!=="undefined"&&document.body)new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.closest('.ficha')&&(n.id==='toolbox'||n.querySelector&&n.querySelector('#toolbox')||n.closest&&n.closest('#toolbox')))))agenda()}).observe(document.body,{childList:true,subtree:true})}
 
 /* ===================== FERRAMENTAS, CATÁLOGO E GARAGEM ===================== */
 const TOOLS=[
