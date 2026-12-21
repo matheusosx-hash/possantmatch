@@ -4520,8 +4520,8 @@ function cadastroCampos(a){
    <div class="two2"><label>Estado<select class="field" id="au-uf" data-h="auuf"><option value="">Escolha</option>${op(UFS,a.uf)}</select></label><label>Cidade<select class="field" id="au-cid" ${a.uf?'':'disabled'}><option value="">${a.uf?'Escolha':'Antes, o estado'}</option>${op(MUN(a.uf),a.cid)}</select></label></div>
    <div class="box"><b>Seu carro do momento</b>
     <label class="chk"><input type="checkbox" id="au-sem" data-h="ausem" ${a.sem?'checked':''}><span>Ainda não tenho carro</span></label>
-    ${a.sem?'':`<div class="two2"><label>Marca<select class="field" id="au-cm" data-h="aucm"><option value="">Escolha</option>${op(FROTA.marcas,a.cm)}</select></label><label>Modelo<select class="field" id="au-cmod" ${a.cm?'':'disabled'}><option value="">${a.cm?'Escolha':'Antes, a marca'}</option>${op(mods,a.cmod)}</select></label></div>
-    <label>Ano<select class="field" id="au-cano"><option value="">Escolha</option>${op(anos,a.cano)}</select></label><span class="mut">Depois de entrar, você só coloca a sua foto, a foto do carro e uma frase sobre você.</span>`}</div>`;
+    <div id="au-carro" ${a.sem?'hidden':''}><div class="two2"><label>Marca<select class="field" id="au-cm" data-h="aucm"><option value="">Escolha</option>${op(FROTA.marcas,a.cm)}</select></label><label>Modelo<select class="field" id="au-cmod" ${a.cm?'':'disabled'}><option value="">${a.cm?'Escolha':'Antes, a marca'}</option>${op(mods,a.cmod)}</select></label></div>
+    <label>Ano<select class="field" id="au-cano"><option value="">Escolha</option>${op(anos,a.cano)}</select></label><span class="mut">Depois de entrar, você só coloca a sua foto, a foto do carro e uma frase sobre você.</span></div></div>`;
 }
 function leCadastro(){const g=id=>{const e=document.getElementById(id);return e?(e.type==='checkbox'?e.checked:e.value):''};
   return {email:g('au-email'),nome:g('au-nome'),us:String(g('au-us')).toLowerCase().trim(),nd:g('au-nd'),nm:g('au-nm'),na:g('au-na'),uf:g('au-uf'),cid:g('au-cid'),sem:!!g('au-sem'),cm:g('au-cm'),cmod:g('au-cmod'),cano:g('au-cano'),aceite:!!g('au-aceite')}}
@@ -4537,11 +4537,14 @@ function guardaPre(c){try{localStorage.setItem(PRE_K(c.email),JSON.stringify({no
 function lePre(email){try{return JSON.parse(localStorage.getItem(PRE_K(email))||'null')}catch(e){return null}}
 function apagaPre(email){try{localStorage.removeItem(PRE_K(email))}catch(e){}}
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!SH.auth)return;const h=t.dataset.h;
-  if(h==='auuf'){SH.auth={...SH.auth,...leCadastro(),cid:''};auRefaz()}
-  else if(h==='aucm'){SH.auth={...SH.auth,...leCadastro(),cmod:''};auRefaz()}
-  else if(h==='ausem'){SH.auth={...SH.auth,...leCadastro()};auRefaz()}});
+  if(h==='auuf'){SH.auth={...SH.auth,...leCadastro(),cid:''};auOpcoes('au-cid',t.value?MUN(t.value):[],t.value?'Escolha':'Antes, o estado')}
+  else if(h==='aucm'){SH.auth={...SH.auth,...leCadastro(),cmod:''};auOpcoes('au-cmod',t.value?FROTA.modelos(t.value):[],t.value?'Escolha':'Antes, a marca')}
+  else if(h==='ausem'){SH.auth={...SH.auth,...leCadastro()};const b=document.getElementById('au-carro');if(b)b.hidden=t.checked}});
 
-function auRefaz(){const keep={};document.querySelectorAll('#au-email,#au-senha,#au-senha2,input[type=password],input[type=email],input[type=checkbox][id^="au-"]').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value});const foco=document.activeElement&&document.activeElement.id;fsheet();for(const id in keep){const i=document.getElementById(id);if(!i||id==='au-sem')continue;if(i.type==='checkbox')i.checked=keep[id];else{i.value=keep[id];i.dispatchEvent(new Event("input",{bubbles:true}))}}const f=foco&&document.getElementById(foco);if(f)f.focus()}
+function auRefaz(){const keep={};document.querySelectorAll('#au-email,#au-senha,#au-senha2,input[type=password],input[type=email],input[type=checkbox][id^="au-"]').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value});const a0=document.getElementById('au-sem');const y0=a0?a0.getBoundingClientRect().top:null;fsheet();for(const id in keep){const i=document.getElementById(id);if(!i||id==='au-sem')continue;if(i.type==='checkbox')i.checked=keep[id];else{i.value=keep[id];i.dispatchEvent(new Event("input",{bubbles:true}))}}
+  const volta=()=>{const a=document.getElementById('au-sem');if(!a||y0==null)return;const d=a.getBoundingClientRect().top-y0;if(Math.abs(d)<2)return;let el=a.parentElement;while(el&&el!==document.body){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight){el.scrollTop+=d;return}el=el.parentElement}scrollBy(0,d)};volta();requestAnimationFrame(volta);setTimeout(volta,60);setTimeout(volta,250)}
+
+function auOpcoes(id,arr,vazio){const s=document.getElementById(id);if(!s)return;s.innerHTML='<option value="">'+esc(vazio)+'</option>'+arr.map(x=>{const [v,l]=Array.isArray(x)?x:[x,x];return '<option value="'+esc(v)+'">'+esc(l)+'</option>'}).join('');s.disabled=!arr.length}
 /* ---------- Imagem para Stories (1080×1920) do ranking ou do resultado da ferramenta ---------- */
 function dadosStory(){
   const main=document.querySelector('main');if(!main)return null;const L=[];
