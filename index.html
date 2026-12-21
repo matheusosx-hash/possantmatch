@@ -1105,6 +1105,10 @@ table.vtbl tbody th{padding-right:6px}
 .dvg .bd1,.dvleg .bd1{fill:var(--faixa);background:var(--faixa)}.dvg .bd2,.dvleg .bd2{fill:var(--ciano);background:var(--ciano)}
 .dvleg{display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--muted);margin:2px 0 8px}.dvleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px}
 .dvh{font-family:"Ubuntu",sans-serif;font-size:17px;margin:14px 0 4px}
+/* aceite dos termos: caixa à esquerda, texto corrido ao lado */
+.fform label.chk{display:flex;align-items:flex-start;gap:10px;font-weight:500;font-size:14px;line-height:1.45}
+.fform label.chk>span{flex:1;min-width:0}
+.chk .lk{display:inline;padding:0;font:inherit;font-weight:700;min-height:0;vertical-align:baseline}
 </style>
 </head>
 <body>
@@ -3047,6 +3051,7 @@ function senhaDica(p){
   return `<ul class="pwr" id="pwr" aria-live="polite">${li(c.len,'8 ou mais caracteres')}${li(c.up,'Uma letra maiúscula')}${li(c.low,'Uma letra minúscula')}${li(c.dig,'Um número')}${li(c.esp,'Um caractere especial (! @ # $ %…)')}</ul>`;
 }
 const campoSenha=(id,rotulo,auto)=>`<label>${rotulo}<span class="pw"><input class="field" id="${id}" type="password" autocomplete="${auto}" maxlength="72" required><button type="button" class="eye" data-h="verSenha" data-for="${id}" aria-label="Mostrar ou ocultar a senha">${IC.eye}</button></span></label>`;
+const anosNasc=()=>{const f=new Date().getFullYear()-18,r=[];for(let y=f;y>=1920;y--)r.push(y);return r};
 function authSheet(){
   const a=SH.auth,m=a.modo,v=PM.vagas,cheio=v.usadas>=v.limite;
   const cab=(t)=>`<div class="sh-h"><div><p class="sh-k">PossantMatch</p><h3 style="margin:2px 0 0">${t}</h3></div><button class="sh-x" data-h="fclose" aria-label="Fechar">✕</button></div>`;
@@ -3070,15 +3075,15 @@ function authSheet(){
   return `${env}<section class="fsheet auth" role="dialog" aria-modal="true" aria-label="${criar?'Criar conta':'Entrar'}">${cab(criar?'Criar conta':'Entrar')}
   <form class="fform login" id="auth-form" novalidate autocomplete="on">
    <div class="seg two" role="tablist"><button type="button" data-h="amodo" data-m="entrar" aria-pressed="${!criar}">Entrar</button><button type="button" data-h="amodo" data-m="criar" aria-pressed="${criar}">Criar conta</button></div>
-   ${a.motivo?`<p class="notice info">${esc(a.motivo)}</p>`:''}
-   <p class="login-sub">${criar?(cheio?ERR.limite:`Escolha seu e-mail e uma senha. Ao criar, você já entra e pode curtir, comentar e postar no fórum. <b>${Math.max(0,v.limite-v.usadas)} de ${v.limite} vagas livres.</b>`):'Use o e-mail e a senha da sua conta.'}</p>
+   ${a.criada?'<p class="notice info" role="status"><b>Conta criada!</b> Agora entre com o seu e-mail e a senha que você acabou de criar.</p>':a.motivo?`<p class="notice info">${esc(a.motivo)}</p>`:''}
+   <p class="login-sub">${criar?(cheio?ERR.limite:`Escolha seu e-mail e uma senha. Depois de criar, é só entrar para curtir, comentar e postar no fórum. <b>${Math.max(0,v.limite-v.usadas)} de ${v.limite} vagas livres.</b>`):'Use o e-mail e a senha da sua conta.'}</p>
    <label>E-mail<input class="field" id="au-email" type="email" inputmode="email" autocomplete="email" maxlength="254" value="${esc(a.email||'')}" required></label>
    ${campoSenha('au-senha','Senha',criar?'new-password':'current-password')}
    ${criar?senhaDica(a.senha||''):'<button type="button" class="link" data-h="amodo" data-m="recuperar">Esqueci minha senha</button>'}
-   ${criar?`<label>Data de nascimento<input class="field" id="au-nasc" type="date" autocomplete="bday" min="1900-01-01" max="${new Date().toISOString().slice(0,10)}" value="${esc(a.nasc||'')}" required><span class="mut">O site é só para maiores de 18 anos. Guardamos apenas o ano.</span></label>
-   <label class="chk"><input type="checkbox" id="au-aceite" ${a.aceite?'checked':''}> Li e aceito os <button type="button" class="lk" data-h="termos">termos de uso</button> e a <button type="button" class="lk" data-h="privacidade">política de privacidade</button>.</label>`:''}
+   ${criar?`<label>Ano de nascimento<select class="field" id="au-nasc" autocomplete="bday-year" required><option value="">Escolha o ano</option>${anosNasc().map(y=>`<option value="${y}-01-01" ${a.nasc===y+'-01-01'?'selected':''}>${y}</option>`).join('')}</select><span class="mut">O site é só para maiores de 18 anos. Guardamos apenas o ano.</span></label>
+   <label class="chk"><input type="checkbox" id="au-aceite" ${a.aceite?'checked':''}><span>Tenho 18 anos ou mais e li e aceito os <button type="button" class="lk" data-h="termos">termos de uso</button> e a <button type="button" class="lk" data-h="privacidade">política de privacidade</button>.</span></label>`:''}
    <p id="au-msg" class="notice" hidden role="alert"></p>
-   <button class="btn btn-go" id="au-ok" type="submit" ${criar&&cheio?'disabled':''}>${criar?'Criar conta e entrar':'Entrar'}</button>
+   <button class="btn btn-go" id="au-ok" type="submit" ${criar&&cheio?'disabled':''}>${criar?'Criar conta':'Entrar'}</button>
    ${LIVE?'':'<p class="mut demo">Versão de teste: contas e posts ficam só neste navegador.</p>'}
   </form></section>`;
 }
@@ -3128,8 +3133,11 @@ async function enviaAuth(){
   const nasc=criar?((document.getElementById('au-nasc')||{}).value||''):'',aceite=criar?!!(document.getElementById('au-aceite')||{}).checked:true;
   if(criar){const id=idadeDe(nasc);if(id===null)return err(ERR.nascimento);if(id<18)return err(ERR.menor);if(!aceite)return err(ERR.sem_aceite)}
   bt.disabled=true;msg.hidden=true;
-  try{PM.me=criar?await DB.cadastrar(email,senha,nasc):await DB.entrar(email,senha);PM.vagas=await DB.vagas();const v=SH.volta;SH.auth=null;SH.volta=null;
-    if(criar){SH.novo=true;SH.perfil={...PM.me}}fsheet();render();aviso(criar?'Conta criada. Você já está dentro.':'Bem-vindo de volta.');if(v)v()}
+  try{
+    if(criar){await DB.cadastrar(email,senha,nasc);try{await DB.sair()}catch(_){}PM.me=null;PM.vagas=await DB.vagas();SH.primeiro=email;
+      SH.auth={modo:'entrar',email,senha:'',criada:true};fsheet();const s2=document.getElementById('au-senha');if(s2)s2.focus();return}
+    PM.me=await DB.entrar(email,senha);PM.vagas=await DB.vagas();const v=SH.volta;SH.auth=null;SH.volta=null;
+    const pri=SH.primeiro===email;if(pri){SH.primeiro=null;SH.novo=true;SH.perfil={...PM.me}}fsheet();render();aviso(pri?'Pronto, você entrou na sua conta nova.':'Bem-vindo de volta.');if(v)v()}
   catch(e){bt.disabled=false;err(e.message||ERR.generico);if(e.tipo==='limite'||e.tipo==='existe'){PM.vagas=await DB.vagas()}}
   se.value='';
 }
@@ -3379,7 +3387,7 @@ SCREENS.forum=function(){
   if(!FS.ok)feed='<div class="empty2"><b>Carregando conversas</b>Um instante.</div>';
   else if(FS.erro)feed=`<div class="empty2"><b>Não foi possível carregar</b>${esc(FS.erro)}</div>`;
   else if(anon){
-    feed=`<div class="gate"><div>${IC.lock}</div><div><b>Crie sua conta para participar</b><p>É grátis e você já entra na hora. Com a conta você abre os posts completos, curte, comenta e posta. Todo post passa por aprovação antes de aparecer. ${Math.max(0,v.limite-v.usadas)} de ${v.limite} vagas livres.</p><button class="btn btn-go" data-h="entrar" data-m="criar">Criar conta</button> <button class="btn btn-ghost" data-h="entrar" data-m="entrar">Já tenho conta</button></div></div>`
+    feed=`<div class="gate"><div>${IC.lock}</div><div><b>Crie sua conta para participar</b><p>É grátis e leva um minuto. Com a conta você abre os posts completos, curte, comenta e posta. Todo post passa por aprovação antes de aparecer. ${Math.max(0,v.limite-v.usadas)} de ${v.limite} vagas livres.</p><button class="btn btn-go" data-h="entrar" data-m="criar">Criar conta</button> <button class="btn btn-ghost" data-h="entrar" data-m="entrar">Já tenho conta</button></div></div>`
       +(FV.vitrine.length?FV.vitrine.filter(p=>FS.filtro==='tudo'||p.tipo===FS.filtro).map(lockedCard).join(''):'<div class="empty2"><b>Nenhuma conversa ainda</b>Os posts aparecem aqui depois de aprovados.</div>');
   }else{
     const list=FS.posts.filter(p=>(p.status==='aprovado'||meus(p))&&!PF.blo.has(p.uid)&&(FS.filtro==='tudo'||(FS.filtro==='seguindo'?PF.sigo.has(p.uid):p.tipo===FS.filtro)));
@@ -4702,7 +4710,7 @@ document.addEventListener('click',e=>{
     case 'abreFiltro':SH.filtro=t.dataset.id;return fsheet();
     case 'limpaFiltro':{const k=t.dataset.id;if(k==='ferr'){T.q='';T.g=''}else if(k==='rank'){if(RS.kind==='vendas'){Object.assign(VS,{per:ULT,grupo:'',seg:'',marca:'',q:'',ord:'vendas',n:30})}else RS.cat=''}else if(k==='cat'){Object.assign(CT,{q:'',tipo:'',pbe:'',cat:'',ord:'marca',n:30})}else if(k==='pes'){PF.busca='';PF.uf=''}render();fsheet();return}
     case 'entrar':return abreAuth(t.dataset.m||'entrar',t.dataset.why||'');
-    case 'amodo':{const g=id=>(document.getElementById(id)||{}).value||'';SH.auth={...SH.auth,modo:t.dataset.m,email:g('au-email'),nasc:g('au-nasc'),enviado:false};return fsheet()}
+    case 'amodo':{const g=id=>(document.getElementById(id)||{}).value||'';SH.auth={...SH.auth,criada:false,modo:t.dataset.m,email:g('au-email'),nasc:g('au-nasc'),enviado:false};return fsheet()}
     case 'verSenha':{const i=document.getElementById(t.dataset.for||'au-senha');if(i)i.type=i.type==='password'?'text':'password';return}
     case 'fclose':{const f=SH.filtro;fechaSh();fsheet();if(f)render();return}
     case 'conta':SH.conta=true;return fsheet();
