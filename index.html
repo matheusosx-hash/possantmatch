@@ -1468,6 +1468,9 @@ html.quieto #app .rv.in{transition:none!important}
 
 .pn-nt{margin:10px 0 0;font-size:.8125rem;line-height:1.4;color:#9db4bc}
 @media(max-width:350px){.pn-abas{gap:3px}.pn-abas button{font-size:12px;padding:8px 1px}}
+.lau h4{margin:18px 0 4px;font-size:1rem}.lau-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.lau-t{border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:2px}.lau-t span,.lau-t small{font-size:.8rem;color:var(--muted)}.lau-t b{font-size:1.2rem;letter-spacing:-.02em;overflow-wrap:anywhere}.lau-l{margin:6px 0;padding-left:1.2em}.lau-l li{margin:4px 0}.lau-l li::marker{color:var(--txt-verde)}.lau-l.at li::marker{color:var(--txt-laranja)}
+@media(min-width:720px){.lau-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lau{--muted:#a9c6ce;--line:rgba(125,243,255,.22);--txt-verde:#5fdc9a;--txt-laranja:#ffa261}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -5578,11 +5581,11 @@ async function fipeStep(h,v){
   F.busy=false;pintaTool();
 }
 const fipeValor=s=>{const x=parseFloat(String(s||'').replace(/[^\d,]/g,'').replace(',','.'));return Number.isFinite(x)&&x>0?x:null};
-/* Histórico: o mesmo carro em até 6 meses de referência da própria FIPE. */
+/* Compara o mês atual com o anterior, os dois meses que a consulta gratuita oferece. */
 async function fipeHistorico(){
   const F=T.fipe;if(!F.res||F.histBusy||cotaEstado().esgotada)return;F.histBusy=true;F.hist=null;F.erro='';pintaTool();
   try{
-    const refs=await fipeGet('/references');const passos=[0,3,6,12,18,24].filter(i=>refs&&refs[i]);
+    const refs=await mcFipeRefs();const passos=[0,1].filter(i=>refs&&refs[i]);
     const pts=[];
     for(const i of passos){
       const r=await fipeGet(`/brands/${encodeURIComponent(F.marca)}/models/${encodeURIComponent(F.modelo)}/years/${encodeURIComponent(F.ano)}?reference=${encodeURIComponent(refs[i].code)}`).catch(()=>null);
@@ -5617,7 +5620,7 @@ function toolFipe(){
   ${sel('fp-ano','fAno','4. Ano','Escolha o ano',opt(F.anos,F.ano,x=>x.code,x=>fipeAno(x.name)),!F.anos||esg)}</div>
   ${F.busy?'<p class="mut" role="status">Consultando a FIPE…</p>':''}${F.erro?`<p class="notice" role="alert">${esc(F.erro)}</p>`:''}
   ${r?`<div class="res-fipe"><span class="mut">${esc(r.brand||'')} · ${esc(String(r.modelYear)==='32000'?'0 km':r.modelYear)} · ${esc(r.fuel||'')}</span><h3>${esc(r.model||'')}</h3><strong class="big">${esc(r.price||'')}</strong><span class="mut">Referência ${esc(r.referenceMonth||'')} · código FIPE ${esc(r.codeFipe||'')}</span>
-  ${h&&h.length>1?`<div class="hist">${fipeGrafico(h)}<p>${(()=>{const a=h[0].v,b=h[h.length-1].v,d=(b-a)/a*100;return `De ${esc(h[0].mes)} até ${esc(h[h.length-1].mes)}: ${d<0?'desvalorizou':'valorizou'} <b>${n1(Math.abs(d))}%</b> (${brl(a)} para ${brl(b)}).`})()}</p></div>`:`<button class="btn btn-ghost btn-sm" data-h="fHist" ${F.histBusy||esg?'disabled':''}>${F.histBusy?'Buscando histórico…':'Ver quanto esse carro desvalorizou'}</button>`}</div>${termometro(fipeValor(r.price))}`:''}`;
+  ${h&&h.length>1?`<div class="hist">${fipeGrafico(h)}<p>${(()=>{const a=h[0].v,b=h[h.length-1].v,d=(b-a)/a*100;return `De ${esc(h[0].mes)} até ${esc(h[h.length-1].mes)}: ${d<0?'desvalorizou':'valorizou'} <b>${n1(Math.abs(d))}%</b> (${brl(a)} para ${brl(b)}).`})()}</p></div>`:`<button class="btn btn-ghost btn-sm" data-h="fHist" ${F.histBusy||esg?'disabled':''}>${F.histBusy?'Buscando histórico…':'Comparar com o mês anterior'}</button>`}</div>${termometro(fipeValor(r.price))}`:''}`;
 }
 TOOLFN.fipe=toolFipe;
 
@@ -5640,7 +5643,7 @@ function toolComparador(){
   const row=(l,f,b)=>`<tr><th scope="row">${l}</th>${cs.map((c,i)=>`<td class="${b&&b[i]?'best':''}">${f(c)}</td>`).join('')}</tr>`;
   return `<p class="mut">Escolha até 3 carros nas listas: marca, modelo e versão.</p>
   <div class="cmpsel">${[0,1,2].map(k=>carPicker('cmp'+k,{rotulo:'Carro '+(k+1),filtro:c=>!c.ano})).join('')}</div>
-  ${cs.length?`<div class="cmp"><table><thead><tr><th></th>${cs.map(c=>`<th>${esc(c.mod)}<span class="mut">${esc(c.m)} ${esc(c.ver)}</span></th>`).join('')}</tr></thead><tbody>${R.map(r=>row(...r)).join('')}<tr class="sep"><th colspan="${cs.length+1}">Itens de série</th></tr>${itens.map(r=>row(...r)).join('')}</tbody></table></div><p class="mut">Em verde, o melhor valor entre os carros escolhidos. Valores de referência; confirme na concessionária.</p><p><button class="btn btn-ghost btn-sm" data-h="cmpLimpa">Limpar comparação</button></p>`:'<div class="empty2"><b>Nenhum carro escolhido</b>Escolha a marca, o modelo e a versão acima para começar.</div>'}`;
+  ${cs.length>1?cmpConclusao(cs):''}${cs.length?`<div class="cmp"><table><thead><tr><th></th>${cs.map(c=>`<th>${esc(c.mod)}<span class="mut">${esc(c.m)} ${esc(c.ver)}</span></th>`).join('')}</tr></thead><tbody>${R.map(r=>row(...r)).join('')}<tr class="sep"><th colspan="${cs.length+1}">Itens de série</th></tr>${itens.map(r=>row(...r)).join('')}</tbody></table></div><p class="mut">Em verde, o melhor valor entre os carros escolhidos. Valores de referência; confirme na concessionária.</p><p><button class="btn btn-ghost btn-sm" data-h="cmpLimpa">Limpar comparação</button></p>`:'<div class="empty2"><b>Nenhum carro escolhido</b>Escolha a marca, o modelo e a versão acima para começar.</div>'}`;
 }
 TOOLFN.comparador=toolComparador;
 
@@ -5674,7 +5677,7 @@ function toolFin(){
   if(v>0&&n>=1&&n<=96&&e>=0&&e<v){
     const pv=v-e,p=pmt(pv,i,n),tot=p*n+e,jur=p*n-pv,pct=e/v*100;
     out=`<div class="res-fipe"><span class="mut">Financiando ${brl(pv)} em ${n}x a ${n1(i*100)}% ao mês</span><h3>Parcela de ${brl2(p)}</h3><p>Total pago: <b>${brl(tot)}</b> (entrada + parcelas). Juros: <b>${brl(jur)}</b>.</p>
-    ${pct<30?`<p class="notice">A entrada de ${Math.round(pct)}% está abaixo dos 30% recomendados (${brl(v*.3)}).</p>`:`<p class="mut">Entrada de ${Math.round(pct)}%, acima dos 30% recomendados.</p>`}</div>
+    ${Math.round(pct)<30?`<p class="notice">A entrada de ${Math.round(pct)}% está abaixo dos 30% recomendados (${brl(v*.3)}).</p>`:`<p class="mut">Entrada de ${Math.round(pct)}%, ${Math.round(pct)===30?'dentro':'acima'} dos 30% recomendados.</p>`}</div>
     <div class="cmp"><table><thead><tr><th>Prazo</th><th>Parcela</th><th>Juros</th><th>Total pago</th></tr></thead><tbody>${[24,36,48,60].map(m=>{const q=pmt(pv,i,m);return `<tr><td>${m}x</td><td>${brl(q)}</td><td>${brl(q*m-pv)}</td><td>${brl(q*m+e)}</td></tr>`}).join('')}</tbody></table></div><p class="mut">Simulação pela tabela Price, sem seguro, tarifas ou IOF. Peça o CET na proposta.</p>`;
   }else out='<p class="notice">Confira os valores: a entrada precisa ser menor que o valor do carro e o prazo fica entre 1 e 96 meses.</p>';
   const f=(k,l,m)=>`<label class="fl"><span class="fl-r">${l.replace(/ \((.+)\)$/,' <span class="mut">($1)</span>')}</span>${stepIn('fin',k,k==='taxa'?0.05:k==='n'?6:passoDe('R$',k,num2(F[k])),`<input class="field" id="fn-${k}" data-h="finSet" data-k="${k}" inputmode="decimal" enterkeyhint="done" value="${esc(F[k])}" ${m||''}>`)}${k==='n'?`<span class="qch">${[24,36,48,60,72].map(n=>`<button type="button" class="qc" data-h="fldSet" data-t="fin" data-k="n" data-v="${n}" aria-pressed="${String(F.n)===String(n)}">${n}x</button>`).join('')}</span>`:k==='ent'?`<span class="qch">${[20,30,40,50].map(p=>{const v=Math.round((num2(F.valor)||0)*p/100);return `<button type="button" class="qc" data-h="fldSet" data-t="fin" data-k="ent" data-v="${v.toLocaleString('pt-BR')}" aria-pressed="${num2(F.ent)===v}">${p}%</button>`}).join('')}</span>`:''}</label>`;
@@ -5693,7 +5696,7 @@ function toolVist(){
   const st=v=>v===1?['ok','Ok']:v===2?['bad','Problema']:['',"Marcar"];
   return `<p class="mut">Toque no item para alternar entre não conferido, ok e problema. Itens com <span class="crit">!</span> são decisivos.</p>
   ${VIST.map(([g,it])=>`<fieldset class="vg"><legend>${g}</legend>${it.map(([k,l,c])=>{const s=st(T.vist[k]);return `<button class="vi ${s[0]}" data-h="vist" data-id="${k}" aria-pressed="${T.vist[k]===1}"><span class="vs">${s[1]}</span><span>${l}${c?' <b class="crit">!</b>':''}</span></button>`}).join('')}</fieldset>`).join('')}
-  <div class="res-fipe"><span class="mut">${ok} de ${all.length} itens ok · ${bad.length} com problema</span><h3>${bad.length?'Há problemas: negocie ou desista':critOpen.length?`Faltam ${critOpen.length} itens decisivos`:'Itens decisivos conferidos'}</h3>
+  <div class="res-fipe"><span class="mut">${ok} de ${all.length} itens ok · ${bad.length} com problema</span><h3>${bad.some(x=>x[2])?'Não compre: item decisivo com problema':bad.length?'Há problemas: negocie ou desista':critOpen.length?`Faltam ${critOpen.length} itens decisivos`:'Itens decisivos conferidos'}</h3>
   <p>${bad.length?'Itens marcados como problema: '+bad.map(x=>esc(x[1])).join('; ')+'.':critOpen.length?'Não feche negócio antes de conferir os itens com !.':'Mesmo assim, leve o carro a um mecânico de confiança antes de pagar.'}</p><button class="btn btn-ghost btn-sm" data-h="vistLimpa">Limpar marcações</button></div>`;
 }
 
@@ -5867,9 +5870,10 @@ const R2=v=>brl2(v),RK=v=>`R$ ${v.toLocaleString('pt-BR',{minimumFractionDigits:
 const resBox=(sup,tit,corpo)=>`<div class="res-fipe"><span class="mut">${sup}</span><h3>${tit}</h3>${corpo}</div>`;
 
 function toolIpva(){
-  const uf=fget('ipva','uf'),r=CALC.ipva({uf,valor:fnum('ipva','valor')});
-  const out=r?resBox(`IPVA em ${esc(uf)}`,r.min===r.max?`${R2(r.min)} por ano`:`Entre ${R2(r.min)} e ${R2(r.max)} por ano`,`<p>Alíquota ${r.aliq[0]===r.aliq[1]?n1(r.aliq[0])+'%':'de '+n1(r.aliq[0])+'% a '+n1(r.aliq[1])+'%'} sobre o valor do carro.${r.min!==r.max?' A alíquota varia por combustível, categoria ou ano do carro neste estado.':''}</p><p class="mut">Estimativa. O valor oficial usa a Tabela FIPE de referência do ano e a lei do estado: confirme na Secretaria da Fazenda. Alguns estados dão desconto para pagamento à vista e isentam carros antigos.</p>`):bad;
-  return `<p class="mut">Use o valor da Tabela FIPE do seu carro (veja na ferramenta Tabela FIPE).</p><div class="tf">${campo('ipva','uf','Estado',{opts:UFS.map(u=>[u,u])})}${campo('ipva','valor','Valor do carro',{suf:'R$'})}</div>${out}`;
+  T.pkAlvo=T.pkAlvo||{};T.pkAlvo.ipva=()=>ipvaDoCarro();
+  const uf=fget('ipva','uf'),r=ipvaConta();
+  const out=r?(r.isento||r.txt)?resBox(`IPVA em ${esc(uf)}`,r.isento?'Isento de IPVA':'Depende da regra do estado',`<p>${esc(r.isento||r.txt)}</p>${ipvaLic(uf,0)}`):resBox(`IPVA em ${esc(uf)}`,r.min===r.max?`${R2(r.min)} por ano`:`Entre ${R2(r.min)} e ${R2(r.max)} por ano`,`<p>Alíquota ${r.aliq[0]===r.aliq[1]?n1(r.aliq[0])+'%':'de '+n1(r.aliq[0])+'% a '+n1(r.aliq[1])+'%'} sobre o valor do carro.${r.min!==r.max?' A alíquota varia conforme o carro neste estado.':''}</p>${ipvaLic(uf,r.min===r.max?r.min:0)}<p class="mut">Estimativa. O valor oficial usa a Tabela FIPE de referência do ano e a lei do estado: confirme na Secretaria da Fazenda. Alguns estados dão desconto para pagamento à vista e isentam carros antigos.</p>`):bad;
+  return `<p class="mut">Escolha o carro para preencher, ou digite o valor da Tabela FIPE.</p>${carPicker('ipva',{rotulo:'Seu carro (opcional)'})}<div class="tf">${campo('ipva','uf','Estado',{opts:UFS.map(u=>[u,u])})}${campo('ipva','valor','Valor do carro',{suf:'R$'})}${ipvaCampos(uf)}</div>${out}`;
 }
 function toolCombustivel(){
   T.pkAlvo=T.pkAlvo||{};T.pkAlvo.cb=s=>{const c=pkCarro('cb');if(c){const kml=c.fuel==='ev'?null:(((c.cg||c.cd)||[0,0])[0]+((c.cg||c.cd)||[0,0])[1])/2;if(kml){T.f.combustivel={...(T.f.combustivel||F0.combustivel),kml:String(Math.round(kml*10)/10).replace('.',',')}}}};
@@ -5880,7 +5884,8 @@ function toolCombustivel(){
 function toolCusto(){
   const g=k=>fnum('custo',k)||0;const r=CALC.custoMensal({parcela:g('parcela'),seguro:g('seguro'),ipva:g('ipva'),combustivel:g('combustivel'),manutencao:g('manutencao'),estacionamento:g('estacionamento'),outros:g('outros'),deprec:g('deprec'),km:fnum('custo','km'),renda:fnum('custo','renda')});
   const lin=[['Parcela do financiamento','parcela','por mês'],['Combustível','combustivel','por mês'],['Estacionamento e pedágios','estacionamento','por mês'],['Seguro','seguro','por ano'],['IPVA e licenciamento','ipva','por ano'],['Manutenção e revisões','manutencao','por ano'],['Lavagem, multas e outros','outros','por ano'],['Desvalorização do carro','deprec','por ano']];
-  return `<p class="mut">Preencha o que você gasta. Os valores anuais são divididos por 12. A desvalorização é o quanto o carro perde de valor por ano (veja o histórico na Tabela FIPE).</p>
+  T.pkAlvo=T.pkAlvo||{};T.pkAlvo.custo=()=>custoDoCarro();
+  return `${carPicker('custo',{rotulo:'Seu carro (opcional: preenche com estimativas)'})}<p class="mut">Troque as estimativas pelo que você gasta. Os valores anuais são divididos por 12. A desvalorização é o quanto o carro perde de valor por ano (veja o histórico na Tabela FIPE).</p>
   <div class="tf">${lin.map(([l,k,s])=>campo('custo',k,l,{suf:'R$ '+s})).join('')}${campo('custo','km','Quilômetros por mês',{suf:'km'})}${campo('custo','renda','Renda líquida mensal (opcional)',{suf:'R$'})}</div>
   ${r?resBox('Custo real de ter o carro',`${R2(r.total)} por mês`,`<p>${R2(r.ano)} por ano${r.porKm?` · ${R2(r.porKm)} por quilômetro`:''}.</p>${r.pctRenda!=null?`<p>${n1(r.pctRenda)}% da sua renda líquida. ${r.pctRenda>20?'Acima de 20%, o carro pesa no orçamento.':'Dentro de 20%, uma faixa considerada saudável.'}</p>`:''}`):'<p class="notice">Informe pelo menos um gasto.</p>'}`;
 }
@@ -5901,18 +5906,19 @@ function toolEletrico(){
 function toolConsorcio(){
   const r=CALC.consorcio({carta:fnum('consorcio','carta'),prazo:Math.round(fnum('consorcio','prazo')),adm:fnum('consorcio','adm'),fr:fnum('consorcio','fr')||0,entrada:fnum('consorcio','entrada')||0,taxaFin:fnum('consorcio','taxa')});
   return `<p class="mut">Consórcio não tem juros, mas tem taxa de administração e fundo de reserva, e você só recebe o carro quando for contemplado (sorteio ou lance). Confira os percentuais no contrato.</p>
-  <div class="tf">${campo('consorcio','carta','Valor da carta de crédito',{suf:'R$'})}${campo('consorcio','prazo','Prazo',{suf:'meses'})}${campo('consorcio','adm','Taxa de administração total',{suf:'%'})}${campo('consorcio','fr','Fundo de reserva',{suf:'%'})}${campo('consorcio','entrada','Entrada no financiamento',{suf:'R$'})}${campo('consorcio','taxa','Juros do financiamento',{suf:'% ao mês'})}</div>
-  ${r?resBox('Consórcio',`Parcela de ${R2(r.parcela)}`,`<p>Total pago: <b>${R2(r.total)}</b>. Custo além da carta: ${R2(r.custo)} (${n1(r.custoPct)}%).</p>${r.fin?`<p>Financiamento do mesmo valor: parcela de ${R2(r.fin.parcela)}, total de ${R2(r.fin.total)} (juros de ${R2(r.fin.juros)}). ${r.total<r.fin.total?`O consórcio sai ${R2(r.fin.total-r.total)} mais barato, mas sem data certa para pegar o carro.`:`O financiamento sai ${R2(r.total-r.fin.total)} mais barato e você leva o carro na hora.`}</p>`:''}<p class="mut">Cálculo: carta × (1 + taxa de administração + fundo de reserva) ÷ prazo. Não inclui seguro de vida, lance nem reajuste da carta.</p>`):'<p class="notice">Confira os valores: prazo entre 6 e 240 meses, taxa de administração até 40% e fundo de reserva até 10%.</p>'}`;
+  <div class="tf">${campo('consorcio','carta','Valor da carta de crédito',{suf:'R$'})}${campo('consorcio','prazo','Prazo',{suf:'meses'})}${campo('consorcio','adm','Taxa de administração total',{suf:'%'})}${campo('consorcio','fr','Fundo de reserva',{suf:'%'})}${campo('consorcio','entrada','Entrada no financiamento',{suf:'R$'})}${campo('consorcio','taxa','Juros do financiamento',{suf:'% ao mês'})}${campo('consorcio','reaj','Reajuste anual da carta (opcional)',{suf:'%'})}</div>
+  ${r?resBox('Consórcio',`Parcela de ${R2(r.parcela)}`,`<p>Total pago: <b>${R2(r.total)}</b>. Custo além da carta: ${R2(r.custo)} (${n1(r.custoPct)}%).</p>${r.fin?`<p>Financiamento do mesmo valor: parcela de ${R2(r.fin.parcela)}, total de ${R2(r.fin.total)} (juros de ${R2(r.fin.juros)}). ${r.total<r.fin.total?`O consórcio sai ${R2(r.fin.total-r.total)} mais barato, mas sem data certa para pegar o carro.`:`O financiamento sai ${R2(r.total-r.fin.total)} mais barato e você leva o carro na hora.`}</p>`:''}<p class="mut">Cálculo: carta × (1 + taxa de administração + fundo de reserva) ÷ prazo. Não inclui seguro de vida nem lance.</p>${consReajuste(r)}`):'<p class="notice">Confira os valores: prazo entre 6 e 240 meses, taxa de administração até 40% e fundo de reserva até 10%.</p>'}`;
 }
 function toolTrocar(){
-  const g=k=>fnum('trocar',k);const r=CALC.trocar({valorAtual:g('valorAtual'),valorNovo:g('valorNovo'),manutAtual:g('manutAtual')||0,manutNovo:g('manutNovo')||0,depAtual:g('depAtual')||0,depNovo:g('depNovo')||0,juros:g('juros')||0,prazo:g('prazo')||0,entrada:g('entrada')||0});
+  T.pkAlvo=T.pkAlvo||{};T.pkAlvo.tra=()=>trocarDoCarro('tra','Atual');T.pkAlvo.trn=()=>trocarDoCarro('trn','Novo');const g=k=>fnum('trocar',k);const r=CALC.trocar({valorAtual:g('valorAtual'),valorNovo:g('valorNovo'),manutAtual:g('manutAtual')||0,manutNovo:g('manutNovo')||0,depAtual:g('depAtual')||0,depNovo:g('depNovo')||0,juros:g('juros')||0,prazo:g('prazo')||0,entrada:g('entrada')||0});
   return `<p class="mut">Compara o custo por ano de manter o carro atual e de trocar por outro, contando manutenção, desvalorização e os juros do que for financiado.</p>
+  <div class="cmpsel">${carPicker('tra',{rotulo:'Seu carro atual'})}${carPicker('trn',{rotulo:'Carro que você quer'})}</div>
   <div class="tf">${campo('trocar','valorAtual','Valor do carro atual (FIPE)',{suf:'R$'})}${campo('trocar','manutAtual','Manutenção do atual',{suf:'R$ por ano'})}${campo('trocar','depAtual','Desvalorização do atual',{suf:'% ao ano'})}${campo('trocar','valorNovo','Valor do carro novo',{suf:'R$'})}${campo('trocar','manutNovo','Manutenção do novo',{suf:'R$ por ano'})}${campo('trocar','depNovo','Desvalorização do novo',{suf:'% ao ano'})}${campo('trocar','entrada','Entrada além do carro atual',{suf:'R$'})}${campo('trocar','juros','Juros',{suf:'% ao mês'})}${campo('trocar','prazo','Prazo',{suf:'meses'})}</div>
   ${r?resBox('Manter ou trocar',r.difMes>0?`Trocar custa ${R2(r.difMes)} a mais por mês`:`Trocar custa ${R2(-r.difMes)} a menos por mês`,`<p>Manter: ${R2(r.manter)} por ano. Trocar: ${R2(r.trocar)} por ano.${r.financiado>0?` Você precisaria financiar ${R2(r.financiado)}.`:''}</p><p class="mut">Estimativa com as taxas que você informou. Carros novos costumam perder mais valor nos primeiros anos.</p>`):bad}`;
 }
 function toolApp(){
   const r=CALC.aplicativo({custoCarro:fnum('aplicativo','custoCarro'),corridas:fnum('aplicativo','corridas'),valor:fnum('aplicativo','valor')});
-  return `<p class="mut">Use o custo mensal real do seu carro (ferramenta Custo real do carro) e veja quantas corridas de aplicativo cabem nele.</p>
+  return `<p class="mut">Use o custo mensal real do seu carro (ferramenta Custo real do carro) e veja quantas corridas de aplicativo cabem nele.</p>${appUsaCusto()}
   <div class="tf">${campo('aplicativo','custoCarro','Custo mensal do carro',{suf:'R$'})}${campo('aplicativo','corridas','Corridas por mês',{suf:'ida ou volta'})}${campo('aplicativo','valor','Valor médio por corrida',{suf:'R$'})}</div>
   ${r?resBox('Carro próprio contra aplicativo',r.dif>0?`O aplicativo sai ${R2(r.dif)} mais barato por mês`:`O carro sai ${R2(-r.dif)} mais barato por mês`,`<p>Aplicativo: ${R2(r.app)} por mês. Carro: ${R2(r.carro)} por mês.</p><p>O carro compensa a partir de cerca de <b>${Math.ceil(r.empate)} corridas por mês</b>.</p><p class="mut">Não conta conforto, tempo nem carga. Em corridas longas ou fora do horário de pico, o valor médio sobe.</p>`):bad}`;
 }
@@ -6704,10 +6710,10 @@ const semM=s=>semAc(String(s)).replace(/ECOVIAS D[OA]S? /,'ECOVIAS ').replace(/^
 F0.pedagios={uf:'',c:''};
 function toolPedagios(){if(typeof D_PEDAGIOS==='undefined')return '<p class="notice">Dados indisponíveis.</p>';
   const o=T.f.pedagios=T.f.pedagios||{...F0.pedagios};const ufsDe=c=>[].concat(c[1]).join(',').split(/[^A-Z]+/).filter(Boolean);
-  const ufs=[...new Set(D_PEDAGIOS.c.flatMap(ufsDe))].sort();if(!o.uf)o.uf=(PM.me&&ufs.includes(PM.me.uf))?PM.me.uf:'GO';
+  if(!o.uf)o.uf=UFS.includes(ufPerfil())?ufPerfil():'GO';
   const cs=D_PEDAGIOS.c.filter(c=>ufsDe(c).includes(o.uf)).sort((a,b)=>a[0].localeCompare(b[0]));
   const c=cs.find(x=>x[0]===o.c)||cs[0];o.c=c?c[0]:'';
-  const sel=`<div class="tf">${campo('pedagios','uf','Estado',{opts:ufs.map(u=>[u,u])})}${c?campo('pedagios','c','Concessão',{opts:cs.map(x=>[x[0],x[0]])}):''}</div>`;
+  const sel=`<div class="tf">${campo('pedagios','uf','Estado',{opts:UFS.map(u=>[u,u])})}${c?campo('pedagios','c','Concessão',{opts:cs.map(x=>[x[0],x[0]])}):''}</div>`;
   const intro='<p class="mut">Quanto custa o pedágio para carro nas rodovias federais concedidas.</p>';
   if(!c)return intro+sel+'<p class="notice">Sem tabela de rodovia federal concedida neste estado.</p>';
   const v=c[5].map(t=>t[1]),mn=Math.min(...v),mx=Math.max(...v);
@@ -6717,15 +6723,16 @@ function toolPedagios(){if(typeof D_PEDAGIOS==='undefined')return '<p class="not
   ${pr.length?`<details class="mais"><summary>Onde ficam as praças em ${esc(o.uf)} (${pr.length})</summary><ul class="rcl">${pr.map(p=>`<li class="rcl-i"><b>${esc(capC(p[5]||p[1]))}</b><span class="rcl-a">${esc(p[2])} · km ${esc(String(p[4]).replace('.',','))} · ${esc(p[1])}</span></li>`).join('')}</ul></details>`:''}
   <p><a class="btn btn-ghost" href="${esc(c[4])}" target="_blank" rel="noopener">Ver tabela oficial</a></p>
   <p class="mut al-fonte">Fonte: ANTT, página atualizada em ${esc(c[3])}. ${String(c[3]).includes(String(new Date().getFullYear()))?'':'O valor pode ter sido reajustado depois: confira na tabela oficial. '}TAG e free flow podem ter valores diferentes.</p>`}
-F0.eletro={uf:'',cid:''};
+F0.eletro={uf:'',cid:'',plug:''};
 function toolEletro(){if(typeof D_CARREGADORES==='undefined')return '<p class="notice">Dados indisponíveis.</p>';
   const M=D_CARREGADORES.m,o=T.f.eletro=T.f.eletro||{...F0.eletro};const ufs=[...new Set(Object.keys(M).map(k=>k.split('|')[0]))].sort();
-  if(!o.uf||!ufs.includes(o.uf))o.uf=(PM.me&&ufs.includes(PM.me.uf))?PM.me.uf:'GO';
+  if(!o.uf||!UFS.includes(o.uf))o.uf=UFS.includes(ufPerfil())?ufPerfil():'GO';
+  if(!ufs.includes(o.uf))return `<p class="mut">Onde carregar um carro elétrico ou híbrido plug-in na sua cidade.</p><div class="tf">${campo('eletro','uf','Estado',{opts:UFS.map(u=>[u,u])})}</div><p class="notice">Ainda não temos pontos de recarga de ${esc(o.uf)} na nossa base. Escolha um estado vizinho ou confira o app da operadora.</p>`;
   const cids=Object.keys(M).filter(k=>k.startsWith(o.uf+'|')).map(k=>k.split('|')[1]).sort((a,b)=>a.localeCompare(b));
   if(!cids.includes(o.cid)){const mc=PM.me&&PM.me.cidade?semAc(PM.me.cidade):'';o.cid=cids.find(c=>semAc(c)===mc)||[...cids].sort((a,b)=>M[o.uf+'|'+b][0]-M[o.uf+'|'+a][0])[0]}
-  const [pts,l0]=M[o.uf+'|'+o.cid],l=[...l0].sort((a,b)=>(b[2]||0)-(a[2]||0));
+  const [pts,l0]=M[o.uf+'|'+o.cid],l=l0.filter(x=>!o.plug||x[3].includes(o.plug)).sort((a,b)=>(b[2]||0)-(a[2]||0));
   return `<p class="mut">Onde carregar um carro elétrico ou híbrido plug-in na sua cidade.</p>
-  <div class="tf">${campo('eletro','uf','Estado',{opts:ufs.map(u=>[u,u])})}${campo('eletro','cid','Cidade',{opts:cids.map(c=>[c,c])})}</div>
+  <div class="tf">${campo('eletro','uf','Estado',{opts:UFS.map(u=>[u,u])})}${campo('eletro','cid','Cidade',{opts:cids.map(c=>[c,c])})}${campo('eletro','plug','Conector',{opts:[['','Todos'],['CCS2','CCS2 (rápido)'],['Tipo 2','Tipo 2'],['CHAdeMO','CHAdeMO'],['Tomada','Tomada comum']]})}</div>${o.plug&&!l.length?'<p class="notice">Nenhum local com esse conector nesta cidade.</p>':''}
   <div class="res-fipe"><span class="mut">Em ${esc(o.cid)}</span><h3>${pts} ${pts===1?'ponto':'pontos'} de recarga</h3><p>${l.length} ${l.length===1?'local listado':'locais listados'}${l.length>20?'; abaixo, os 20 mais potentes':', do mais potente ao mais lento'}</p></div>
   <div class="rcl">${l.slice(0,20).map(x=>`<a class="rcl-i" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[6]==null||x[7]==null?[x[0],x[1],o.cid,o.uf].filter(Boolean).join(', '):x[6]+','+x[7])}" target="_blank" rel="noopener"><span class="rcl-d">${x[2]?'ATÉ '+x[2]+' KW':'POTÊNCIA NÃO INFORMADA'}${x[5]?' · ACESSO RESTRITO':''}</span><b>${esc(x[0])}</b><span class="rcl-a">${esc(x[1]||'')}</span><span class="rcl-t">${esc(x[3].join(', '))} · ${x[4]||1} ${x[4]>1?'pontos':'ponto'}</span><span class="rcl-l">Abrir no mapa ›</span></a>`).join('')}</div>
   <p class="mut al-fonte">Dados de eletropostos: Open Charge Map (openchargemap.org), CC BY 4.0; inclui dados CC0 de Easy Volt e YellotMob. Base colaborativa (abril/2026): confirme no app do operador antes de ir.</p>`}
@@ -6743,6 +6750,91 @@ if(typeof D_ROUBOS!=='undefined')RK_EXTRA.roubos={t:'Mais visados',h:'Os carros 
   ${l.length>12?`<p class="more"><button class="btn btn-ghost" data-h="rbMais">${RB.mais?'Ver menos':'Ver mais'}</button></p>`:''}
   <p class="foot">Fonte: SSP-SP (base bruta, não é a estatística oficial) e frota Senatran. Modelos antigos aparecem com taxa menor, porque a frota inclui carros fora de circulação.</p>`}};
 if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h="rbK"],[data-h="rbMais"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(b.dataset.h==='rbK'){RB.k=b.dataset.k;RB.mais=false}else RB.mais=!RB.mais;render()},true);
+/* ---------- Completa as ferramentas: IPVA por estado, custo pelo carro, conclusão do comparador ---------- */
+F0.ipva={...F0.ipva,ano:'0',comb:'flex',cv:'',cc:''};F0.consorcio={...F0.consorcio,reaj:''};
+/* faixas por potência (cv), cilindrada (cc) ou valor (v): [limite, alíquota]; a última vale para o resto */
+const IPVA_REGRA={AL:['cv',[80,2.75],[160,3],[1e9,3.25]],AM:['cc',1.5,2],AP:['cc',1.5,3],CE:['cv',[100,2.5],[180,3],[1e9,3.5]],GO:['cv',[100,3],[1e9,3.75]],MA:['v',[150000,2.5],[1e12,3]],MT:['cc',2,3],PI:['v',[150000,2.5],[1e12,3]],RO:['cc',2,3],SE:['v',[120000,2.5],[1e12,3]],TO:['cv',[100,2.5],[1e9,3.5]]};
+function ipvaRegra({uf,valor,ano,comb,cv,cc},hojeAno){
+  const d=D_IPVA.uf[uf];if(!d||!(valor>0)||valor>1e8)return null;
+  if(ano>0&&d.isencao_anos&&hojeAno-ano>=d.isencao_anos)return {isento:`Em ${uf}, carros com ${d.isencao_anos} anos ou mais de fabricação não pagam.`};
+  const esp=comb==='ev'?d.eletrico:comb==='hev'?d.hibrido:null;
+  if(typeof esp==='string'&&esp&&!/^alíquota geral/i.test(esp))return /^isent[oa]s?\.?$|^isento \((motor unic|100% el|veículo de força)/i.test(esp.trim())?{isento:`Em ${uf}, este tipo de carro não paga.`}:{txt:esp};
+  if(esp===0)return {isento:`Em ${uf}, este tipo de carro não paga.`};
+  let f;const r=IPVA_REGRA[uf];
+  if(typeof esp==='number')f=[esp,esp];
+  else if(uf==='BA'&&comb==='die')f=[3,3];
+  else if(!r)f=[+d.aliq,+d.aliq];
+  else if(r[0]==='cc')f=cc==='1'?[r[1],r[1]]:cc==='2'?[r[2],r[2]]:[r[1],r[2]];
+  else{const x=r[0]==='v'?valor:cv,fs=r.slice(1);f=x>0?(z=>[z[1],z[1]])(fs.find(z=>x<=z[0])||fs[fs.length-1]):[fs[0][1],fs[fs.length-1][1]]}
+  return {min:valor*f[0]/100,max:valor*f[1]/100,aliq:f};
+}
+const ipvaComb=c=>c.fuel==='ev'?'ev':c.fuel==='hibrido'?'hev':c.fuel==='diesel'?'die':'flex';
+/* valor médio do IPVA no ano; sem regra numérica usa a média do estado */
+function ipvaAno(c,uf,valor,ano){const r=ipvaRegra({uf,valor,ano:+(ano===undefined?c.ano:ano)||0,comb:ipvaComb(c),cv:c.cvn,cc:''},new Date().getFullYear());
+  return r&&r.isento?0:r&&r.max>=0?(r.min+r.max)/2:(valor||0)*aliqMedia(uf)/100}
+function ipvaConta(){return ipvaRegra({uf:fget('ipva','uf'),valor:fnum('ipva','valor'),ano:+fget('ipva','ano')||0,comb:fget('ipva','comb'),cv:fnum('ipva','cv'),cc:fget('ipva','cc')},new Date().getFullYear())}
+function ipvaCampos(uf){const y=new Date().getFullYear(),r=IPVA_REGRA[uf];
+  return campo('ipva','ano','Ano de fabricação',{opts:[['0','Novo ou não sei'],...Array.from({length:35},(_,i)=>[String(y-i),String(y-i)])]})
+   +campo('ipva','comb','Combustível',{opts:[['flex','Flex ou gasolina'],['die','Diesel'],['hev','Híbrido'],['ev','Elétrico']]})
+   +(r&&r[0]==='cv'?campo('ipva','cv','Potência',{suf:'cv'}):'')+(r&&r[0]==='cc'?campo('ipva','cc','Motor',{opts:[['','Não sei'],['1','Até 1.0'],['2','Acima de 1.0']]}):'')}
+function ipvaLic(uf,ipva){const l=licUF(uf);return l?`<p>${ipva?`Com o licenciamento de ${R2(l)}: <b>${R2(ipva+l)}</b> no ano.`:`Licenciamento: <b>${R2(l)}</b> por ano.`}</p>`:''}
+function ipvaDoCarro(){const c=pkCarro('ipva');if(!c)return;const m=/(\d)[.,](\d)/.exec(c.mot||'');
+  T.f.ipva={...(T.f.ipva||F0.ipva),valor:String(Math.round(c.p||c.pf||0)),ano:String(c.ano||0),comb:c.fuel==='ev'?'ev':c.fuel==='hibrido'?'hev':c.fuel==='diesel'?'die':'flex',cv:c.cvn?String(Math.round(c.cvn)):'',cc:m?(+(m[1]+'.'+m[2])<=1?'1':'2'):''}}
+function custoDoCarro(){const c=pkCarro('custo');if(!c)return;const p=c.p||c.pf||0,km=fnum('custo','km')||1000,uf=ufPerfil()||'GO';
+  const r=custoMensalCarro({...c,p},{ent:p,n:48,taxa:1.9,km,uf,gas:(precosUF(uf)||{}).gas||6});
+  T.f.custo={...(T.f.custo||F0.custo),km:String(km),seguro:String(Math.round(r.seguro*12)),ipva:String(Math.round(r.ipva*12+licUF(uf))),combustivel:String(Math.round(r.comb)),manutencao:String(Math.round(r.manut*12)),deprec:String(Math.round(p*.1))}}
+function trocarDoCarro(id,q){const c=pkCarro(id);if(!c)return;T.f.trocar={...(T.f.trocar||F0.trocar),['valor'+q]:String(Math.round(c.p||c.pf||0)),['manut'+q]:String(c.mnt?[0,1200,1500,1900,2400,3000][c.mnt]||1800:1800)}}
+function consReajuste(r){const a=fnum('consorcio','reaj'),n=Math.round(fnum('consorcio','prazo'));if(!(a>0&&a<=30&&n>0))return '<p class="mut">Na vida real a carta e a parcela sobem todo ano. Preencha o reajuste para ver quanto.</p>';
+  let t=0,p=r.parcela;for(let i=0;i<n;i++){if(i&&i%12===0)p*=1+a/100;t+=p}
+  return `<p>Com reajuste de ${n1(a)}% ao ano, a última parcela chega a <b>${R2(p)}</b> e o total a <b>${R2(t)}</b>. A carta sobe na mesma proporção.</p>`}
+function appCusto(){const g=k=>fnum('custo',k)||0;if(!T.f.custo)return null;return CALC.custoMensal({parcela:g('parcela'),seguro:g('seguro'),ipva:g('ipva'),combustivel:g('combustivel'),manutencao:g('manutencao'),estacionamento:g('estacionamento'),outros:g('outros'),deprec:g('deprec'),km:fnum('custo','km'),renda:null})}
+function appUsaCusto(){const r=appCusto();return r&&r.total>0?`<p><button type="button" class="btn btn-ghost btn-sm" data-h="fldSet" data-t="aplicativo" data-k="custoCarro" data-v="${Math.round(r.total)}">Usar meu custo calculado: ${R2(Math.round(r.total))} por mês</button></p>`:''}
+const kmlMedio=c=>{const a=c.cg||c.cd;return c.fuel!=='ev'&&a?((+a[0]||0)+(+a[1]||0))/2:0};
+function cmpConclusao(cs){const top=(f,min)=>{const v=cs.map(c=>[c,f(c)]).filter(x=>x[1]>0);if(v.length<2)return null;v.sort((a,b)=>min?a[1]-b[1]:b[1]-a[1]);return v[0][1]===v[1][1]?null:v[0]};
+  const l=[['Mais barato',top(c=>c.p||c.pf,true),v=>brl(v)],['Mais potente',top(c=>c.cvn),v=>Math.round(v)+' cv'],['Mais econômico',top(kmlMedio),v=>n1(v)+' km/l'],['Maior porta-malas',top(c=>c.pm),v=>v+' litros']].filter(x=>x[1]);
+  return l.length?`<div class="res-fipe"><span class="mut">Resumo da comparação</span><dl class="ipdl">${l.map(([a,x,f])=>`<dt>${a}</dt><dd>${esc(x[0].mod)} · ${f(x[1])}</dd>`).join('')}</dl></div>`:''}
+
+/* ---------- Laudo do carro ---------- */
+TOOLS.push(['laudo','Laudo completo do carro','Preço, custos, vendas, garantia, recall e pontos de atenção em uma tela.','Assinantes','list']);
+(TGRUPOS.find(g=>g[0]==='comprar')||TGRUPOS[0])[4].unshift('laudo');RESFIRST.push('laudo');
+const laudoNorm=s=>semAc(String(s||'')).toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+const LAUDO_MK={VOLKSWAGEN:'VW',CHEVROLET:'GM'};
+function laudoCasa(nome,mod){const a=laudoNorm(nome),b=laudoNorm(mod);return !!b&&(a===b||a.startsWith(b+' ')||b.startsWith(a+' '))}
+function laudoDados(c){
+  const uf=ufPerfil()||'GO',p=c.p||c.pf||0,km=1000,mk=laudoNorm(c.m),mk2=LAUDO_MK[mk]||mk,pr=precosUF(uf)||{};
+  const cu=custoMensalCarro({...c,p},{ent:p,n:48,taxa:1.9,km,uf,gas:pr.gas||6}),mes=cu.comb+cu.ipva+cu.seguro+cu.manut+licUF(uf)/12;
+  const v=VENDAS.modelos.filter(x=>laudoNorm(x.marca)===mk&&laudoNorm(x.modelo)===laudoNorm(c.mod))[0]||VENDAS.modelos.find(x=>laudoNorm(x.marca)===mk&&laudoCasa(x.modelo,c.mod))||null;
+  const rk=v?1+VENDAS.modelos.filter(x=>x.grupo===v.grupo&&(+x.s[x.s.length-1]||0)>(+v.s[v.s.length-1]||0)).length:0;
+  const rec=D_RECALL.c.filter(x=>laudoNorm(x[0])===mk&&laudoCasa(x[1],c.mod)).sort((a,b)=>a[3]<b[3]?1:-1);
+  const rou=D_ROUBOS.m.find(x=>[mk,mk2].includes(laudoNorm(x[0]))&&laudoNorm(x[1])===laudoNorm(c.mod))||null;
+  const fr=D_FROTA.br.find(x=>{const [a,...b]=x[0].split('/');return [mk,mk2].includes(laudoNorm(a))&&laudoNorm(b.join(' '))===laudoNorm(c.mod)})||null;
+  const ip=ipvaRegra({uf,valor:p,ano:c.ano||0,comb:c.fuel==='ev'?'ev':c.fuel==='hibrido'?'hev':c.fuel==='diesel'?'die':'flex',cv:c.cvn,cc:''},new Date().getFullYear());
+  return {uf,p,km,cu,mes,v,rk,rec,rou,fr,ip}}
+function laudoPontos(c,d){const bom=[],at=[],k=kmlMedio(c),mm=CARS.filter(x=>x.body===c.body&&!x.ano&&x.id!==c.id),med=f=>{const v=mm.map(f).filter(x=>x>0).sort((a,b)=>a-b);return v.length>3?v[v.length>>1]:0};
+  const mk=med(kmlMedio),mp=med(x=>x.pm);if(k&&mk)(k>=mk?bom:at).push(k>=mk?'Consumo melhor ou igual ao da categoria':'Gasta mais que a média da categoria');
+  if(c.pm&&mp)(c.pm>=mp?bom:at).push(c.pm>=mp?'Porta-malas acima ou na média da categoria':'Porta-malas menor que o da categoria');
+  if(c.bags>=6)bom.push(c.bags+' airbags');else if(c.bags)at.push('Só '+c.bags+' airbags');
+  if(c.gar>=5)bom.push('Garantia de '+c.gar+' anos');
+  if(d.rec.length)at.push(d.rec.length===1?'1 recall registrado para conferir':d.rec.length+' recalls registrados para conferir');
+  if(d.rou&&D_ROUBOS.m.indexOf(d.rou)<20)at.push('Está entre os mais visados em São Paulo');
+  if(d.rk&&d.rk<=20)bom.push('Entre os 20 mais vendidos do país');return {bom,at}}
+function toolLaudo(){
+  if(!PM.adminOk)return `<div class="res-fipe"><span class="mut">Em breve para assinantes</span><h3>Tudo sobre um carro em uma tela</h3><p>Escolha o modelo e receba o laudo pronto para guardar ou postar.</p><ul class="lau-l">${['Preço de referência e custo por mês','Custo por quilômetro e consumo','Vendas e posição no ranking','IPVA, garantia e recalls','Pontos fortes, atenção e o que conferir na compra'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <p class="mut">Enquanto isso, você pode usar de graça a Tabela FIPE, o comparador, o recall e a vistoria.</p>`;
+  T.pkAlvo=T.pkAlvo||{};if(!T.lauPre&&(!T.pk||!T.pk.laudo||!T.pk.laudo.id)){T.lauPre=1;const mc=meuCarro();const x=mc&&CARS.find(z=>laudoNorm(z.m)===laudoNorm(mc.marca)&&laudoNorm(z.mod)===laudoNorm(mc.modelo));if(x){T.pk=T.pk||{};T.pk.laudo={m:x.m,mod:x.mod,id:x.id}}}
+  const c=pkCarro('laudo'),topo=carPicker('laudo',{rotulo:'Carro do laudo'});if(!c)return topo+'<div class="empty2"><b>Escolha um carro</b>Marca, modelo e versão. O laudo aparece aqui.</div>';
+  const d=laudoDados(c),{bom,at}=laudoPontos(c,d),vs=d.v?d.v.s:[],tile=(a,b,s)=>`<div class="lau-t"><span>${a}</span><b>${b}</b>${s?`<small>${s}</small>`:''}</div>`;
+  const ip=d.ip?d.ip.isento?'Isento':d.ip.txt?'Regra especial':d.ip.min===d.ip.max?brl(d.ip.min):brl(d.ip.min)+' a '+brl(d.ip.max):'—';
+  return `${topo}<div class="res-fipe lau"><span class="mut">Laudo PossantMatch</span><h3>${esc(c.m)} ${esc(c.mod)}</h3><p class="mut">${esc(c.ver||'')}${c.ano?' · '+esc(c.ano):''} · ${esc(FUEL_LBL[c.fuel]||'')} · ${esc(c.cv||'')}</p>
+  <div class="lau-g">${tile('Preço de referência',brl(d.p))}${tile('Custo por mês',brl(d.mes),'sem parcela nem desvalorização')}${tile('Custo por km',R2(d.mes/d.km),'rodando 1.000 km/mês')}${tile('IPVA em '+esc(d.uf),ip,'por ano')}${tile('Garantia',c.gar?c.gar+' anos':'Não informada','de fábrica')}${tile('Recalls',d.rec.length?String(d.rec.length):'Sem registro','no nosso levantamento')}</div>
+  <h4>Consumo</h4><p>${consTxt(c)}</p>
+  <h4>Vendas</h4>${d.v?`<p><b>${(+vs[vs.length-1]||0).toLocaleString('pt-BR')}</b> em ${esc(mesNome(ULT))} · ${d.rk}º entre ${d.v.grupo==='A'?'os carros de passeio':'os comerciais leves'}</p>${graficoSerie(VENDAS.meses,vs)}`:'<p class="mut">Fora da lista de modelos vendidos que acompanhamos.</p>'}
+  ${bom.length?`<h4>Pontos fortes</h4><ul class="lau-l">${bom.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${at.length?`<h4>Atenção</h4><ul class="lau-l at">${at.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${d.fr?`<h4>Frota no Brasil</h4><p>${(+d.fr[1]).toLocaleString('pt-BR')} veículos registrados no Brasil (Senatran, outubro de 2026)</p>`:''}${d.rou?`<h4>Roubos e furtos em SP</h4><p>${(+d.rou[4]).toLocaleString('pt-BR')} ocorrências no levantamento da SSP-SP</p>`:''}</div>
+  ${d.rec.length?`<div class="resbox"><b>Recalls encontrados</b><dl class="ipdl">${d.rec.slice(0,5).map(x=>`<dt>${esc(String(x[2]||'Ano não informado'))}</dt><dd><a href="${esc(x[5])}" target="_blank" rel="noopener">${esc(x[4]||'Ver aviso')}</a></dd>`).join('')}</dl><p class="mut">Consulte pela placa ou chassi para saber se vale para o seu.</p></div>`:''}
+  <div class="resbox"><b>Antes de comprar</b><ul class="lau-l">${['Consultar placa, multas e débitos','Conferir recall pelo chassi','Ver o histórico de revisões','Fazer teste com motor frio','Levar a um mecânico de confiança'].map(x=>`<li>${x}</li>`).join('')}</ul><p><button type="button" class="btn btn-ghost btn-sm" data-h="tool" data-id="vistoria">Abrir a vistoria completa</button></p></div>
+  <p class="mut">Estado usado nas contas: ${esc(d.uf)}${ufPerfil()?'':'. Informe o seu no perfil para ajustar'}. Seguro, manutenção e custos são estimativas; preço e vendas são de referência. Não substitui a vistoria do carro.</p>`}
+TOOLFN.laudo=toolLaudo;TOOLFN.ipva=toolIpva;
 
 /* ===================== MEU CARRO: cuidar do próprio carro ===================== */
 /* Plano de manutenção, alertas por km e por tempo, pneus, documentos, histórico, custos, FIPE do mês, agenda e relatório. */
@@ -7687,7 +7779,7 @@ function dadosCarro(){const c=meuCarro();if(!c)return null;const seg=f=>{try{ret
   return {c,kml:kml>0?kml:0,real:md>0,kmMes:km>0?Math.round(km/10)*10:0,fipe:fp>0?fp:0,uf:c.uf||ufPerfil(),ev:c.combustivel==='eletrico'||c.comb==='eletrico'||!!(of&&of.tipo==='Elétrico'),evk:of&&of.ev}}
 function aplicaCarro(t){const d=dadosCarro();if(!d)return [];const f={},ok=[],s=v=>v?fmtBR(v):'',i=v=>v?String(Math.round(v)):'';
   const põe=(k,v,n)=>{if(v){f[k]=v;if(n)ok.push(n)}};const km=i(d.kmMes),kml=d.kml?n1(d.kml):'',fi=i(d.fipe),lic=licUF(d.uf);
-  const ipv=d.fipe&&d.uf?d.fipe*aliqMedia(d.uf)/100+(lic||0):0;
+  const ipv=d.fipe&&d.uf?ipvaAno({fuel:d.ev?'ev':/diesel/i.test(d.c.combustivel||d.c.comb||'')?'diesel':/h[ií]brido/i.test(d.c.combustivel||d.c.comb||'')?'hibrido':'flex'},d.uf,d.fipe,d.c.ano)+(lic||0):0;
   if(t==='combustivel'){põe('km',km,'km por mês');põe('kml',kml,'consumo')}
   if(t==='viagem')põe('kml',kml,'consumo');
   if(t==='consumo'){põe('valor',kml,'consumo');if(kml){f.tipo='comb';f.de='kml'}põe('km',km,'km por mês')}
@@ -7729,10 +7821,10 @@ function toolConsumo(){
 RESFIRST.push('consumo');
 function custoMensalCarro(c,o){const fin=Math.max(0,c.p-o.ent),i=o.taxa/100,parc=fin>0?pmt(fin,i,o.n):0,p=precosUF(o.uf),md=(a,d)=>a?((+a[0]||0)+(+a[1]||0))/2:d;
   const comb=c.fuel==='ev'?o.km*(c.kwh>0?c.kwh:14)/100*(p.kwh||1):c.fuel==='diesel'?o.km/(md(c.cd,0)||md(c.cg,0)||10)*(p.die||o.gas):Math.min(o.km/(md(c.cg,0)||11)*o.gas,c.ce&&p.eta?o.km/(md(c.ce,0)||8)*p.eta:Infinity);
-  const ipva=c.p*aliqMedia(o.uf)/100/12,seguro=c.p*0.035*(c.risco||1)/12,manut=(c.mnt?[0,1200,1500,1900,2400,3000][c.mnt]||1800:1800)/12;
+  const ipva=ipvaAno(c,o.uf,c.p)/12,seguro=c.p*0.035*(c.risco||1)/12,manut=(c.mnt?[0,1200,1500,1900,2400,3000][c.mnt]||1800:1800)/12;
   return {parc,comb,ipva,seguro,manut,total:parc+comb+ipva+seguro+manut}}
 /* Próximo passo: leva o valor já calculado para a ferramenta seguinte */
-const TX_PROX={fipe:[['ipva','Ver o IPVA'],['financiamento','Simular financiamento'],['alugar','Comprar ou alugar?']],ipva:[['custo','Custo total do carro']],etanol:[['postos','Ver postos'],['consumo','Meu carro gasta muito?']],consumo:[['etanol','Etanol ou gasolina?'],['eletrico','E se fosse elétrico?']],combustivel:[['custo','Custo total do carro'],['etanol','Etanol ou gasolina?']],viagem:[['pedagios','Ver pedágios'],['postos','Ver postos']],recarga:[['eletro','Onde carregar'],['eletrico','Comparar com combustão']],financiamento:[['consorcio','Comparar com consórcio'],['bolso','O que cabe no bolso']],consorcio:[['financiamento','Ver financiamento']],compra:[['recall','Ver recall'],['fipe','Ver a FIPE']],vistoria:[['recall','Ver recall'],['fipe','Ver a FIPE']],trocar:[['fipe','Ver a FIPE']],alugar:[['bolso','O que cabe no bolso']],custo:[['trocar','Trocar ou manter?']]};
+const TX_PROX={fipe:[['ipva','Ver o IPVA'],['financiamento','Simular financiamento'],['alugar','Comprar ou alugar?']],ipva:[['custo','Custo total do carro']],etanol:[['postos','Ver postos'],['consumo','Meu carro gasta muito?']],consumo:[['etanol','Etanol ou gasolina?'],['eletrico','E se fosse elétrico?']],combustivel:[['custo','Custo total do carro'],['etanol','Etanol ou gasolina?']],viagem:[['pedagios','Ver pedágios'],['postos','Ver postos']],recarga:[['eletro','Onde carregar'],['eletrico','Comparar com combustão']],financiamento:[['consorcio','Comparar com consórcio'],['bolso','O que cabe no bolso']],consorcio:[['financiamento','Ver financiamento']],compra:[['vistoria','Conferir o carro'],['recall','Ver recall'],['fipe','Ver a FIPE']],vistoria:[['compra','Vale a pena comprar?'],['recall','Ver recall'],['fipe','Ver a FIPE']],trocar:[['fipe','Ver a FIPE']],alugar:[['bolso','O que cabe no bolso']],custo:[['trocar','Trocar ou manter?']]};
 function proxPasso(id){const l=(TX_PROX[id]||[]).filter(x=>TOOLS.some(t=>t[0]===x[0]));return l.length?`<div class="tprox"><b>Continue por aqui</b><span class="qch">${l.map(([a,b])=>`<button type="button" class="qc" data-tx="ir" data-de="${id}" data-id="${a}">${b}</button>`).join('')}</span></div>`:''}
 Object.keys(TOOLFN).forEach(id=>{const f=TOOLFN[id];TOOLFN[id]=()=>barraDados(id)+f()+proxPasso(id)});
 if(typeof document!=='undefined'&&document.addEventListener){
