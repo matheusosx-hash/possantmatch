@@ -1,0 +1,52 @@
+# Roda o coletor de notícias de 3 em 3 horas e publica noticias.json na raiz do site.
+name: Notícias de carros
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ping no Supabase (evita pausa por inatividade)
+        continue-on-error: true
+        run: |
+          curl -sS -m 20 -o /dev/null -w "supabase HTTP %{http_code}\n" -X POST \
+            -H "apikey: sb_publishable_MwA8vZSaShZ6WpWOGtKMDQ_lrDUfSxT" -H "Content-Type: application/json" -d '{}' \
+            "https://foeqhkwyopaokbhwkxfs.supabase.co/rest/v1/rpc/vagas_info" || true
+
+      - name: Coletar notícias
+        working-directory: noticias
+        run: python coletor.py
+
+      - name: Copiar para a raiz do site
+        run: cp noticias/noticias.json noticias.json
+
+      - name: Commit se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add noticias.json noticias/noticias.json noticias/cache_trad.json
+          if git diff --cached --quiet; then
+            echo "Sem novidades."
+          else
+            git commit -m "Notícias: atualização automática"
+            git pull --rebase --autostash || true
+            git push
+          fi
