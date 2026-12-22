@@ -15,6 +15,10 @@
 "o": "Kia’s electric vans are about to get even smarter",
 "t": "As vans elétricas da Kia estão prestes a ficar ainda mais inteligentes"
 },
+"https://electrek.co/2026/12/21/made-in-america-toyotas-new-100-million-electric-forklift-factory/": {
+"o": "Made in America: Toyota’s $100 million electric forklift factory",
+"t": "Made in America: a fábrica de empilhadeiras elétricas da Toyota de US$ 100 milhões"
+},
 "https://electrek.co/2026/12/21/maybe-robots-should-steal-some-jobs-minings-most-explosive-gigs-go-electric/": {
 "o": "Maybe robots SHOULD steal some jobs: mining’s most explosive gigs go electric",
 "t": "Talvez os robôs DEVESSEM roubar alguns empregos: os trabalhos mais explosivos da mineração estão ficando elétricos"
@@ -63,6 +67,14 @@
 "o": "Over A Quarter Of Global Car Sales Were Fully Electric In November For The First Time Ever",
 "t": "Pela primeira vez, mais de um quarto das vendas globais de carros foram de veículos totalmente elétricos em novembro"
 },
+"https://insideevs.com/news/819674/us-ev-sales-forecast-down-2026/": {
+"o": "EV Sales Set To Be Down 24% In 2026",
+"t": "As vendas de veículos elétricos devem cair 24% em 2026"
+},
+"https://insideevs.com/news/819689/tesla-model-3-freezing-winter-battery-degradation/": {
+"o": "This Tesla Model 3 Lost Just 4% Battery Health After 31,000 Miles In Canada's Frozen North",
+"t": "Este Tesla Model 3 perdeu apenas 4% da saúde da bateria após 31 mil milhas no norte congelante do Canadá"
+},
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
 "t": "Audi Q9 2027"
@@ -103,6 +115,10 @@
 "o": "You'll Need Almost $6 Million To Buy This Le Mans-Winning Jaguar",
 "t": "Você precisará de quase US$ 6 milhões para comprar este Jaguar vencedor de Le Mans"
 },
+"https://www.carscoops.com/2349053/chevrolet-captiva-xl-middle-east-rebadge/": {
+"o": "Chevrolet Captiva XL Is A Rebadged Chinese SUV For The Middle East",
+"t": "O Chevrolet Captiva XL é um SUV chinês com nova marca para o Oriente Médio"
+},
 "https://www.carscoops.com/2351827/byd-ti7-australia-jlr-lawsuit/": {
 "o": "BYD Presses Ahead With Australian Ti7 Launch As JLR's Global Court Battle Expands",
 "t": "A BYD segue em frente com o lançamento do Ti7 na Austrália enquanto a batalha judicial global da JLR se expande"
@@ -122,6 +138,14 @@
 "https://www.carscoops.com/2353436/nio-et5-touring-china/": {
 "o": "Nio's All-New ET5T Is A Truly Sexy Estate For China",
 "t": "O totalmente novo ET5T da Nio é uma station wagon realmente atraente para a China"
+},
+"https://www.carscoops.com/2353631/mazda-3-spirit-racing-tokyo/": {
+"o": "Mazda Is Tempting Us With A Mazda3 Hot Hatch At Tokyo",
+"t": "A Mazda está nos provocando com um Mazda3 hot hatch em Tóquio"
+},
+"https://www.carscoops.com/2353669/old-nissan-qashqai-gets-larger-screens-china/": {
+"o": "Old Nissan Qashqai Refuses To Die, Gains Larger Screens In China",
+"t": "O antigo Nissan Qashqai se recusa a morrer e ganha telas maiores na China"
 },
 "https://www.motor1.com/news/819537/corvette-grand-sport-z06-udrags/": {
 "o": "A 650-HP Corvette Went Up Against The New Grand Sport. It Was Closer Than Expected",
@@ -150,5 +174,29 @@
 "https://www.motor1.com/news/819609/chinese-automakers-winning-ev-race/": {
 "o": "Chinese Car Boss Says Europe And Japan 'Have Already Lost'",
 "t": "Executivo chinês do setor automotivo diz que a Europa e o Japão \"já perderam\""
+},
+"https://www.motor1.com/news/819666/nissan-z-ariya-face-silvia-tribute/": {
+"o": "One-Off Nissan Z With An Ariya Face Is Wonderfully Quirky",
+"t": "O Nissan Z exclusivo com a frente do Ariya é maravilhosamente peculiar"
+},
+"https://www.motor1.com/news/819669/kia-ces-2027-easy-swap/": {
+"o": "Kia Is Bringing A Body-Swapping Electric Van To CES 2027",
+"t": "A Kia vai levar uma van elétrica com troca de carroceria para a CES 2027"
+},
+"https://www.motor1.com/news/819676/gm-concord-f1-headquarters/": {
+"o": "GM Is Building America's First F1 Power Unit In North Carolina",
+"t": "A GM está construindo a primeira unidade de potência de F1 dos Estados Unidos na Carolina do Norte"
+},
+"https://www.motor1.com/news/819683/ford-mamba-trademark-cobra/": {
+"o": "Ford Files New Mamba Trademark After Teasing Mustang Cobra Comeback",
+"t": "Ford registra nova marca Mamba após provocar o retorno do Mustang Cobra"
+},
+"https://www.motor1.com/news/819688/bmw-i4-production-ends/": {
+"o": "BMW i4 Production Ends. 4 Series Gran Coupe Dies February 2027",
+"t": "A produção do BMW i4 chega ao fim. O Série 4 Gran Coupé será descontinuado em fevereiro de 2027"
+},
+"https://www.motor1.com/news/819698/zf-road-noise-control-chassis/": {
+"o": "ZF's New Technology Uses Your Car's Speakers To Cancel Out Road Noise",
+"t": "A nova tecnologia da ZF usa os alto-falantes do seu carro para cancelar o ruído da estrada"
 }
 }
