@@ -39,9 +39,21 @@
 "o": "2026 in EVs: the year the US gave up while the world went electric",
 "t": "2026 nos veículos elétricos: o ano em que os EUA desistiram enquanto o mundo virava elétrico"
 },
+"https://electrek.co/2026/12/22/bmw-drops-another-ev-but-youll-like-its-replacement-even-more/": {
+"o": "BMW drops another EV, but you’ll like what’s taking its place even better",
+"t": "A BMW descontinua outro veículo elétrico, mas você vai gostar ainda mais do que está substituindo-o"
+},
+"https://electrek.co/2026/12/22/geely-e5-canada-1000-shipment-price/": {
+"o": "Geely is shipping 1,000 E5 electric SUVs to Canada without a price",
+"t": "A Geely está enviando 1.000 SUVs elétricos E5 para o Canadá sem preço definido"
+},
 "https://electrek.co/2026/12/22/rivian-r2-police-suv-hedfleet-r2pd/": {
 "o": "Rivian R2 becomes a police SUV, with first US department lined up",
 "t": "O Rivian R2 se torna um SUV policial, com o primeiro departamento dos EUA na fila"
+},
+"https://electrek.co/2026/12/22/toyota-says-all-solid-state-ev-batteries-coming-2027-2028/": {
+"o": "Toyota says its all-solid-state EV batteries are coming in 2027 or 2028",
+"t": "A Toyota afirma que suas baterias de veículos elétricos totalmente de estado sólido chegarão em 2027 ou 2028"
 },
 "https://electrek.co/2026/12/22/vw-already-upgrading-id-4-replacement-with-more-range-and-faster-charging/": {
 "o": "VW is already upgrading its ID.4 replacement, with more range and faster charging",
@@ -75,6 +87,14 @@
 "o": "Slate Begins Production of Its Tiny, Affordable Electric Truck",
 "t": "A Slate inicia a produção de seu caminhão elétrico pequeno e acessível"
 },
+"https://www.caranddriver.com/news/a74773199/nissan-ariya-faced-z-college-students/": {
+"o": "Nissan College Students Give a New Z an Ariya Face Transplant",
+"t": "Estudantes da Nissan College dão ao novo Z um transplante de rosto do Ariya"
+},
+"https://www.caranddriver.com/news/a74773461/subaru-uncharted-wilderness-teaser/": {
+"o": "Subaru’s Off-Road Wilderness Trim Is Finally Coming to One of Its EVs",
+"t": "A versão Wilderness off-road da Subaru finalmente chegará a um de seus veículos elétricos"
+},
 "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
 "o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
 "t": "Testado: o Subaru Forester Wilderness Hybrid 2027 é uma combinação bem-sucedida"
@@ -82,6 +102,10 @@
 "https://www.caranddriver.com/reviews/a74698890/2027-audi-q9-test/": {
 "o": "Tested: The 2027 Audi Q9 Goes Big",
 "t": "Testado: o Audi Q9 2027 chega em grande estilo"
+},
+"https://www.caranddriver.com/subaru/forester-hybrid": {
+"o": "2027 Subaru Forester Hybrid",
+"t": "Subaru Forester Hybrid 2027"
 },
 "https://www.carscoops.com/2346427/2027-gmc-acadia-at4-review/": {
 "o": "The Acadia AT4 Is An SUV That GMC Fans Will Love",
@@ -98,6 +122,14 @@
 "https://www.carscoops.com/2349053/chevrolet-captiva-xl-middle-east-rebadge/": {
 "o": "Chevrolet Captiva XL Is A Rebadged Chinese SUV For The Middle East",
 "t": "O Chevrolet Captiva XL é um SUV chinês com nova marca para o Oriente Médio"
+},
+"https://www.carscoops.com/2349057/maserati-mcpura-v8/": {
+"o": "Maserati's MCPura Could Ditch The V6 And Get The New V8 It's Always Needed",
+"t": "O MCPura da Maserati pode abandonar o V6 e adotar o novo V8 de que sempre precisou"
+},
+"https://www.carscoops.com/2349060/jensen-interceptor-liquidation/": {
+"o": "Jensen Stops Making Restomods, But The Wild Interceptor GTX Lives On",
+"t": "A Jensen para de fazer restomods, mas o Wild Interceptor GTX continua vivo"
 },
 "https://www.carscoops.com/2351827/byd-ti7-australia-jlr-lawsuit/": {
 "o": "BYD Presses Ahead With Australian Ti7 Launch As JLR's Global Court Battle Expands",
@@ -142,5 +174,13 @@
 "https://www.carscoops.com/2354084/bmw-m3-electric-vs-m4-gt4-test/": {
 "o": "The Electric BMW M3 Is Quicker Around A Racetrack Than An M4 GT4",
 "t": "O BMW M3 elétrico é mais rápido em uma pista de corrida do que um M4 GT4"
+},
+"https://www.carscoops.com/2354160/subaru-wilderness-ev-teaser/": {
+"o": "Subaru Is Gearing Up To Release Its First Wilderness EV",
+"t": "A Subaru está se preparando para lançar seu primeiro veículo elétrico off-road"
+},
+"https://www.carscoops.com/2354334/bugatti-tourbillon-speakers-body-panels/": {
+"o": "The Bugatti Tourbillon Uses Its Body Panels To Shape Its Sound Profile, Inside And Out",
+"t": "O Bugatti Tourbillon usa seus painéis de carroceria para moldar seu perfil sonoro, por dentro e por fora"
 }
 }
