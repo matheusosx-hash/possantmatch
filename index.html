@@ -1475,6 +1475,38 @@ html.quieto #app .rv.in{transition:none!important}
 .mlista{margin-top:14px}
 .mlista>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:12px 2px;border-bottom:1px solid var(--line)}
 .mlista small{grid-column:1/-1;color:var(--muted)}
+/* ---------- Início: topo com busca, notícias e abas ---------- */
+.hero.compact.hi{padding:22px 0 44px;overflow:hidden}
+.hi .hv,.hi .gauge{clip-path:inset(0)}
+.hero.hi h1{font:700 clamp(27px,7vw,46px)/1.12 Ubuntu,system-ui,sans-serif;letter-spacing:-.01em;margin:8px 0 16px;max-width:22em;text-transform:none}
+.hero.hi h1 em{font-style:normal;color:var(--faixa)}
+.hbq{position:relative;max-width:620px;margin:0}
+.hbq input{width:100%;box-sizing:border-box;height:54px;padding:0 16px 0 48px;border:0;border-radius:18px;background:#fff;color:#0b1417;font:500 16px/1 "Inter",system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hbq input::placeholder{color:#5b6a70}.hbq input:focus{outline:3px solid var(--ciano)}
+.hb-l{position:absolute;left:15px;top:16px;width:22px;height:22px;color:#0b1417;z-index:1}.hb-l svg{width:22px;height:22px}
+.hb-box{max-width:620px;margin-top:8px;border-radius:18px;overflow:hidden;background:var(--surface);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.hb-box:empty{display:none}
+.hb-r{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:56px;padding:9px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.hb-r:last-child{border:0}.hb-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--placa-soft);color:var(--ink)}.hb-i svg{width:19px;height:19px}
+.hb-t{min-width:0;display:grid;gap:2px}.hb-t b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.hb-t span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb-n{margin:0;padding:14px 16px;font-size:14px}
+.has{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:620px;margin-top:20px}
+.ha{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.ha span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#7df3ff;background:radial-gradient(120% 120% at 30% 0%,#1d3a44,#05090b 75%);box-shadow:inset 0 0 0 1.5px rgba(125,243,255,.35),0 6px 18px rgba(0,0,0,.4);transition:transform .15s}
+.ha:first-child span{color:#0b0b0b;background:var(--faixa);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.ha:active span{transform:scale(.92)}.ha svg{width:25px;height:25px}.ha b{font-size:12.5px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.hm>.hm-sec:first-child{margin-top:26px}.hm .pvp{margin-top:36px}.hm-mc{margin-top:28px}
+.nabas,.hmt{display:flex;gap:8px;margin-bottom:12px}
+.nabas button,.hmt button{flex:none;min-height:40px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:700 14px/1.1 "Inter",system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.nabas button[aria-pressed=true],.hmt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hmt{overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hmt::-webkit-scrollbar{display:none}
+.nh{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;box-sizing:border-box;min-height:210px;padding:20px;border-radius:22px;text-decoration:none;color:#fff;background:radial-gradient(90% 120% at 100% 0%,rgba(255,87,34,.4),transparent 55%),radial-gradient(130% 150% at 0% 0%,#13232a,#05090b 72%);margin-bottom:12px}
+.nh .nwf{color:#7df3ff}.nh b{font:700 clamp(20px,5.4vw,28px)/1.22 Ubuntu,system-ui,sans-serif}.nh-r{font-size:14px;line-height:1.4;color:#c3d6db}.nh-l{font-size:13px;font-weight:700;color:#ff8a65}
+.nc{flex:none;width:min(236px,66vw);box-sizing:border-box;min-height:150px;display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none;scroll-snap-align:start}
+.nc b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.nc .nwl2{margin-top:auto}.nh-n{font-size:12px;margin:0}
+.esp{opacity:.35}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tg{margin-top:18px}.tg:first-of-type{margin-top:0}.tg h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 16px/1.2 Ubuntu,system-ui,sans-serif}.tg h3::before{content:"";width:18px;height:5px;border-radius:3px;background:var(--gc)}
+.hm-fontes{margin:32px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+@media(min-width:900px){.hi .hero-in{max-width:none;width:100%;padding-inline:max(24px,calc((100% - 1084px)/2))}#hm-nw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}#hm-nw .hscroll{margin:0}.nh{min-height:250px;margin:0}.nh-n{grid-column:1/-1}.qks{grid-template-columns:repeat(4,1fr)}.hero.compact.hi{padding:40px 0 60px}}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -4837,34 +4869,11 @@ function painelRank(){
   else if(HM.tab==='custokm'){const uf=(PM.me&&PM.me.uf)||'GO',l=rankCustoKm({uf}).l.slice(0,3);it=l.map(x=>({sil:'',t:tituloCarro(x.r),s:tipoRot(x.r)||'',v:'R$ '+x.c.rkm.toFixed(2).replace('.',','),u:'por km',d:[({energia:'Recarga em casa',gasolina:'Com gasolina',etanol:'Com etanol',diesel:'Com diesel'})[x.c.fonte]||'',x.r.cat||''].filter(Boolean)}));rot=`Com os preços de combustível e energia de ${uf}. Fontes: ANP, ANEEL e Inmetro.`;kind='custokm'}
   else if(HM.tab==='roubos'){const l=roubosLista('taxa').slice(0,3);it=l.map(x=>({sil:'',t:capNome(x[1]),s:capNome(x[0]),v:n1(x[5]),u:'por 10 mil',d:[fmtN(x[4])+' casos em 12 meses']}));rot='Roubos e furtos em São Paulo em relação à frota, nov/2025 a out/2026. Fonte: SSP-SP e Senatran.';kind='roubos'}
   else if(HM.tab==='econ'){const l=(rankingCat('econ',{n:3})||[]);it=l.map(x=>{const c=typeof custoKmCarro==='function'?custoKmCarro(x.r,precosUF((PM.me&&PM.me.uf)||'GO')):null;return {sil:silDeCat(x.r,'mini'),t:tituloCarro(x.r),s:[tipoRot(x.r),subCarro(x.r)].filter(Boolean).join(' · '),v:x.txt,u:'',d:[c?`R$ ${c.rkm.toFixed(2).replace('.',',')} por km`:'',x.r.cat||''].filter(Boolean)}});rot='Consumo no ciclo combinado. Fonte: Inmetro.';kind='econ'}
+  else if(HM.tab==='frota'){const uf=(PM.me&&PM.me.uf)||'',l=((uf&&D_FROTA.uf[uf])||D_FROTA.br).slice(0,3);it=l.map(x=>{const [ma,mo]=nomeOficial(x[0]);return {sil:'',t:mo,s:ma,v:fmtN(x[1]),u:'registrados',d:[]}});rot=`Carros registrados ${uf&&D_FROTA.uf[uf]?'em '+uf:'no Brasil'}. Fonte: Senatran.`;kind='frota'}
+  else if(HM.tab==='autonomia'||HM.tab==='etanol'){kind=HM.tab;it=(rankingCat(kind,{n:3})||[]).map(x=>({sil:silDeCat(x.r,'mini'),t:tituloCarro(x.r),s:subCarro(x.r)||'',v:x.txt,u:'',d:[x.r.cat||''].filter(Boolean)}));rot=kind==='etanol'?'Quem roda mais com um litro de etanol. Fonte: Inmetro.':'Elétricos que vão mais longe com uma carga. Fonte: Inmetro.'}
   else{const l=(rankingCat('efic',{n:3})||[]);it=l.map(x=>{const c=typeof custoKmCarro==='function'?custoKmCarro(x.r,precosUF((PM.me&&PM.me.uf)||'GO')):null;return {sil:silDeCat(x.r,'mini'),t:tituloCarro(x.r),s:subCarro(x.r)||'',v:x.txt,u:'',d:[c?`R$ ${c.rkm.toFixed(2).replace('.',',')} por km`:'',c&&c.aut?`${Math.round(c.aut)} km de autonomia`:''].filter(Boolean)}});rot='Elétricos que gastam menos energia. Fonte: Inmetro.';kind='efic'}
   return `<div class="podio">${it.map((x,i)=>`<button class="pd pd${i+1}" data-h="rkIr" data-id="${kind}"><span class="pd-m" aria-hidden="true">${md[i]}</span><span class="pd-s">${x.sil}</span><b class="pd-t">${esc(x.t)}</b><span class="pd-sub">${esc(x.s)}</span><span class="pd-v">${esc(x.v)}${x.u?`<small> ${x.u}</small>`:''}</span>${x.d.map(d=>`<span class="pd-d">${esc(d)}</span>`).join('')}</button>`).join('')}</div><div class="xrow"><button class="lk" data-h="rkIr" data-id="${kind}">Ver ranking completo →</button></div><p class="mut rk-src">${rot}</p>`;
 }
-const POPULARES2=['fipe','custo','financiamento','etanol','comparador','ipva','viagem','eletrico'];
-SCREENS.intro=function intro(){
-  const started=S.A.uf||S.A.condicao;
-  const nov=(Novas.lista||[]).slice(0,1);
-  const vit=(FV.vitrine||[]).slice(0,4);
-  const cuidado=[['ipva','IPVA e documentos','Estimativa por estado',IC.check],['manutencao','Revisões','Óleo, filtros, freios e correia',IC.chave],['luzes','Luzes do painel','O que cada uma significa',IC.eye],['pneu','Pneus','Medida certa, velocímetro certo',IC.car],['pontos','Pontos da CNH','Quanto falta para suspender',IC.lock]];
-  const care=c=>`<button class="ca" data-h="tool" data-id="${c[0]}"><span class="ci">${c[3]}</span><span class="ct"><b>${c[1]}</b><span>${c[2]}</span></span><i aria-hidden="true">›</i></button>`;
-  const tabs=[['vendas','Mais vendidos'],['alta','Em alta'],['custokm','Mais barato de rodar'],['econ','Mais econômicos'],['roubos','Mais visados'],['ev','Elétricos']];
-  const letras=(t,c)=>[...t].map((ch,i)=>`<i class="lt" style="--i:${i+c}">${ch}</i>`).join('');
-  const fp=p=>`<button class="fpi" data-h="forum"><span class="k">${FT[p.tipo]||'Post'}</span><b>${esc(p.titulo||p.trecho)}</b><span class="m">${IC.lock} Entre para participar</span></button>`;
-  const todas=TOOLS.map(t=>`<button class="qk" data-h="tool" data-id="${t[0]}" style="--gc:${grupoDe(t[0])[3]}"><span class="ti">${TICON[t[4]]}</span><b>${t[1]}</b></button>`).join('');
-  const sec=(id,kick,tit,acao,corpo)=>`<section class="hm-sec" aria-labelledby="hm-${id}"><div class="hm-head"><div><span class="kicker">${kick}</span><h2 id="hm-${id}">${tit}</h2></div>${acao}</div>${corpo}</section>`;
-  return hubnav('home')+`<section class="hero compact"><video class="hv" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="hero.webm" type="video/webm"><source src="hero.mp4" type="video/mp4"></video>${GAUGE}
-  <div class="wrap hero-in"><span class="kicker on-dark">O hub mais completo sobre carros</span><h1 aria-label="PossantMatch"><span class="w1" aria-hidden="true">${letras('Possant',0)}</span><span class="w2" aria-hidden="true">${letras('Match',7)}</span></h1><p class="slogan">Acelere a escolha do seu próximo carro</p><p class="claim">O site mais completo sobre carros: escolha, compare e cuide do seu, com dados oficiais do Brasil e notícias do mundo.</p>
-  <div class="ctas"><button class="btn btn-go" data-h="rankings">Rankings</button><button class="btn btn-ghost on-dark" data-h="ferramentas">Ferramentas</button><button class="btn btn-ghost on-dark" data-go="start">${started?'Meu match':'Achar meu carro'}</button></div>
-  <p class="fontes"><span>${IC.check}Inmetro</span><span>${IC.barras}Fenabrave</span><span>${IC.eye}Tabela FIPE</span><span>${IC.check}ANP</span><span>${IC.barras}Senatran</span></p></div><div class="lane"></div></section>${destaquesHub()}<div class="wrap">${PM.me&&typeof mcCardHome==='function'?mcCardHome():''}${painelPrevia()}</div>
-  <main class="wrap wide hm">${nov.length?`<p class="novstrip"><b>Novo:</b> ${esc(nov[0].titulo)}. ${esc(nov[0].texto)}</p>`:''}
-  ${sec('r','Rankings','O que está na frente','',`<div class="seg-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-h="hmTab" data-id="${k}" aria-pressed="${HM.tab===k}">${l}</button>`).join('')}</div><div id="hm-rank">${painelRank()}</div>`)}
-  ${sec('f','Ferramentas','Resolva em minutos',`<button class="lk" data-h="ferramentas">Abrir →</button>`,`<div class="hscroll">${POPULARES2.map(k=>TOOLS.find(t=>t[0]===k)).filter(Boolean).map(([k,t,d,kick,ic])=>`<button class="tcx" data-h="tool" data-id="${k}" style="--gc:${grupoDe(k)[3]}"><span class="ti">${TICON[ic]}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>${xp('ferr',`<div class="qks">${todas}</div>`)}<div class="xrow">${xpBtn('ferr','Ver todas as ferramentas')}</div>`)}
-  ${sec('c','Cuidado','Cuide do seu carro','',`<div class="care">${cuidado.slice(0,3).map(care).join('')}</div>${xp('care',`<div class="care">${cuidado.slice(3).map(care).join('')}</div>`)}<div class="xrow">${xpBtn('care','Ver mais cuidados')}</div>`)}
-  ${sec('s','Feed','Gente que gosta de carro',`<button class="lk" data-h="forum">Abrir →</button>`,vit.length?`<div class="fp">${fp(vit[0])}</div>${vit.length>1?xp('feed',`<div class="fp">${vit.slice(1).map(fp).join('')}</div>`)+`<div class="xrow">${xpBtn('feed','Ver mais posts')}</div>`:''}`:`<div class="fp"><button class="fpi" data-h="forum"><span class="k">Feed</span><b>Poste fotos do seu carro, abra duelos e tire dúvidas.</b><span class="m">${PM.me?'Abrir o feed':'Crie sua conta para participar'}</span></button></div>`)}
-  <section class="banner" aria-label="Escolha seu carro"><div><span class="kicker on-dark">Match</span><h2>Qual carro combina com você?</h2><p>Responda sobre rotina e orçamento e receba 3 opções.</p></div><button class="btn btn-go" data-go="start">${started?'Continuar meu match':'Começar o match'}</button></section>
-  ${NW.itens.length?sec('n','Notícias','O que está acontecendo',`<button class="lk" data-h="noticias">Ver todas →</button>`,`<div class="nwl">${NW.itens.filter(x=>x.pais==='BR').slice(0,4).map(nwItem).join('')}</div>`):''}
-  ${sec('b','Blog','Aprenda antes de decidir',`<button class="lk" data-h="blog">Abrir →</button>`,`<div class="hscroll">${BLOG.slice(0,4).map(p=>`<button class="bcx" data-h="post" data-id="${p.id}"><span class="k">${p.k}</span><b>${p.t}</b><span class="m">${p.min} min de leitura</span></button>`).join('')}</div>${xp('blog',`<ul class="bl">${BLOG.slice(4).map(p=>`<li><button data-h="post" data-id="${p.id}"><span class="k">${p.k}</span>${p.t}</button></li>`).join('')}</ul>`)}<div class="xrow">${xpBtn('blog','Ver mais artigos')}</div>`)}</main>`;
-};
 SCREENS.blog=function(){return hubnav('home')+`<main class="wrap wide"><section class="sec"><h2>Blog</h2><p class="sub">Guias práticos para escolher, comprar e manter o seu carro.</p><div class="posts big">${BLOG.map(p=>blogCard(p)).join('')}</div></section></main>`};
 SCREENS.post=function(){
   const p=BLOG.find(x=>x.id===S.post)||BLOG[0],t=p.tool&&blogTool[p.tool];
@@ -4876,8 +4885,69 @@ SCREENS.post=function(){
 };
 const Novas={lista:[]};
 const FV={vitrine:[]};
+/* ===================== INÍCIO: busca, notícias, números do dia, rankings, ferramentas, comunidade ===================== */
+const HMN={aba:'BR'},HB={q:'',l:[]};
+const hmSec=(id,kick,tit,acao,corpo)=>`<section class="hm-sec" aria-labelledby="hm-${id}"><div class="hm-head"><div><span class="kicker">${kick}</span><h2 id="hm-${id}">${tit}</h2></div>${acao||''}</div>${corpo}</section>`;
+/* ----- busca do topo: carros, ferramentas, rankings e notícias ----- */
+function buscaInicio(q){
+  const n=x=>semAcento(String(x||'')).toLowerCase(),ps=n(q).split(/\s+/).filter(Boolean);if(!ps.length||n(q).trim().length<2)return [];
+  const bate=x=>{const y=n(x);return ps.every(p=>y.includes(p))},out=[],vis=new Set();let k=0;
+  for(const r of CAT){const m=`${r.marca} ${r.modelo}`;if(vis.has(m))continue;vis.add(m);if(bate(m)){out.push({ic:IC.car,t:m,s:'Consumo e versões no catálogo',a:'cat',v:m});if(++k>=4)break}}
+  TOOLS.filter(t=>bate(t[1]+' '+t[2])).slice(0,3).forEach(t=>out.push({ic:TICON[t[4]],t:t[1],s:t[2],a:'tool',v:t[0]}));
+  HM_TABS.filter(t=>bate('ranking '+t[1])).slice(0,2).forEach(t=>out.push({ic:IC.trofeu,t:t[1],s:'Ranking',a:'rk',v:t[2]}));
+  NW.itens.filter(x=>bate(x.titulo)).slice(0,2).forEach(x=>out.push({ic:IC.feed,t:x.titulo,s:'Notícia · '+x.fonte,a:'url',v:x.url}));
+  return out;
+}
+function buscaCaixa(){
+  const l=HB.l=buscaInicio(HB.q);if(HB.q.trim().length<2)return '';
+  if(!l.length)return `<p class="hb-n">Nada encontrado para “${esc(HB.q.trim())}”. Tente o nome do carro ou do assunto, como “IPVA”.</p>`;
+  return l.map((x,i)=>{const c=`<span class="hb-i">${x.ic||''}</span><span class="hb-t"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span>`;return x.a==='url'?`<a class="hb-r" href="${esc(x.v)}" target="_blank" rel="noopener noreferrer">${c}</a>`:`<button type="button" class="hb-r" data-h="hbIr" data-i="${i}">${c}</button>`}).join('');
+}
+function buscaAbre(i){const x=HB.l[i];if(!x)return;HB.q='';if(x.a==='cat'){CT.q=x.v;CT.n=30;return ir('catalogo')}if(x.a==='rk'){RS.kind=x.v;return ir('rankings')}
+  const b=document.createElement('button');b.dataset.h='tool';b.dataset.id=x.v;b.hidden=true;document.body.append(b);b.click();b.remove()}
+/* ----- notícias ----- */
+function noticiasInicio(){
+  if(!NW.carregado)return '<div class="nh esp" aria-hidden="true"></div><div class="hscroll"><div class="nc esp"></div><div class="nc esp"></div></div><p class="sr">Carregando as notícias…</p>';
+  const cont={},l=NW.itens.filter(x=>x.pais===HMN.aba).filter(x=>(cont[x.fonte]=(cont[x.fonte]||0)+1)<=3).slice(0,8);
+  if(!l.length)return '<p class="mut">Nenhuma notícia agora. Volte em algumas horas.</p>';
+  const a=x=>`href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"`,f=x=>`<span class="nwf">${esc(x.fonte)} · ${quando(x.data)}</span>`,[p,...r]=l;
+  return `<a class="nh" ${a(p)}>${f(p)}<b>${esc(p.titulo)}</b>${p.resumo&&HMN.aba!=="INT"?`<span class="nh-r">${esc(String(p.resumo).slice(0,140))}${String(p.resumo).length>140?'…':''}</span>`:''}<span class="nh-l">Ler na fonte ↗</span></a><div class="hscroll">${r.map(x=>`<a class="nc" ${a(x)}>${f(x)}<b>${esc(x.titulo)}</b><span class="nwl2">Ler ↗</span></a>`).join('')}</div>${l.some(x=>x.traduzido)?'<p class="mut nh-n">Títulos internacionais traduzidos automaticamente.</p>':''}`;
+}
+/* ----- rankings disponíveis no Início: [aba, nome, ranking completo] ----- */
+const HM_TABS=[['vendas','Mais vendidos','vendas'],['alta','Em alta','vendas'],['custokm','Mais barato de rodar','custokm'],['econ','Mais econômicos','econ'],['frota','Mais comuns nas ruas','frota'],['ev','Elétricos eficientes','efic'],['autonomia','Maior autonomia','autonomia'],['etanol','Melhores no etanol','etanol'],['roubos','Mais visados','roubos']];
+const HM_SOAQUI=[['custokm','rk','Custo por km','Quanto cada carro gasta para rodar no seu estado.','R$/km'],['alugar','t','Alugar, assinar ou comprar','Veja em qual você perde menos dinheiro.','3 em 1'],['compra','t','Compra segura de usado','Passo a passo com os serviços oficiais.','9 passos'],['recall','t','Recall','Veja se o carro tem reparo gratuito pendente.','grátis']];
+SCREENS.intro=function intro(){
+  const started=S.A.uf||S.A.condicao,h=new Date().getHours(),oi=h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  const nov=(Novas.lista||[])[0],vit=(FV.vitrine||[]).slice(0,3);
+  const at=(attr,ic,t)=>`<button class="ha" ${attr}><span>${ic}</span><b>${t}</b></button>`;
+  const fp=p=>`<button class="fpi" data-h="forum"><span class="k">${FT[p.tipo]||'Post'}</span><b>${esc(p.titulo||p.trecho)}</b><span class="m">${PM.me?'Participar →':IC.lock+' Entre para participar'}</span></button>`;
+  const grupos=TGRUPOS.map(g=>`<div class="tg" style="--gc:${g[3]}"><h3>${g[1]}</h3><div class="qks">${g[4].map(k=>TOOLS.find(t=>t[0]===k)).filter(Boolean).map(t=>`<button class="qk" data-h="tool" data-id="${t[0]}"><span class="ti">${TICON[t[4]]}</span><b>${t[1]}</b></button>`).join('')}</div></div>`).join('');
+  return hubnav('home')+`<section class="hero compact hi"><video class="hv" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="hero.webm" type="video/webm"><source src="hero.mp4" type="video/mp4"></video>${GAUGE}
+  <div class="wrap hero-in"><span class="kicker on-dark">${oi}</span><h1>Tudo sobre carros, <em>em um só lugar</em></h1>
+  <form class="hbq" data-hb role="search"><span class="hb-l" aria-hidden="true">${IC.busca}</span><input id="hbusca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Carro, FIPE, IPVA, notícia…" aria-label="Buscar no PossantMatch"></form><div class="hb-box" id="hb-box" aria-live="polite"></div>
+  <div class="has">${at('data-go="start"',IC.car,started?'Meu match':'Achar meu carro')}${at('data-h="tool" data-id="fipe"',TICON.tag,'Tabela FIPE')}${at('data-h="tool" data-id="comparador"',TICON.cols,'Comparar')}${at('data-h="meucarro"',IC.chave,'Meu carro')}</div></div><div class="lane"></div></section>
+  <main class="wrap wide hm">
+  ${hmSec('n','Notícias','Agora no mundo dos carros',`<button class="lk" data-h="noticias">Ver todas →</button>`,`<div class="nabas" role="tablist" aria-label="Origem">${[['BR','Brasil'],['INT','Mundo']].map(([k,l])=>`<button role="tab" data-h="hmNw" data-id="${k}" aria-pressed="${HMN.aba===k}">${l}</button>`).join('')}</div><div id="hm-nw">${noticiasInicio()}</div>`)}
+  ${PM.me&&typeof mcCardHome==='function'?`<div class="hm-mc">${mcCardHome()}</div>`:''}
+  ${painelPrevia({inicio:true})}
+  ${hmSec('r','Rankings','O que está na frente','',`<div class="hmt" role="tablist">${HM_TABS.map(([k,l])=>`<button role="tab" data-h="hmTab" data-id="${k}" aria-pressed="${HM.tab===k}">${l}</button>`).join('')}</div><div id="hm-rank">${painelRank()}</div>`)}
+  <section class="banner" aria-label="Escolha seu carro"><div><span class="kicker on-dark">Match</span><h2>Qual carro combina com você?</h2><p>Responda sobre rotina e orçamento e receba 3 opções.</p></div><button class="btn btn-go" data-go="start">${started?'Continuar meu match':'Começar o match'}</button></section>
+  ${hmSec('q','Só aqui','Antes de gastar, confira','',`<div class="dq-g">${HM_SOAQUI.map(([id,tp,t,d,v])=>`<button class="dq-c" data-h="${tp==='t'?'tool':'dqRk'}" data-id="${id}"><span class="dq-v">${v}</span><b>${t}</b><span class="dq-d">${d}</span><i aria-hidden="true">›</i></button>`).join('')}</div>`)}
+  ${hmSec('f','Ferramentas','Escolha, calcule e cuide',`<button class="lk" data-h="ferramentas">Abrir →</button>`,grupos)}
+  ${hmSec('s','Feed','Gente que gosta de carro',`<button class="lk" data-h="forum">Abrir →</button>`,`<div class="fp">${vit.length?vit.map(fp).join(''):`<button class="fpi" data-h="forum"><span class="k">Feed</span><b>Poste fotos do seu carro, abra duelos e tire dúvidas.</b><span class="m">${PM.me?'Abrir o feed':'Crie sua conta para participar'}</span></button>`}</div>`)}
+  ${hmSec('b','Blog','Aprenda antes de decidir',`<button class="lk" data-h="blog">Abrir →</button>`,`<div class="hscroll">${BLOG.map(p=>`<button class="bcx" data-h="post" data-id="${p.id}"><span class="k">${p.k}</span><b>${p.t}</b><span class="m">${p.min} min de leitura</span></button>`).join('')}</div>`)}
+  ${nov?`<p class="novstrip"><b>Novo no site:</b> ${esc(nov.titulo)}. ${esc(nov.texto)}</p>`:''}
+  <p class="hm-fontes">Dados oficiais: Inmetro, Fenabrave, Tabela FIPE, ANP, ANEEL e Senatran.</p></main>`;
+};
+if(typeof document!=='undefined'){
+  document.addEventListener('input',e=>{if(!e.target||e.target.id!=='hbusca')return;HB.q=e.target.value;const b=document.getElementById('hb-box');if(b)b.innerHTML=buscaCaixa()});
+  document.addEventListener('submit',e=>{if(!e.target.matches||!e.target.matches('[data-hb]'))return;e.preventDefault();const i=HB.l.findIndex(x=>x.a!=='url');if(i>=0)buscaAbre(i)});
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-h="hbIr"],[data-h="hmNw"]');if(!t)return;e.stopImmediatePropagation();
+    if(t.dataset.h==='hbIr')return buscaAbre(+t.dataset.i);
+    HMN.aba=t.dataset.id;document.querySelectorAll('[data-h=hmNw]').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));const b=document.getElementById('hm-nw');if(b)b.innerHTML=noticiasInicio()});
+}
 /* ---------- Painel de prévia: dados ao vivo do site, no Início e nas Ferramentas ---------- */
-function painelPrevia(){
+function painelPrevia({inicio=false}={}){
   const uf=(PM.me&&PM.me.uf)||'',cards=[];
   const card=(h,attrs,k,t,v,s)=>`<button class="pv" data-h="${h}" ${attrs}><span class="pvk">${k}</span><b class="pvv">${v}</b><span class="pvt">${t}</span>${s?`<span class="pvs">${s}</span>`:''}<i aria-hidden="true">›</i></button>`;
   const brl=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
@@ -4890,29 +4960,14 @@ function painelPrevia(){
   try{const ck=rankCustoKm({uf}).l[0];if(ck)cards.push(card('pvRk','data-k="custokm"',`Mais barato de rodar${uf?' · '+uf:''}`,`${esc(ck.r.marca)} · menor custo por km${ck.c.plug?' (na tomada)':''}`,esc(ck.r.modelo),`R$ ${ck.c.rkm.toFixed(2).replace('.',',')} por km`))}catch(e){}
   try{const e=CAT.filter(r=>r.tipo==='Elétrico'&&r.mj>0).sort((a,b)=>a.mj-b.mj)[0];if(e)cards.push(card('pvRk','data-k="efic"','Elétrico mais eficiente',`${esc(e.marca)} · menor gasto de energia (Inmetro)`,esc(e.modelo),`${n1(e.mj/3.6*100)} kWh a cada 100 km`))}catch(e){}
   if(typeof D_IPVA!=='undefined'&&uf&&D_IPVA.uf[uf])cards.push(card('tool','data-id="ipva"',`IPVA ${D_IPVA.ano} · ${uf}`,'Alíquota para carro de passeio',n1(D_IPVA.uf[uf].aliq)+'%','Veja quanto você paga'));
-  cards.push(card('meucarro','','Cuidar do seu carro','Quilometragem, revisões, pneus, óleo e prazos','Meu carro','Alertas do que está para vencer'));
+  if(!(inicio&&PM.me))cards.push(card('meucarro','','Cuidar do seu carro','Quilometragem, revisões, pneus, óleo e prazos','Meu carro','Alertas do que está para vencer'));
   const nw=(NW.itens||[])[0];
-  return `<section class="pvp" aria-label="Agora no PossantMatch"><div class="pvh"><span class="kicker">Agora no PossantMatch</span><span class="live"><i></i>dados oficiais atualizados</span></div>
+  return `<section class="pvp" aria-label="Agora no PossantMatch"><div class="pvh"><span class="kicker">${inicio?"Hoje nos carros":"Agora no PossantMatch"}</span><span class="live"><i></i>dados oficiais atualizados</span></div>
   <div class="pvg">${cards.join('')}</div>
-  ${nw?`<a class="pvn" href="${esc(nw.url)}" target="_blank" rel="noopener noreferrer"><span class="pvk">Notícia · ${esc(nw.fonte)}</span><b>${esc(nw.titulo)}</b></a>`:''}</section>`;
+  ${nw&&!inicio?`<a class="pvn" href="${esc(nw.url)}" target="_blank" rel="noopener noreferrer"><span class="pvk">Notícia · ${esc(nw.fonte)}</span><b>${esc(nw.titulo)}</b></a>`:''}</section>`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-h="pvRk"]');if(!t)return;e.stopImmediatePropagation();RS.kind=t.dataset.k;ir('rankings')});
 /* ---------- Início: o que o PossantMatch tem de diferente ---------- */
-const DESTAQ=[
- ['meucarro','h','Meu carro','Odômetro, revisões, pneus e documentos com alertas do que vence.','045.120'],
- ['custokm','rk','Custo por km','Quanto cada carro gasta para rodar, com combustível e energia do seu estado.','R$ 0,10'],
- ['alugar','t','Alugar, assinar ou comprar','Veja em qual você perde menos dinheiro.','3 em 1'],
- ['fipe','t','Tabela FIPE e termômetro','Preço do mês e se o anúncio está caro ou barato.','FIPE'],
- ['vendas','rk','Mais vendidos','Ranking oficial do mês, por categoria e marca.','TOP 10'],
- ['compra','t','Compra segura de usado','Passo a passo com os serviços oficiais do governo.','9 passos'],
- ['frota','rk','Carros da sua cidade','A frota oficial da sua cidade e do seu estado.','Senatran'],
- ['forum','h','Comunidade','Duelos, enquetes e perguntas de quem entende de carro.','ao vivo'],
- ['roubos','rk','Mais visados','Os carros mais roubados e furtados em São Paulo, pela frota.','SSP-SP'],
- ['postos','t','Postos mais baratos','O menor preço na sua cidade, pela ANP.','R$/L'],
- ['eletro','t','Eletropostos','Onde carregar o elétrico perto de você.','kW'],
- ['pedagios','t','Pedágios','Quanto custa cada praça nas rodovias federais.','ANTT']];
-function destaquesHub(){return `<section class="wrap dq"><div class="dq-h"><span class="dq-k">Só aqui</span><h2>Tudo sobre carros em um lugar</h2></div>
- <div class="dq-g">${DESTAQ.map(([id,tp,t,d,v],i)=>`<button class="dq-c${i<2?' big':''}" ${tp==='t'?`data-h="tool" data-id="${id}"`:tp==='rk'?`data-h="dqRk" data-id="${id}"`:`data-h="${id}"`}><span class="dq-v">${esc(v)}</span><b>${esc(t)}</b><span class="dq-d">${esc(d)}</span><i aria-hidden="true">›</i></button>`).join('')}</div></section>`}
 if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h="dqRk"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(typeof RS!=='undefined')RS.kind=b.dataset.id;ir('rankings')},true);
 
 /* ===================== DESCOBRIR: match + mini feed do TikTok ===================== */
