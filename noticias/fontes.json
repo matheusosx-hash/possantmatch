@@ -1,0 +1,178 @@
+{
+  "_comentario": "Lista editável de fontes do coletor de notícias PossantMatch. tipo: rss|atom|rdf (o coletor detecta sozinho). licenca: 'CC BY 4.0' = pode reproduzir texto com crédito; 'link' = só título + link + resumo curto. pais: BR|INT (INT é traduzido). filtro: palavras obrigatórias (regex, sem acento, minúsculas). excluir: palavras que descartam o item. max_itens: teto por fonte. ativo:false = ignorada.",
+  "fontes": [
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "CC BY 4.0",
+      "filtro": "auto",
+      "max_itens": 8,
+      "ativo": true,
+      "excluir": "\\btiros?\\b|balead|homicidio|assassinat|chacina"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "CC BY 4.0",
+      "filtro": "auto",
+      "max_itens": 8,
+      "ativo": true,
+      "excluir": "\\btiros?\\b|balead|homicidio|assassinat|chacina"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "CC BY 4.0",
+      "filtro": "auto",
+      "max_itens": 8,
+      "ativo": true,
+      "excluir": "\\btiros?\\b|balead|homicidio|assassinat|chacina"
+    },
+    {
+      "nome": "gov.br Transportes",
+      "url": "https://www.gov.br/transportes/RSS",
+      "tipo": "rdf",
+      "pais": "BR",
+      "licenca": "CC BY 4.0",
+      "filtro": "auto",
+      "max_itens": 6,
+      "ativo": false,
+      "nota": "Em 21/12/2026 o site do Ministério dos Transportes estava 'em manutenção' e o feed de trânsito do gov.br (gov.br/pt-br/noticias/transito-e-transportes/ultimas-noticias/RSS) parou em 2023. Reativar quando voltar."
+    },
+    {
+      "nome": "Autoesporte",
+      "url": "https://autoesporte.globo.com/rss/autoesporte/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 10,
+      "ativo": true
+    },
+    {
+      "nome": "g1 Carros",
+      "url": "https://g1.globo.com/rss/g1/carros/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true
+    },
+    {
+      "nome": "Motor1 Brasil",
+      "url": "https://motor1.uol.com.br/rss/news/all/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 10,
+      "ativo": true
+    },
+    {
+      "nome": "Quatro Rodas",
+      "url": "https://quatrorodas.abril.com.br/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 10,
+      "ativo": true
+    },
+    {
+      "nome": "UOL Carros",
+      "url": "https://rss.uol.com.br/feed/carros.xml",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 10,
+      "ativo": true
+    },
+    {
+      "nome": "Flatout",
+      "url": "https://flatout.com.br/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 8,
+      "ativo": true
+    },
+    {
+      "nome": "AutoPapo",
+      "url": "https://autopapo.uol.com.br/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 8,
+      "ativo": true
+    },
+    {
+      "nome": "Notícias Automotivas",
+      "url": "https://www.noticiasautomotivas.com.br/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true
+    },
+    {
+      "nome": "Motor1 (EUA)",
+      "url": "https://www.motor1.com/rss/news/all/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true
+    },
+    {
+      "nome": "InsideEVs",
+      "url": "https://insideevs.com/rss/news/all/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true
+    },
+    {
+      "nome": "Electrek",
+      "url": "https://electrek.co/feed/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 5,
+      "excluir": "e-?bikes?|scooter|solar|powerwall|home batter|energy storage|boat|ebike|electric bike|motorcycle|motorbike|podcast|deals?\\b|green deals",
+      "ativo": true
+    },
+    {
+      "nome": "Car and Driver",
+      "url": "https://www.caranddriver.com/rss/all.xml/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true,
+      "excluir": "^view .*photos|^photos?\\b|^see photos|gallery"
+    },
+    {
+      "nome": "Carscoops",
+      "url": "https://www.carscoops.com/feed/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 5,
+      "ativo": true
+    },
+    {
+      "nome": "NHTSA (governo dos EUA)",
+      "url": "https://www.nhtsa.gov/rss.xml",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "domínio público",
+      "max_itens": 5,
+      "ativo": false,
+      "nota": "nhtsa.gov responde 403 (Akamai) a acesso automatizado em 21/12/2026; Autoblog (403) e Mobiauto (sem RSS) também descartados."
+    }
+  ]
+}
