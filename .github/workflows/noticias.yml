@@ -1,9 +1,11 @@
-# Roda o coletor de notícias de 3 em 3 horas e publica noticias.json na raiz do site.
+# Copiar para .github/workflows/noticias.yml no repositório do site.
+# Roda o coletor de notícias 3 vezes por hora (o GitHub pula parte dos horários), publica noticias.json na raiz
+# (GitHub Pages) e mantém o Supabase gratuito acordado com um ping.
 name: Notícias de carros
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
 
 permissions:
