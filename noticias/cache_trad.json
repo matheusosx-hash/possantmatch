@@ -35,45 +35,17 @@
 "o": "Toyota’s larger electric SUV went 268 miles on a charge, but these EVs went farther",
 "t": "O maior SUV elétrico da Toyota percorreu 268 milhas com uma carga, mas esses veículos elétricos foram mais longe"
 },
-"https://insideevs.com/news/819533/tesla-cybercab-parking-circling-around/": {
-"o": "Tesla’s Cybercab Has A Clever Parking Trick With An Obvious Downside",
-"t": "O Cybercab da Tesla tem um truque de estacionamento inteligente com uma desvantagem óbvia"
+"https://electrek.co/2026/12/22/2026-ev-year-us-gave-up/": {
+"o": "2026 in EVs: the year the US gave up while the world went electric",
+"t": "2026 nos veículos elétricos: o ano em que os EUA desistiram enquanto o mundo virava elétrico"
 },
-"https://insideevs.com/news/819551/rivian-r2-canada-mid-2027/": {
-"o": "The Rivian R2 Is Heading To Canada In Mid 2027",
-"t": "O Rivian R2 chegará ao Canadá em meados de 2027"
+"https://electrek.co/2026/12/22/rivian-r2-police-suv-hedfleet-r2pd/": {
+"o": "Rivian R2 becomes a police SUV, with first US department lined up",
+"t": "O Rivian R2 se torna um SUV policial, com o primeiro departamento dos EUA na fila"
 },
-"https://insideevs.com/news/819552/volvo-sells-belgium-plant-geely/": {
-"o": "Volvo Is Selling Most Of Its Newly Upgraded European EV Plant To Geely",
-"t": "A Volvo está vendendo a maior parte de sua fábrica europeia de veículos elétricos recém-modernizada para a Geely"
-},
-"https://insideevs.com/news/819564/wrecked-polestar-2-repair-costs/": {
-"o": "This $3,900 Polestar 2 Looked Like A Bargain. Then The Repairs Started",
-"t": "Este Polestar 2 de US$ 3.900 parecia uma pechincha. Então começaram os reparos"
-},
-"https://insideevs.com/news/819632/slate-pentagon-sell-ev-trucks/": {
-"o": "Slate Wants To Sell EVs To The U.S. Military: Report",
-"t": "A Slate quer vender veículos elétricos para as Forças Armadas dos EUA: relatório"
-},
-"https://insideevs.com/news/819634/stellantis-pulls-out-of-ces/": {
-"o": "Stellantis Had Big Plans For CES. Then It Abruptly Pulled Out",
-"t": "A Stellantis tinha grandes planos para a CES. Depois, desistiu abruptamente"
-},
-"https://insideevs.com/news/819649/slate-ev-production-starts-indiana/": {
-"o": "It's Official: Slate's $25,000 Electric Truck Just Went Into Production",
-"t": "É oficial: o caminhão elétrico de US$ 25 mil da Slate acaba de entrar em produção"
-},
-"https://insideevs.com/news/819654/ev-sales-record-global-november/": {
-"o": "Over A Quarter Of Global Car Sales Were Fully Electric In November For The First Time Ever",
-"t": "Pela primeira vez, mais de um quarto das vendas globais de carros foram de veículos totalmente elétricos em novembro"
-},
-"https://insideevs.com/news/819674/us-ev-sales-forecast-down-2026/": {
-"o": "EV Sales Set To Be Down 24% In 2026",
-"t": "As vendas de veículos elétricos devem cair 24% em 2026"
-},
-"https://insideevs.com/news/819689/tesla-model-3-freezing-winter-battery-degradation/": {
-"o": "This Tesla Model 3 Lost Just 4% Battery Health After 31,000 Miles In Canada's Frozen North",
-"t": "Este Tesla Model 3 perdeu apenas 4% da saúde da bateria após 31 mil milhas no norte congelante do Canadá"
+"https://electrek.co/2026/12/22/vw-already-upgrading-id-4-replacement-with-more-range-and-faster-charging/": {
+"o": "VW is already upgrading its ID.4 replacement, with more range and faster charging",
+"t": "A VW já está atualizando o substituto do ID.4, com mais autonomia e carregamento mais rápido"
 },
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
@@ -98,6 +70,14 @@
 "https://www.caranddriver.com/news/a74764360/aston-martin-amr-dreadnought-dakar-rally-2027-debut/": {
 "o": "Aston Martin Turned a Video Game Car into a Dakar Competitor",
 "t": "A Aston Martin transformou um carro de videogame em um competidor do Dakar"
+},
+"https://www.caranddriver.com/news/a74771535/slate-truck-production-begins/": {
+"o": "Slate Begins Production of Its Tiny, Affordable Electric Truck",
+"t": "A Slate inicia a produção de seu caminhão elétrico pequeno e acessível"
+},
+"https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
+"o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
+"t": "Testado: o Subaru Forester Wilderness Hybrid 2027 é uma combinação bem-sucedida"
 },
 "https://www.caranddriver.com/reviews/a74698890/2027-audi-q9-test/": {
 "o": "Tested: The 2027 Audi Q9 Goes Big",
@@ -139,64 +119,28 @@
 "o": "Nio's All-New ET5T Is A Truly Sexy Estate For China",
 "t": "O totalmente novo ET5T da Nio é uma station wagon realmente atraente para a China"
 },
+"https://www.carscoops.com/2353625/ferrari-enzo-manual-swap/": {
+"o": "This UK Firm Is Building A Ferrari Enzo With A Manual",
+"t": "Esta empresa do Reino Unido está construindo uma Ferrari Enzo com câmbio manual"
+},
 "https://www.carscoops.com/2353631/mazda-3-spirit-racing-tokyo/": {
 "o": "Mazda Is Tempting Us With A Mazda3 Hot Hatch At Tokyo",
 "t": "A Mazda está nos provocando com um Mazda3 hot hatch em Tóquio"
+},
+"https://www.carscoops.com/2353655/nissan-primera-arizon-chinese-evs-brazil/": {
+"o": "Don't Be Fooled By The Badges, Nissan's New Primera And Arizon EVs Are Pure China",
+"t": "Não se deixe enganar pelos emblemas: os novos veículos elétricos Primera e Arizon da Nissan são totalmente chineses"
 },
 "https://www.carscoops.com/2353669/old-nissan-qashqai-gets-larger-screens-china/": {
 "o": "Old Nissan Qashqai Refuses To Die, Gains Larger Screens In China",
 "t": "O antigo Nissan Qashqai se recusa a morrer e ganha telas maiores na China"
 },
-"https://www.motor1.com/news/819537/corvette-grand-sport-z06-udrags/": {
-"o": "A 650-HP Corvette Went Up Against The New Grand Sport. It Was Closer Than Expected",
-"t": "Um Corvette de 650 cv enfrentou o novo Grand Sport. Foi mais acirrado do que o esperado"
+"https://www.carscoops.com/2354067/aston-martin-dreadnought-dakar/": {
+"o": "Aston Martin's Insane Dreadnought Dakar Car Uses A Twin-Turbo V6",
+"t": "O incrível carro Dakar Dreadnought da Aston Martin usa um motor V6 biturbo"
 },
-"https://www.motor1.com/news/819544/subaru-electric-wilderness-teaser/": {
-"o": "Subaru Teases Its Next Wilderness Model (And Its First Electric Off-Roader)",
-"t": "A Subaru apresenta seu próximo modelo Wilderness (e seu primeiro veículo off-road elétrico)"
-},
-"https://www.motor1.com/news/819571/stellantis-supplier-criticizes-carlos-tavares/": {
-"o": "Stellantis Supplier Claims Former CEO Carlos Tavares 'Killed The Golden Goose' In America",
-"t": "Fornecedor da Stellantis afirma que o ex-CEO Carlos Tavares \"matou a galinha dos ovos de ouro\" nos Estados Unidos"
-},
-"https://www.motor1.com/news/819594/aston-martin-dreadnought-dakar-specs/": {
-"o": "Aston Martin's Dakar SUV Packs A Twin-Turbo V6 And Serious Racing Hardware",
-"t": "O SUV Dakar da Aston Martin vem equipado com um motor V6 biturbo e componentes de corrida de alto nível"
-},
-"https://www.motor1.com/news/819595/audi-100-avant-v8-tuning/": {
-"o": "This Audi Started As AI. Now It's A Real Widebody V8 Wagon",
-"t": "Este Audi começou como IA. Agora é uma verdadeira perua V8 de carroceria larga"
-},
-"https://www.motor1.com/news/819608/nissan-planning-more-nismo-models/": {
-"o": "Nissan Wants More Performance Models, But It Won't Rush Things",
-"t": "A Nissan quer mais modelos de alto desempenho, mas não vai apressar as coisas"
-},
-"https://www.motor1.com/news/819609/chinese-automakers-winning-ev-race/": {
-"o": "Chinese Car Boss Says Europe And Japan 'Have Already Lost'",
-"t": "Executivo chinês do setor automotivo diz que a Europa e o Japão \"já perderam\""
-},
-"https://www.motor1.com/news/819666/nissan-z-ariya-face-silvia-tribute/": {
-"o": "One-Off Nissan Z With An Ariya Face Is Wonderfully Quirky",
-"t": "O Nissan Z exclusivo com a frente do Ariya é maravilhosamente peculiar"
-},
-"https://www.motor1.com/news/819669/kia-ces-2027-easy-swap/": {
-"o": "Kia Is Bringing A Body-Swapping Electric Van To CES 2027",
-"t": "A Kia vai levar uma van elétrica com troca de carroceria para a CES 2027"
-},
-"https://www.motor1.com/news/819676/gm-concord-f1-headquarters/": {
-"o": "GM Is Building America's First F1 Power Unit In North Carolina",
-"t": "A GM está construindo a primeira unidade de potência de F1 dos Estados Unidos na Carolina do Norte"
-},
-"https://www.motor1.com/news/819683/ford-mamba-trademark-cobra/": {
-"o": "Ford Files New Mamba Trademark After Teasing Mustang Cobra Comeback",
-"t": "Ford registra nova marca Mamba após provocar o retorno do Mustang Cobra"
-},
-"https://www.motor1.com/news/819688/bmw-i4-production-ends/": {
-"o": "BMW i4 Production Ends. 4 Series Gran Coupe Dies February 2027",
-"t": "A produção do BMW i4 chega ao fim. O Série 4 Gran Coupé será descontinuado em fevereiro de 2027"
-},
-"https://www.motor1.com/news/819698/zf-road-noise-control-chassis/": {
-"o": "ZF's New Technology Uses Your Car's Speakers To Cancel Out Road Noise",
-"t": "A nova tecnologia da ZF usa os alto-falantes do seu carro para cancelar o ruído da estrada"
+"https://www.carscoops.com/2354084/bmw-m3-electric-vs-m4-gt4-test/": {
+"o": "The Electric BMW M3 Is Quicker Around A Racetrack Than An M4 GT4",
+"t": "O BMW M3 elétrico é mais rápido em uma pista de corrida do que um M4 GT4"
 }
 }
