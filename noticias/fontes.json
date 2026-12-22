@@ -142,8 +142,9 @@
       "pais": "INT",
       "licenca": "link",
       "max_itens": 5,
-      "excluir": "e-?bikes?|scooter|solar|powerwall|home batter|energy storage|boat|ebike|electric bike|motorcycle|motorbike|podcast|deals?\\b|green deals",
-      "ativo": true
+      "excluir": "mining|e-?bikes?|scooter|solar|powerwall|home batter|energy storage|boat|ebike|electric bike|motorcycle|motorbike|podcast|deals?\\b|green deals",
+      "ativo": true,
+      "filtro": "\\b(evs?|cars?|suvs?|sedan|hatch|pickup|trucks?|tesla|byd|kia|hyundai|bmw|ford|chevy|gm|toyota|volvo|rivian|lucid|slate|porsche|audi|mercedes|volkswagen|vw|nissan|honda|xiaomi|charging|charger|autopilot|robotaxi)\\b"
     },
     {
       "nome": "Car and Driver",

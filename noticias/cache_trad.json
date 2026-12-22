@@ -7,9 +7,21 @@
 "o": "Denmark is the second country where *nobody* buys gas cars anymore",
 "t": "A Dinamarca é o segundo país onde *ninguém* compra mais carros a gasolina"
 },
+"https://electrek.co/2026/12/21/kia-takes-electric-hatch-dark-side-new-black-edition/": {
+"o": "Kia takes its electric hatch to the dark side with the new Black Edition",
+"t": "A Kia leva seu hatch elétrico para o lado negro com a nova Black Edition"
+},
 "https://electrek.co/2026/12/21/kias-electric-vans-smarter/": {
 "o": "Kia’s electric vans are about to get even smarter",
 "t": "As vans elétricas da Kia estão prestes a ficar ainda mais inteligentes"
+},
+"https://electrek.co/2026/12/21/maybe-robots-should-steal-some-jobs-minings-most-explosive-gigs-go-electric/": {
+"o": "Maybe robots SHOULD steal some jobs: mining’s most explosive gigs go electric",
+"t": "Talvez os robôs DEVESSEM roubar alguns empregos: os trabalhos mais explosivos da mineração estão ficando elétricos"
+},
+"https://electrek.co/2026/12/21/tesla-autopilot-lawsuit-crossing-semi-truck-death/": {
+"o": "Tesla sued over doctor’s death in ‘Autopilot’ crash with crossing semi",
+"t": "Tesla é processada pela morte de um médico em acidente com o \"piloto automático\" ao cruzar com um caminhão"
 },
 "https://electrek.co/2026/12/21/the-chevy-silverado-ev-starts-at-65k-but-300-miles-costs-more/": {
 "o": "The 2027 Chevy Silverado EV starts at $65,000, unless you want 300+ miles of range",
@@ -35,6 +47,10 @@
 "o": "This $3,900 Polestar 2 Looked Like A Bargain. Then The Repairs Started",
 "t": "Este Polestar 2 de US$ 3.900 parecia uma pechincha. Então começaram os reparos"
 },
+"https://insideevs.com/news/819632/slate-pentagon-sell-ev-trucks/": {
+"o": "Slate Wants To Sell EVs To The U.S. Military: Report",
+"t": "A Slate quer vender veículos elétricos para as Forças Armadas dos EUA: relatório"
+},
 "https://insideevs.com/news/819634/stellantis-pulls-out-of-ces/": {
 "o": "Stellantis Had Big Plans For CES. Then It Abruptly Pulled Out",
 "t": "A Stellantis tinha grandes planos para a CES. Depois, desistiu abruptamente"
@@ -42,6 +58,10 @@
 "https://insideevs.com/news/819649/slate-ev-production-starts-indiana/": {
 "o": "It's Official: Slate's $25,000 Electric Truck Just Went Into Production",
 "t": "É oficial: o caminhão elétrico de US$ 25 mil da Slate acaba de entrar em produção"
+},
+"https://insideevs.com/news/819654/ev-sales-record-global-november/": {
+"o": "Over A Quarter Of Global Car Sales Were Fully Electric In November For The First Time Ever",
+"t": "Pela primeira vez, mais de um quarto das vendas globais de carros foram de veículos totalmente elétricos em novembro"
 },
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
@@ -63,6 +83,10 @@
 "o": "Mazda 3 Hot Hatch Prototype Revealed Ahead of Tokyo Auto Salon",
 "t": "Protótipo do Mazda 3 Hot Hatch revelado antes do Salão do Automóvel de Tóquio"
 },
+"https://www.caranddriver.com/news/a74764360/aston-martin-amr-dreadnought-dakar-rally-2027-debut/": {
+"o": "Aston Martin Turned a Video Game Car into a Dakar Competitor",
+"t": "A Aston Martin transformou um carro de videogame em um competidor do Dakar"
+},
 "https://www.caranddriver.com/reviews/a74698890/2027-audi-q9-test/": {
 "o": "Tested: The 2027 Audi Q9 Goes Big",
 "t": "Testado: o Audi Q9 2027 chega em grande estilo"
@@ -70,6 +94,14 @@
 "https://www.carscoops.com/2346427/2027-gmc-acadia-at4-review/": {
 "o": "The Acadia AT4 Is An SUV That GMC Fans Will Love",
 "t": "O Acadia AT4 é um SUV que os fãs da GMC vão adorar"
+},
+"https://www.carscoops.com/2347574/toyota-patent-change-lanes-beat-of-music/": {
+"o": "Toyota Wants You To Change Lanes To The Beat Of Your Music",
+"t": "A Toyota quer que você mude de faixa ao ritmo da sua música"
+},
+"https://www.carscoops.com/2348917/jaguar-xj220lm-for-sale/": {
+"o": "You'll Need Almost $6 Million To Buy This Le Mans-Winning Jaguar",
+"t": "Você precisará de quase US$ 6 milhões para comprar este Jaguar vencedor de Le Mans"
 },
 "https://www.carscoops.com/2351827/byd-ti7-australia-jlr-lawsuit/": {
 "o": "BYD Presses Ahead With Australian Ti7 Launch As JLR's Global Court Battle Expands",
@@ -86,6 +118,10 @@
 "https://www.carscoops.com/2353240/fake-identities-mercedes-amg-gt53-684000-fraud-scheme/": {
 "o": "Fake Identities, A Mercedes-AMG GT53, And A $684,000 Fraud Scheme",
 "t": "Identidades falsas, um Mercedes-AMG GT53 e um esquema de fraude de US$ 684 mil"
+},
+"https://www.carscoops.com/2353436/nio-et5-touring-china/": {
+"o": "Nio's All-New ET5T Is A Truly Sexy Estate For China",
+"t": "O totalmente novo ET5T da Nio é uma station wagon realmente atraente para a China"
 },
 "https://www.motor1.com/news/819537/corvette-grand-sport-z06-udrags/": {
 "o": "A 650-HP Corvette Went Up Against The New Grand Sport. It Was Closer Than Expected",
@@ -110,5 +146,9 @@
 "https://www.motor1.com/news/819608/nissan-planning-more-nismo-models/": {
 "o": "Nissan Wants More Performance Models, But It Won't Rush Things",
 "t": "A Nissan quer mais modelos de alto desempenho, mas não vai apressar as coisas"
+},
+"https://www.motor1.com/news/819609/chinese-automakers-winning-ev-race/": {
+"o": "Chinese Car Boss Says Europe And Japan 'Have Already Lost'",
+"t": "Executivo chinês do setor automotivo diz que a Europa e o Japão \"já perderam\""
 }
 }

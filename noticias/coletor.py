@@ -281,8 +281,15 @@ class Tradutor:
     def __init__(self):
         self.cache = carrega_json(ARQ_CACHE, {})
         self.bloqueado = False
+        self.falhas = 0
         self.feitas = 0
         self.do_cache = 0
+
+    def _falhou(self):
+        # insiste em até 3 falhas (com pausa) antes de desistir nesta rodada
+        self.falhas += 1
+        self.bloqueado = self.falhas >= 3
+        time.sleep(4)
 
     def traduz(self, url, titulo):
         c = self.cache.get(url)
@@ -300,14 +307,14 @@ class Tradutor:
             t = html.unescape(((j.get("responseData") or {}).get("translatedText") or "")).strip()
             if j.get("quotaFinished") or str(j.get("responseStatus")) != "200" \
                     or not t or "MYMEMORY WARNING" in t.upper() or "QUERY LENGTH LIMIT" in t.upper():
-                self.bloqueado = True
+                self._falhou()
                 log("  tradução indisponível:", j.get("responseDetails") or t[:120])
                 return titulo, False
             time.sleep(0.3)
             self.cache[url] = {"o": titulo, "t": t}
             return t, True
         except Exception as e:  # noqa: BLE001
-            self.bloqueado = True
+            self._falhou()
             log("  tradução falhou:", repr(e)[:160])
             return titulo, False
 
@@ -430,6 +437,10 @@ def coleta():
                 it["traduzido"] = True
         del it["_d"]
     trad.salva(urls_vivas)
+    # só publica em português: o que não foi traduzido fica para a próxima rodada
+    espera = sum(1 for x in final if x["pais"] == "INT" and not x["traduzido"])
+    final = [x for x in final if x["pais"] != "INT" or x["traduzido"]]
+    log("aguardando tradução: %d" % espera)
     log("traduções: %d novas, %d do cache%s" % (trad.feitas, trad.do_cache,
                                                  " (serviço bloqueado nesta rodada)" if trad.bloqueado else ""))
 
