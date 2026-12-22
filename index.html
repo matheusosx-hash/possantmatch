@@ -1412,9 +1412,9 @@ html.quieto #app .rv.in{transition:none!important}
 .al-q>b>i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 Ubuntu,system-ui,sans-serif;font-style:normal;background:var(--ciano);color:#04222a}
 .al-ch{display:flex;flex-wrap:wrap;gap:8px}.al-ch .qc{min-height:44px}
 .al-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.al-3 button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:7px;padding:12px 10px;border-radius:14px;background:rgba(125,243,255,.06);color:#b9d6dc;min-width:0}
+.al-3 button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:7px;padding:12px 8px;border-radius:14px;background:rgba(125,243,255,.06);color:#b9d6dc;min-width:0}
 .al-3 button:focus-visible{outline:2px solid #7df3ff}
-.al-3 span{font-size:13px}.al-3 b{font-size:clamp(13px,3.9vw,17px);font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.al-3 span{font-size:13px}.al-3 b{font-size:clamp(13px,3.5vw,17px);font-variant-numeric:tabular-nums;color:#fff;overflow-wrap:normal}
 .al-3 i{height:7px;border-radius:5px;background:linear-gradient(90deg,#5f8f99,#5f8f99) 0/var(--p) 100% no-repeat rgba(125,243,255,.12)}
 .al-3 .on{background:rgba(0,188,212,.18);box-shadow:inset 0 0 0 1px #00bcd4}.al-3 .on i{background-image:linear-gradient(90deg,#00BCD4,#7df3ff)}
 .al-exp{margin:2px 0;font-size:14px;color:var(--muted)}
@@ -1471,6 +1471,10 @@ html.quieto #app .rv.in{transition:none!important}
 .lau h4{margin:18px 0 4px;font-size:1rem}.lau-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.lau-t{border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:2px}.lau-t span,.lau-t small{font-size:.8rem;color:var(--muted)}.lau-t b{font-size:1.2rem;letter-spacing:-.02em;overflow-wrap:anywhere}.lau-l{margin:6px 0;padding-left:1.2em}.lau-l li{margin:4px 0}.lau-l li::marker{color:var(--txt-verde)}.lau-l.at li::marker{color:var(--txt-laranja)}
 @media(min-width:720px){.lau-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lau{--muted:#a9c6ce;--line:rgba(125,243,255,.22);--txt-verde:#5fdc9a;--txt-laranja:#ffa261}
+
+.mlista{margin-top:14px}
+.mlista>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:12px 2px;border-bottom:1px solid var(--line)}
+.mlista small{grid-column:1/-1;color:var(--muted)}
 
 /* ===== Meu carro: celular primeiro, visual de painel de carro (só variáveis do tema: claro e escuro) ===== */
 .mc{padding-bottom:104px}
@@ -6017,10 +6021,10 @@ function spark(s){
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${v.map((a,i)=>`${x(i).toFixed(1)},${y(a).toFixed(1)}`).join(' ')}" fill="none"/></svg>`;
 }
 function graficoSerie(meses,s){
-  const W=560,H=200,pl=52,pr=12,pt=14,pb=34,v=s.map(x=>x||0),mx=Math.max(...v,1),x=i=>pl+(W-pl-pr)*i/(v.length-1),y=a=>pt+(H-pt-pb)*(1-a/mx);
+  const cel=(globalThis.innerWidth||999)<600,passo=cel?6:3,W=cel?320:560,H=200,pl=cel?46:52,pr=12,pt=14,pb=34,v=s.map(x=>x||0),mx=Math.max(...v,1),x=i=>pl+(W-pl-pr)*i/(v.length-1),y=a=>pt+(H-pt-pb)*(1-a/mx);
   const ticks=[0,mx/2,mx];
   return `<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Vendas mês a mês">${ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="gl"/><text x="${pl-6}" y="${(y(t)+4).toFixed(1)}" text-anchor="end" class="gt">${fmtN(t)}</text>`).join('')}
-  <polyline points="${v.map((a,i)=>`${x(i).toFixed(1)},${y(a).toFixed(1)}`).join(' ')}" fill="none" class="gp"/>${v.map((a,i)=>i%3===0||i===v.length-1?`<circle cx="${x(i).toFixed(1)}" cy="${y(a).toFixed(1)}" r="3.5" class="gd"/><text x="${x(i).toFixed(1)}" y="${H-12}" text-anchor="middle" class="gt">${mesNome(meses[i],true)}</text>`:'').join('')}</svg>`;
+  <polyline points="${v.map((a,i)=>`${x(i).toFixed(1)},${y(a).toFixed(1)}`).join(' ')}" fill="none" class="gp"/>${v.map((a,i)=>(v.length-1-i)%passo===0?`<circle cx="${x(i).toFixed(1)}" cy="${y(a).toFixed(1)}" r="3.5" class="gd"/><text x="${x(i).toFixed(1)}" y="${H-12}" text-anchor="${i===v.length-1?'end':'middle'}" class="gt">${mesNome(meses[i],true)}</text>`:'').join('')}</svg>`;
 }
 const barra=(v,mx)=>`<span class="bar"><i style="width:${mx>0?Math.max(2,v/mx*100).toFixed(1):0}%"></i></span>`;
 function topLista(grupo,n,per=ULT){const r=vendasConsulta({per,grupo});const l=r.l.slice(0,n),mx=l[0]?l[0].cur:0;return l.map((x,i)=>`<li><span class="pos">${i+1}º</span>${silhouette(SILBODY[x.m.seg]||'hatch',{cor:'var(--faixa)',cls:'mini'})}<span class="nm"><b>${esc(x.m.modelo)}</b><span class="mut">${esc(x.m.marca)}</span></span>${barra(x.cur,mx)}<span class="vl">${fmtN(x.cur)}</span></li>`).join('')}
@@ -6377,7 +6381,7 @@ function carPicker(id,{rotulo='Carro',filtro=null,versao=true}={}){
 const pkCarro=id=>{const s=pkEstado(id);return s.id?CARS.find(c=>c.id===s.id)||null:null};
 
 /* ===================== ELÉTRICO x COMBUSTÃO (lado a lado) e REVISÕES POR TIPO DE CARRO ===================== */
-const KWH_GAS=8.8,KWH_ETA=5.9; /* energia por litro (poder calorífico): gasolina ~8,8 kWh/L, etanol ~5,9 kWh/L */
+const KWH_GAS=8.8,KWH_ETA=5.9,KWH_DIE=10; /* energia por litro (poder calorífico): gasolina ~8,8 kWh/L, etanol ~5,9 kWh/L */
 Object.assign(CALC,{
   /* Custo e energia de UM carro. lado: {ev, kwh100, kmlG, kmlE}; p: {tarifa, pub, tarifaPub, gas, eta, kmMes} */
   versus(l,p){
@@ -6385,6 +6389,7 @@ Object.assign(CALC,{
     const pub=Math.min(100,Math.max(0,p.pub||0)),tEf=p.tarifa*(1-pub/100)+(p.tarifaPub||0)*pub/100;
     let custoKm=null,energia=null,fonte='',eqG=null,eqE=null,kwhEq=null;
     if(l.ev){if(!pos(l.kwh100))return null;custoKm=l.kwh100/100*tEf;energia=l.kwh100;fonte='kWh';eqG=l.kwh100/KWH_GAS;eqE=l.kwh100/KWH_ETA;kwhEq=l.kwh100}
+    else if(l.die){if(!pos(l.kmlG)||!pos(p.die))return null;custoKm=p.die/l.kmlG;fonte='diesel';kwhEq=100/l.kmlG*KWH_DIE;eqG=kwhEq/KWH_GAS;eqE=kwhEq/KWH_ETA}
     else{
       const g=pos(l.kmlG)?p.gas/l.kmlG:null,e=pos(l.kmlE)&&pos(p.eta)?p.eta/l.kmlE:null;
       if(g==null&&e==null)return null;
@@ -6396,6 +6401,8 @@ Object.assign(CALC,{
     }
     return {custoKm,mes:custoKm*p.kmMes,ano:custoKm*p.kmMes*12,fonte,eqG,eqE,kwhEq,custoGas:custoGas==null?null:custoGas,custoEta:custoEta==null?null:custoEta,tEf};
   },
+  /* Em quantos meses a economia por mês paga a diferença de preço. 0 = já é mais barato; null = não se paga. */
+  retorno(dif,ecoMes){if(!Number.isFinite(dif)||!Number.isFinite(ecoMes))return null;if(dif<=0)return ecoMes>=0?0:null;return ecoMes>0?dif/ecoMes:null},
   /* Preço do kWh em que o elétrico empata com o outro carro no custo por km. */
   kwhEmpate(kwh100,custoKmOutro){return pos(kwh100)&&pos(custoKmOutro)?custoKmOutro/(kwh100/100):null}
 });
@@ -6406,28 +6413,30 @@ function vsIniciar(){
   const ia=pick(r=>r.tipo==='Elétrico'&&/Dolphin Mini/i.test(r.modelo))??pick(r=>r.tipo==='Elétrico'),ib=pick(r=>/^(Volkswagen)$/.test(r.marca)&&/^Polo$/i.test(r.modelo)&&r.tipo==='Combustão'&&r.cg&&r.cg[2]>0)??pick(r=>r.tipo==='Combustão'&&r.cg&&r.cg[2]>0);
   [[ 'a',ia],['b',ib]].forEach(([k,i])=>{if(i!=null){const r=CAT[i];VS2[k]={m:r.marca,mod:r.modelo,i:String(i),manual:false}}});
 }
-F0.versus={kmMes:'1200',tarifa:'0,95',pub:'0',tarifaPub:'2,50',gas:'6,39',eta:'4,39',dif:'0',a_tipo:'ev',a_kwh:'15',a_kml:'',a_kmle:'',b_tipo:'ice',b_kml:'11',b_kmle:'',b_kwh:''};
+F0.versus={kmMes:'1200',tarifa:'0,95',pub:'0',tarifaPub:'2,50',gas:'6,39',eta:'4,39',die:'7,05',dif:'',a_tipo:'ev',a_kwh:'15',a_kml:'',a_kmle:'',b_tipo:'ice',b_kml:'11',b_kmle:'',b_kwh:''};
 const catModelos=m=>[...new Set(CAT.filter(r=>r.marca===m).map(r=>r.modelo))].sort((a,b)=>a.localeCompare(b,'pt',{numeric:true}));
 const catMarcas=()=>[...new Set(CAT.map(r=>r.marca))].sort((a,b)=>a.localeCompare(b,'pt'));
 const catVersoes=(m,mod)=>CAT.map((r,i)=>[i,r]).filter(([i,r])=>r.marca===m&&r.modelo===mod);
+/* Preço de tabela da versão mais barata do modelo no catálogo */
+function precoNovo(m,mod){const n=s=>semAc(String(s||'')).toLowerCase().trim(),l=CARS.filter(c=>!c.ano&&c.p>0&&n(c.m)===n(m)&&n(c.mod)===n(mod)).map(c=>c.p);return l.length?Math.min(...l):null}
 function ladoDe(s){
   vsIniciar();const v=VS2[s];
-  if(v.manual){const ev=fget('versus',s+'_tipo')==='ev';return {nome:'Meu carro',sub:ev?'Elétrico (digitado)':'Combustão (digitado)',ev,kwh100:fnum('versus',s+'_kwh'),kmlG:fnum('versus',s+'_kml'),kmlE:fnum('versus',s+'_kmle'),co2:null,aut:null,manual:true}}
+  if(v.manual){const tp=fget('versus',s+'_tipo'),ev=tp==='ev',die=tp==='die';return {nome:'Meu carro',sub:ev?'Elétrico (digitado)':die?'Diesel (digitado)':'Combustão (digitado)',ev,die,kwh100:fnum('versus',s+'_kwh'),kmlG:fnum('versus',s+'_kml'),kmlE:fnum('versus',s+'_kmle'),co2:null,aut:null,manual:true}}
   const r=v.i!==''?CAT[+v.i]:null;if(!r)return null;
   const ev=r.tipo==='Elétrico';
-  return {nome:`${r.marca} ${r.modelo}`,sub:`${r.versao}${r.motor&&!/^(Elétrico)$/i.test(r.motor)?' · '+r.motor:''}`,ev,tipo:r.tipo,kwh100:ev&&r.mj>0?r.mj/3.6*100:null,kmlG:!ev&&r.cg&&r.cg[2]>0?r.cg[2]:null,kmlE:!ev&&r.ce&&r.ce[2]>0?r.ce[2]:null,co2:r.co2t>0?r.co2t:(ev?0:null),aut:ev&&r.aut>0?r.aut:null};
+  return {nome:`${r.marca} ${r.modelo}`,sub:`${r.versao}${r.motor&&!/^(Elétrico)$/i.test(r.motor)?' · '+r.motor:''}`,ev,die:!ev&&/diesel/i.test(r.comb||''),preco:precoNovo(r.marca,r.modelo),tipo:r.tipo,kwh100:ev&&r.mj>0?r.mj/3.6*100:null,kmlG:!ev&&r.cg&&r.cg[2]>0?r.cg[2]:null,kmlE:!ev&&r.ce&&r.ce[2]>0?r.ce[2]:null,co2:r.co2t>0?r.co2t:(ev?0:null),aut:ev&&r.aut>0?r.aut:null};
 }
 function vsPicker(s){
   vsIniciar();const v=VS2[s],rot=s==='a'?'Carro A':'Carro B';
   const op=(arr,sel)=>arr.map(x=>`<option value="${esc(x)}" ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
-  if(v.manual)return `<div class="tf">${campo('versus',s+'_tipo','Tipo',{opts:[['ev','Elétrico'],['ice','Combustão ou híbrido']]})}${fget('versus',s+'_tipo')==='ev'?campo('versus',s+'_kwh','Consumo',{suf:'kWh/100 km'}):campo('versus',s+'_kml','Gasolina',{suf:'km/l'})+campo('versus',s+'_kmle','Etanol (se flex)',{suf:'km/l'})}</div><label class="chk"><input type="checkbox" data-h="vman" data-s="${s}" checked> Digitar os números do consumo</label>`;
+  if(v.manual)return `<div class="tf">${campo('versus',s+'_tipo','Tipo',{opts:[['ev','Elétrico'],['ice','Gasolina, flex ou híbrido'],['die','Diesel']]})}${fget('versus',s+'_tipo')==='ev'?campo('versus',s+'_kwh','Consumo',{suf:'kWh/100 km'}):fget('versus',s+'_tipo')==='die'?campo('versus',s+'_kml','Diesel',{suf:'km/l'}):campo('versus',s+'_kml','Gasolina',{suf:'km/l'})+campo('versus',s+'_kmle','Etanol (se flex)',{suf:'km/l'})}</div><label class="chk"><input type="checkbox" data-h="vman" data-s="${s}" checked> Digitar os números do consumo</label>`;
   const vers=v.m&&v.mod?catVersoes(v.m,v.mod):[];
   return `<div class="tf"><label>Marca<select class="field" data-h="vsel" data-s="${s}" data-n="m"><option value="">Escolha</option>${op(catMarcas(),v.m)}</select></label><label>Modelo<select class="field" data-h="vsel" data-s="${s}" data-n="mod" ${v.m?'':'disabled'}><option value="">${v.m?'Escolha':'Antes, a marca'}</option>${op(v.m?catModelos(v.m):[],v.mod)}</select></label><label>Versão<select class="field" data-h="vsel" data-s="${s}" data-n="i" ${v.mod?'':'disabled'}><option value="">${v.mod?'Escolha':'Antes, o modelo'}</option>${vers.map(([i,r])=>`<option value="${i}" ${String(i)===String(v.i)?'selected':''}>${esc(r.versao)}${r.motor?' · '+esc(r.motor):''}${r.cambio?' · '+esc(r.cambio):''}</option>`).join('')}</select></label></div><label class="chk"><input type="checkbox" data-h="vman" data-s="${s}"> Meu carro não está na lista (digitar o consumo)</label>`;
 }
 function toolEletrico(){
   vsIniciar();
   const A=ladoDe('a'),B=ladoDe('b');
-  const p={kmMes:fnum('versus','kmMes'),tarifa:fnum('versus','tarifa'),pub:fnum('versus','pub')||0,tarifaPub:fnum('versus','tarifaPub')||0,gas:fnum('versus','gas'),eta:fnum('versus','eta')};
+  const p={kmMes:fnum('versus','kmMes'),tarifa:fnum('versus','tarifa'),pub:fnum('versus','pub')||0,tarifaPub:fnum('versus','tarifaPub')||0,gas:fnum('versus','gas'),eta:fnum('versus','eta'),die:fnum('versus','die')};
   const ra=A?CALC.versus(A,p):null,rb=B?CALC.versus(B,p):null;
   const card=(s,L)=>`<button class="vcar ${HX['vp-'+s]?'on':''}" data-h="xp" data-id="vp-${s}" data-r="${s==='a'?'Carro A':'Carro B'}" aria-expanded="${!!HX['vp-'+s]}"><span class="vk">${s==='a'?'Carro A':'Carro B'}</span><b>${L?esc(L.nome):'Escolher'}</b><span class="vsub">${L?esc(L.sub):'Toque para escolher'}</span>${L?`<i class="vt ${L.ev?'ev':'ice'}">${L.ev?'Elétrico':(L.tipo||'Combustão')}</i>`:''}</button>`;
   const fm=(x,d=2)=>x==null||!Number.isFinite(x)?'—':x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -6438,10 +6447,16 @@ function toolEletrico(){
     const dif=rb.mes-ra.mes,melhor=dif>=0?'A':'B',pior=melhor==='A'?'B':'A';
     const evSide=A.ev?{L:A,r:ra}:B.ev?{L:B,r:rb}:null,outro=evSide?(evSide.L===A?rb:ra):null;
     const emp=evSide&&outro&&evSide.L.kwh100?CALC.kwhEmpate(evSide.L.kwh100,outro.custoKm):null;
+    const abast=r=>({etanol:'Etanol (mais barato)',diesel:'Diesel'})[r.fonte]||'Gasolina';
+    let ret='';
+    if(evSide&&A.ev!==B.ev){const lo=evSide.L===A?B:A,eco=outro.mes-evSide.r.mes,dg=fget('versus','dif'),dd=String(dg).trim()?fnum('versus','dif'):null,da=evSide.L.preco&&lo.preco?evSide.L.preco-lo.preco:null,d=dd!=null&&Number.isFinite(dd)?dd:da,m=CALC.retorno(d,eco);
+      const tempo=x=>{const t=Math.max(1,Math.ceil(x)),a=Math.floor(t/12),r=t%12;return [a?`${a} ano${a>1?'s':''}`:'',r?`${r} ${r>1?'meses':'mês'}`:''].filter(Boolean).join(' e ')};
+      const tit=d==null?'Quanto o elétrico custa a mais?':m===0?'O elétrico já sai mais barato na compra':m==null?'O elétrico não se paga pela economia':m>240?'Leva mais de 20 anos para se pagar':`O elétrico se paga em ${tempo(m)}`;
+      ret=`<div class="res-fipe vret"><span class="mut">Tempo de retorno</span><h3>${tit}</h3>${d==null?'<p>Informe a diferença de preço para ver em quanto tempo a economia paga o elétrico.</p>':`<p>Diferença de preço: <b>${brl(Math.abs(d))}</b>${d<0?' a menos':''} · ${eco>=0?'economia':'gasto a mais'} por mês: <b>${R2(Math.abs(eco))}</b>.</p>`}<div class="tf">${campo('versus','dif','Quanto o elétrico custa a mais',{suf:'R$'})}</div><p class="mut">${dd==null&&da!=null?`Usamos o preço de tabela da versão mais barata: ${esc(evSide.L.nome)} ${brl(evSide.L.preco)} e ${esc(lo.nome)} ${brl(lo.preco)}. `:''}Conta só combustível e energia; não entram IPVA, seguro, revisões nem revenda.</p></div>`}
     const linha=(rot,a,b,ca='',cb='')=>`<tr><th scope="row">${rot}</th><td class="${ca}">${a}</td><td class="${cb}">${b}</td></tr>`;
-    const consumo=L=>L.ev?`${fm(L.kwh100,1)} kWh/100 km`:[L.kmlG?`${fm(L.kmlG,1)} km/l gasolina`:'',L.kmlE?`${fm(L.kmlE,1)} km/l etanol`:''].filter(Boolean).join('<br>')||'—';
+    const consumo=L=>L.ev?`${fm(L.kwh100,1)} kWh/100 km`:[L.kmlG?`${fm(L.kmlG,1)} km/l ${L.die?'diesel':'gasolina'}`:'',L.kmlE?`${fm(L.kmlE,1)} km/l etanol`:''].filter(Boolean).join('<br>')||'—';
     res=`<div class="res-fipe"><span class="mut">Lado a lado, ${fm(p.kmMes,0)} km por mês</span><h3>${Math.abs(dif)<1?'Custo praticamente igual':`O Carro ${melhor} gasta ${R2(Math.abs(dif))} a menos por mês`}</h3><p>Em um ano a diferença é de <b>${R2(Math.abs(dif)*12)}</b> a favor do Carro ${melhor}${Math.abs(dif)<1?'':'; o Carro '+pior+' custa mais para rodar'}.</p></div>
-    <div class="cmp vtbl-wrap"><table class="vtbl"><thead><tr><th></th><th>Carro A</th><th>Carro B</th></tr></thead><tbody>
+    ${ret}<div class="cmp vtbl-wrap"><table class="vtbl"><thead><tr><th></th><th>Carro A</th><th>Carro B</th></tr></thead><tbody>
      ${linha('Consumo',consumo(A),consumo(B))}
      ${linha('Energia em kWh por 100 km',fm(ra.kwhEq,1),fm(rb.kwhEq,1),w2a,w2b)}
      ${linha('Equivale a gasolina',ra.eqG!=null?fm(ra.eqG,1)+' L/100 km':'—',rb.eqG!=null?fm(rb.eqG,1)+' L/100 km':'—')}
@@ -6449,13 +6464,13 @@ function toolEletrico(){
      ${linha('Custo por km',R2(ra.custoKm),R2(rb.custoKm),w1a,w1b)}
      ${linha('Custo por mês',R2(ra.mes),R2(rb.mes),w1a,w1b)}
      ${linha('Custo por ano',R2(ra.ano),R2(rb.ano),w1a,w1b)}
-     ${linha('Abastece com',A.ev?'Energia elétrica':ra.fonte==='etanol'?'Etanol (mais barato)':'Gasolina',B.ev?'Energia elétrica':rb.fonte==='etanol'?'Etanol (mais barato)':'Gasolina')}
+     ${linha('Abastece com',A.ev?'Energia elétrica':abast(ra),B.ev?'Energia elétrica':abast(rb))}
      ${linha('CO₂ no escapamento',A.co2==null?'—':fm(A.co2,0)+' g/km',B.co2==null?'—':fm(B.co2,0)+' g/km',w3a,w3b)}
      ${linha('Autonomia elétrica',A.aut?fm(A.aut,0)+' km':'—',B.aut?fm(B.aut,0)+' km':'—')}
     </tbody></table></div>
-    <p class="mut vtbl-n">${emp?`O elétrico empata com o outro carro quando o kWh custa até <b>${R2(emp)}</b> (hoje você usa ${R2(ra.tEf&&evSide.L===A?ra.tEf:rb.tEf)}). `:''}Preço da energia por kWh: gasolina ${R2(p.gas/KWH_GAS)}${pos(p.eta)?' · etanol '+R2(p.eta/KWH_ETA):''} · eletricidade ${R2(evSide?(evSide.L===A?ra.tEf:rb.tEf):p.tarifa)}. Consumo do Inmetro; o uso real varia. Equivalência energética: 1 L de gasolina ≈ ${KWH_GAS.toString().replace('.',',')} kWh e 1 L de etanol ≈ ${KWH_ETA.toString().replace('.',',')} kWh.</p>`;
+    <p class="mut vtbl-n">${emp?`O elétrico empata com o outro carro quando o kWh custa até <b>${R2(emp)}</b> (hoje você usa ${R2(ra.tEf&&evSide.L===A?ra.tEf:rb.tEf)}). `:''}Preço da energia por kWh: gasolina ${R2(p.gas/KWH_GAS)}${pos(p.eta)?' · etanol '+R2(p.eta/KWH_ETA):''}${(A.die||B.die)?' · diesel '+R2(p.die/KWH_DIE):''} · eletricidade ${R2(evSide?(evSide.L===A?ra.tEf:rb.tEf):p.tarifa)}. Consumo do Inmetro; o uso real varia. Equivalência energética: 1 L de gasolina ≈ ${KWH_GAS.toString().replace('.',',')} kWh e 1 L de etanol ≈ ${KWH_ETA.toString().replace('.',',')} kWh.</p>`;
   }else res=`<p class="notice">Escolha o Carro A e o Carro B (ou digite o consumo) para comparar.</p>`;
-  const par=`<div class="tf">${campo('versus','kmMes','Quilômetros por mês',{suf:'km'})}${campo('versus','gas','Gasolina',{suf:'R$/litro'})}${campo('versus','eta','Etanol',{suf:'R$/litro'})}${campo('versus','tarifa','Energia em casa',{suf:'R$/kWh'})}${campo('versus','pub','Carga em local público',{suf:'% do uso'})}${campo('versus','tarifaPub','Preço no carregador público',{suf:'R$/kWh'})}</div>`;
+  const par=`<div class="tf">${campo('versus','kmMes','Quilômetros por mês',{suf:'km'})}${campo('versus','gas','Gasolina',{suf:'R$/litro'})}${campo('versus','eta','Etanol',{suf:'R$/litro'})}${A&&A.die||B&&B.die?campo('versus','die','Diesel',{suf:'R$/litro'}):''}${campo('versus','tarifa','Energia em casa',{suf:'R$/kWh'})}${campo('versus','pub','Carga em local público',{suf:'% do uso'})}${campo('versus','tarifaPub','Preço no carregador público',{suf:'R$/kWh'})}</div>`;
   return `<p class="mut">Compare dois carros lado a lado. Já vêm dois exemplos: troque por qualquer carro da tabela do Inmetro (elétrico, híbrido ou a combustão).</p>
   <div class="vpicks">${card('a',A)}${card('b',B)}</div>
   ${xp('vp-a',`<div class="vbox">${vsPicker('a')}</div>`)}${xp('vp-b',`<div class="vbox">${vsPicker('b')}</div>`)}
@@ -6474,9 +6489,15 @@ function toolManutencao(){
   const tipo=fget('manutencao','tipo')||'ice',cfg=MANUT_TIPOS[tipo]||MANUT_TIPOS.ice,lista=cfg[1];
   const km=fnum('manutencao','km');const okKm=pos(km);
   const car=pkCarro('man');
+  const meu=meuCarro();
+  if(meu&&!HX.mout){
+    const al=MCALC.alertas(meu,mcReg()||{}),rot={vencido:['atrasado','tg-bad'],sem:['sem registro',''],perto:['em breve','tg-warn'],ok:['em dia','tg-ok']},q=s=>al.filter(x=>x.v.status===s).length;
+    return `<div class="res-fipe"><span class="mut">${esc(meu.marca)} ${esc(meu.modelo)} · ${(+meu.km_atual||0).toLocaleString('pt-BR')} km</span><h3>${q('vencido')?`${q('vencido')} ${q('vencido')>1?'itens atrasados':'item atrasado'}`:q('perto')?`${q('perto')} ${q('perto')>1?'itens vencem':'item vence'} em breve`:q('sem')?`${q('sem')} ${q('sem')>1?'itens':'item'} sem registro`:'Tudo em dia'}</h3><p>Lista feita com os serviços que você registrou em Meu carro.</p><button type="button" class="btn btn-go" data-h="meucarro">Registrar serviço em Meu carro</button></div>
+    <div class="mlista">${al.map(x=>{const r=rot[x.v.status]||rot.sem,u=x.ult,d=u?[u.km?`${(+u.km).toLocaleString('pt-BR')} km`:'',u.data?String(u.data).slice(0,10).split('-').reverse().join('/'):''].filter(Boolean).join(', '):'';return `<div><b>${esc(x.nome)}</b><span class="tag ${r[1]}">${r[0]}</span><small>${d?`Última vez: ${d}${x.v.proxKm?` · próxima com ${Math.round(x.v.proxKm).toLocaleString('pt-BR')} km`:''}`:x.v.proxKm?`Recomendado a cada ${Math.round(x.v.proxKm-((x.v.base||{}).km||0)).toLocaleString('pt-BR')} km`:'Registre a última vez para acompanhar'}</small></div>`}).join('')}</div>
+    <div class="xrow">${xpBtn('mout','Ver a lista para outro carro')}</div><p class="mut">O manual do seu carro manda. Esta lista é só um lembrete dos intervalos típicos.</p>`}
   const linhas=okKm?`<div class="cmp"><table><thead><tr><th>Item</th><th>Intervalo típico</th><th>Próxima</th></tr></thead><tbody>${lista.map(([n,i,iv],k)=>{const u=num2(fget('manutencao','u'+k));const prox=iv&&fin1(u)?u+iv:null;const st=prox==null?'':prox<=km?'atrasado':prox-km<=1500?'em breve':'em dia';return `<tr><th scope="row">${esc(n)}</th><td>${esc(i)}</td><td>${prox!=null?`${prox.toLocaleString('pt-BR')} km <span class="tag ${st==='atrasado'?'tg-bad':st==='em breve'?'tg-warn':'tg-ok'}">${st}</span>`:iv?'registre a última troca':'confira a data'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="notice">Informe a quilometragem atual para ver a lista.</p>';
   const ult=`<div class="ult">${lista.map(([n,i,iv],k)=>iv?`<label>${esc(n)}<input class="field" id="f-manutencao-u${k}" data-h="fld" data-t="manutencao" data-k="u${k}" inputmode="numeric" value="${esc(fget('manutencao','u'+k))}" placeholder="km da última troca" aria-label="Última troca de ${esc(n)}"></label>`:'').join('')}</div>`;
-  return `<p class="mut">Os intervalos mudam conforme o tipo de carro. Escolha o tipo (ou o seu carro) e a quilometragem atual.</p>
+  return `${meu?`<div class="xrow"><button type="button" class="btn btn-ghost btn-sm" data-h="xp" data-id="mout" data-r="">Voltar para o meu ${esc(meu.modelo)}</button></div>`:''}<p class="mut">Os intervalos mudam conforme o tipo de carro. Escolha o tipo (ou o seu carro) e a quilometragem atual.</p>
   <div class="tf">${campo('manutencao','tipo','Tipo do carro',{opts:Object.entries(MANUT_TIPOS).map(([k,v])=>[k,v[0]])})}${campo('manutencao','km','Quilometragem atual',{suf:'km'})}</div>
   <div class="xrow">${xpBtn('mcar',car?`Meu carro: ${car.m} ${car.mod}`:'Escolher o meu carro (opcional)')}${xpBtn('mult','Registrar últimas trocas')}</div>
   ${xp('mcar',`<div class="vbox">${carPicker('man',{rotulo:'Meu carro',versao:true})}</div>`)}${xp('mult',ult)}
@@ -6523,7 +6544,9 @@ function toolBolso(){
       :`<p class="notice">Nenhum carro novo cabe em ${R2(o.orc)} por mês com essa entrada e esse prazo. Aumente a entrada ou o prazo, ou veja seminovos na Tabela FIPE.</p>`}
   const pg=precoUF(o.uf,'gasolina');
   return `<p class="mut">Diga quanto pode gastar por mês com o carro, contando tudo. A gente faz a conta com cada carro novo do catálogo.</p>
-  <div class="tf">${campo('bolso','orc','Quanto pode gastar por mês',{suf:'R$'})}${campo('bolso','ent','Entrada',{suf:'R$'})}${campo('bolso','n','Prazo',{suf:'meses'})}${campo('bolso','taxa','Juros',{suf:'% ao mês'})}${campo('bolso','km','Quanto roda por mês',{suf:'km'})}${campo('bolso','uf','Estado',{opts:UFS.map(u=>[u,u])})}${campo('bolso','gas','Preço da gasolina',{suf:'R$/l',ajuda:pg?`Média no estado: R$ ${fmtBR(pg)} (ANP).`:''})}${campo('bolso','tipo','Tipo de carro',{opts:tipos})}${campo('bolso','ord','Mostrar primeiro',{opts:[['preco','O carro mais completo que cabe'],['folga','O que deixa mais folga']]})}</div>${out}
+  <div class="tf">${campo('bolso','orc','Quanto pode gastar por mês',{suf:'R$'})}${campo('bolso','ent','Entrada',{suf:'R$'})}${campo('bolso','n','Prazo',{suf:'meses'})}${campo('bolso','km','Quanto roda por mês',{suf:'km'})}${campo('bolso','tipo','Tipo de carro',{opts:tipos})}</div>
+  <p class="mut">Conta com juros de ${esc(fget('bolso','taxa'))}% ao mês e gasolina a R$ ${esc(fget('bolso','gas'))} o litro.</p>
+  <div class="xrow">${xpBtn('bolsoaj','Mudar juros, gasolina e ordem')}</div>${xp('bolsoaj',`<div class="tf">${campo('bolso','taxa','Juros',{suf:'% ao mês'})}${campo('bolso','gas','Preço da gasolina',{suf:'R$/l',ajuda:pg?`Média no estado: R$ ${fmtBR(pg)} (ANP).`:''})}${campo('bolso','ord','Mostrar primeiro',{opts:[['preco','O carro mais completo que cabe'],['folga','O que deixa mais folga']]})}</div>`)}${out}
   <p class="foot">Estimativas: tabela Price, IPVA pela alíquota média do estado, seguro por perfil de risco do modelo e consumo oficial do Inmetro. Confirme na concessionária e na seguradora.</p>`;
 }
 function toolRecarga(){
@@ -6697,7 +6720,7 @@ function toolRecall(){if(typeof D_RECALL==='undefined')return '<p class="notice"
   return `<p class="mut">Veja se o modelo do seu carro tem convocação de recall. Recall é gratuito e obrigatório: a montadora conserta sem custo.</p>
   <div class="tf">${campo('recall','marca','Marca',{opts:[['','Todas'],...marcas.map(m=>[m,m])]})}<label>Modelo<input class="field" data-h="fld" data-t="recall" data-k="q" value="${esc(o.q||'')}" placeholder="Ex.: Onix, T-Cross" autocomplete="off"></label></div>
   <div class="res-fipe"><span class="mut">Campanhas encontradas</span><h3>${l.length?l.length+(l.length===1?' recall':' recalls'):'Nenhum nesta lista'}</h3><p>${o.marca?esc(o.marca):'Todas as marcas'}${q?' · '+esc(o.q):''}</p>${l.length?'':'<p><b>Isso não garante que seu carro está livre de recall.</b> Confirme pela placa ou pelo chassi na consulta oficial.</p>'}</div>
-  <a class="btn btn-main rcl-of" href="${typeof MC_LINKS!=='undefined'?MC_LINKS.recall:'https://www.gov.br/pt-br/servicos/realizar-consulta-sobre-recall-de-veiculos'}" target="_blank" rel="noopener noreferrer">Consultar meu carro no gov.br ↗</a>
+  <a class="btn btn-go rcl-of" href="${typeof MC_LINKS!=='undefined'?MC_LINKS.recall:'https://www.gov.br/pt-br/servicos/realizar-consulta-sobre-recall-de-veiculos'}" target="_blank" rel="noopener noreferrer">Consultar meu carro no gov.br ↗</a>
   <details class="rcl-cob"><summary>O que esta lista cobre</summary><p class="mut">${D_RECALL.c.length} campanhas publicadas de ${dts[0]} a ${dts[1]}, de ${marcas.length} marcas: ${marcas.map(m=>esc(m)).join(', ')}. Se a sua marca não aparece, a lista não tem dados dela.</p></details>
   <div class="rcl">${l.slice(0,30).map(x=>`<a class="rcl-i" href="${esc(x[5])}" target="_blank" rel="noopener"><span class="rcl-d">${esc(x[3].split('-').reverse().join('/'))}</span><b>${esc(x[0])} ${esc(x[1])}</b>${x[2]?`<span class="rcl-a">Anos ${esc(x[2])}</span>`:''}<span class="rcl-t">${esc(x[4])}</span><span class="rcl-l">Ver no site oficial ↗</span></a>`).join('')}</div>
   <p class="mut al-fonte">Fonte: ${esc(D_RECALL.fonte)}. Para saber se o SEU carro está na campanha, use o chassi no site da montadora ou no portal da Senatran.</p>`}
@@ -7763,8 +7786,8 @@ const JUROS0='1,99';
 F0.consumo={tipo:'comb',valor:'12',de:'kml',fuel:'gas',km:'1000'};
 F0.pontos={leve:'0',media:'0',grave:'0',gravissima:'0'};
 function ufPerfil(){let u='';try{u=lsGet('pm_uf',null)}catch(e){}if(u===''||u)return u;const c=meuCarro();return (PM.me&&PM.me.uf)||(c&&c.uf)||''}
-function camposUF(uf){const p=precosUF(uf)||{},s=v=>v>0?fmtBR(v):null,g=s(p.gas),e=s(p.eta),k=s(p.kwh);
-  return {ipva:{uf},bolso:{uf,gas:g},recarga:{gas:g,casa:k},combustivel:{preco:g},viagem:{preco:g},versus:{gas:g,eta:e,tarifa:k},eletrico:{precoGas:g,tarifa:k},alugar:{},g,e}}
+function camposUF(uf){const p=precosUF(uf)||{},s=v=>v>0?fmtBR(v):null,g=s(p.gas),e=s(p.eta),k=s(p.kwh),di=s(p.die);
+  return {ipva:{uf},bolso:{uf,gas:g},recarga:{gas:g,casa:k},combustivel:{preco:g},viagem:{preco:g},versus:{gas:g,eta:e,tarifa:k,die:di},eletrico:{precoGas:g,tarifa:k},alugar:{},g,e}}
 function padraoDoPerfil(tudo){const uf=ufPerfil(),m=camposUF(uf);
   Object.keys(m).forEach(t=>{const o=m[t];if(!o||typeof o!=='object'||!F0[t])return;Object.keys(o).forEach(k=>{if(!o[k])return;F0[t][k]=o[k];if(tudo===true&&T.f[t])T.f[t][k]=o[k]})});
   if(T.eta&&(!T.etaMexeu||tudo===true)){if(m.g)T.eta.g=m.g;if(m.e)T.eta.e=m.e}
@@ -7784,7 +7807,7 @@ function aplicaCarro(t){const d=dadosCarro();if(!d)return [];const f={},ok=[],s=
   if(t==='viagem')põe('kml',kml,'consumo');
   if(t==='consumo'){põe('valor',kml,'consumo');if(kml){f.tipo='comb';f.de='kml'}põe('km',km,'km por mês')}
   if(t==='custo'){põe('km',km,'km por mês');põe('ipva',i(ipv),'IPVA');põe('seguro',i(d.fipe*.035),'seguro estimado');if(kml&&km){const g=precosUF(d.uf).gas;põe('combustivel',i(d.kmMes/d.kml*g),'combustível')}}
-  if(t==='eletrico'){f.b_tipo='ice';põe('b_kml',kml,'consumo');põe('kmMes',km,'km por mês');if(kml&&typeof VS2!=='undefined'&&VS2.b)VS2.b.manual=true}
+  if(t==='eletrico'){f.b_tipo=/diesel/i.test(d.c.combustivel||d.c.comb||'')?'die':'ice';põe('b_kml',kml,'consumo');põe('kmMes',km,'km por mês');if(kml&&typeof VS2!=='undefined'&&VS2.b)VS2.b.manual=true}
   if(t==='recarga')põe('km',km,'km por mês');
   if(t==='alugar'){põe('valor',fi,'valor FIPE');põe('km',km,'km por mês')}
   if(t==='trocar')põe('valorAtual',fi,'valor FIPE');
@@ -7793,7 +7816,7 @@ function aplicaCarro(t){const d=dadosCarro();if(!d)return [];const f={},ok=[],s=
   if(t==='pneu'){const m=((((d.c.pneus||{}).itens||[]).find(x=>x&&x.medida)||{}).medida||'').match(/(\d{3})\s*\/\s*(\d{2})\s*Z?R?\s*(\d{2})/i);if(m){f.l1=m[1];f.p1=m[2];f.a1=m[3];ok.push('medida do pneu')}}
   const a=t==='eletrico'?'versus':t;T.f[a]={...F0[a],...(T.f[a]||{}),...f};return ok}
 function licUF(uf){const d=D_IPVA.uf[uf];return d&&uf!=='MG'&&+d.licenciamento>0?+d.licenciamento:0}
-function barraDados(id){const u=TX_UF.includes(id),k=TX_CARRO.includes(id);if(!u&&!k)return '';const c=meuCarro(),uf=ufPerfil(),av=T.txMsg&&T.txMsg.id===id?T.txMsg.t:'';
+function barraDados(id){const u=TX_UF.includes(id),k=TX_CARRO.includes(id)&&!(id==='manutencao'&&meuCarro()&&!HX.mout);if(!u&&!k)return '';const c=meuCarro(),uf=ufPerfil(),av=T.txMsg&&T.txMsg.id===id?T.txMsg.t:'';
   return `<div class="txb">${u?`<label>Preços de<select class="field" id="tx-uf" data-tx="uf"><option value="">Média do Brasil</option>${UFS.map(x=>`<option value="${x}" ${x===uf?'selected':''}>${x}</option>`).join('')}</select></label>`:''}${k?(c?`<button type="button" class="btn btn-ghost btn-sm" data-tx="carro" data-id="${id}">Usar meu ${esc(c.modelo||'carro')}</button>`:`<button type="button" class="btn btn-ghost btn-sm" data-h="meucarro">Cadastrar meu carro</button>`):''}${av?`<p class="mut" role="status">${esc(av)}</p>`:''}</div>`}
 /* Meu carro gasta muito? */
 const UNI={comb:[['kml','km por litro'],['l100','litros por 100 km'],['mpg','milhas por galão']],ev:[['kmkwh','km por kWh'],['kwh100','kWh por 100 km']]};
