@@ -63,17 +63,53 @@
 "o": "VW is already upgrading its ID.4 replacement, with more range and faster charging",
 "t": "A VW já está atualizando o substituto do ID.4, com mais autonomia e carregamento mais rápido"
 },
+"https://electrek.co/2026/12/23/bmws-new-evs-meet-byds-5-minute-charging-tech-video/": {
+"o": "BMW’s new EVs get a taste of BYD’s game-changing 5-minute charging tech [Video]",
+"t": "Os novos veículos elétricos da BMW experimentam a tecnologia de carregamento em 5 minutos da BYD, que está revolucionando o mercado [Vídeo]"
+},
 "https://electrek.co/2026/12/23/kia-hit-pv5-electric-van-lineup-about-to-grow/": {
 "o": "Kia has a hit on its hands with the PV5, and its electric van lineup is about to grow",
 "t": "A Kia tem um sucesso em mãos com o PV5, e sua linha de vans elétricas está prestes a crescer"
+},
+"https://electrek.co/2026/12/23/rivian-r2-with-point-to-point-autonomy-is-electreks-2026-vehicle-of-the-year-and-a-real-model-y-threat/": {
+"o": "Rivian R2 with Point-to-Point Autonomy is Electrek’s 2026 Vehicle of the Year — and finally a real Model Y threat",
+"t": "O Rivian R2 com autonomia ponto a ponto é o Veículo do Ano de 2026 da Electrek — e, finalmente, uma ameaça real ao Model Y"
+},
+"https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/": {
+"o": "Tesla Cybercab ‘delivers itself’ to first buyer — we’ve seen this stunt",
+"t": "O Cybercab da Tesla \"se entrega\" ao primeiro comprador — já vimos essa manobra"
 },
 "https://electrek.co/2026/12/23/tesla-robotaxi-missing-tire-bare-rim-sparks/": {
 "o": "Tesla Robotaxi loses a tire, keeps driving on bare rim as sparks fly",
 "t": "Robotáxi da Tesla perde um pneu e continua dirigindo com o aro exposto enquanto faíscas voam"
 },
+"https://insideevs.com/news/819849/tesla-model-3-model-y-vehicle-to-load-europe/": {
+"o": "Tesla’s Model Y And Model 3 Can Now Power Appliances In Europe",
+"t": "O Model Y e o Model 3 da Tesla agora podem alimentar aparelhos na Europa"
+},
+"https://insideevs.com/news/819871/waymo-7000-driverless-taxis/": {
+"o": "Waymo Now Has Over 7,000 Driverless Taxis Across 15 U.S. Cities",
+"t": "A Waymo agora tem mais de 7 mil táxis autônomos em 15 cidades dos EUA"
+},
+"https://insideevs.com/news/819884/sc01-ev-sports-car-europe/": {
+"o": "China’s $32,000 Electric Sports Car Is Far More Expensive In Europe",
+"t": "O carro esportivo elétrico chinês de US$ 32 mil é muito mais caro na Europa"
+},
+"https://insideevs.com/news/819961/geely-e5-canada-import-boat/": {
+"o": "Geely Shipped Its First Batch Of Electric Crossovers To Canada",
+"t": "A Geely enviou seu primeiro lote de crossovers elétricos para o Canadá"
+},
+"https://insideevs.com/news/819963/tesla-delivers-its-first-cybercab/": {
+"o": "Tesla Just Delivered Its First Self-Driving Cybercab To A Customer",
+"t": "A Tesla acaba de entregar seu primeiro Cybercab autônomo a um cliente"
+},
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
 "t": "Audi Q9 2027"
+},
+"https://www.caranddriver.com/mitsubishi/eclipse-sportback": {
+"o": "2027 Mitsubishi Eclipse Sportback",
+"t": "Mitsubishi Eclipse Sportback 2027"
 },
 "https://www.caranddriver.com/news/a74710128/bring-a-trailer-most-expensive-auction-sales-2026/": {
 "o": "These Are the 10 Most Expensive Bring a Trailer Auctions of 2026",
@@ -99,6 +135,10 @@
 "o": "Aston Martin Turned a Video Game Car into a Dakar Competitor",
 "t": "A Aston Martin transformou um carro de videogame em um competidor do Dakar"
 },
+"https://www.caranddriver.com/news/a74765864/jaguar-classic-e-type-handling-package/": {
+"o": "Jaguar Classic Makes a Kit That Transforms an E-Type’s Handling",
+"t": "A Jaguar Classic cria um kit que transforma a dirigibilidade de um E-Type"
+},
 "https://www.caranddriver.com/news/a74771535/slate-truck-production-begins/": {
 "o": "Slate Begins Production of Its Tiny, Affordable Electric Truck",
 "t": "A Slate inicia a produção de seu caminhão elétrico pequeno e acessível"
@@ -119,6 +159,10 @@
 "o": "Honda to Reveal a New HRC-Tuned Civic Type R at the Tokyo Auto Show",
 "t": "A Honda vai revelar um novo Civic Type R com ajustes da HRC no Salão do Automóvel de Tóquio"
 },
+"https://www.caranddriver.com/news/a74782598/ford-mustang-dark-horse-manual-transmissions-popular/": {
+"o": "Manual Transmissions Are More Popular on the Ford Mustang Dark Horse Than on the Mustang GT",
+"t": "Os câmbios manuais são mais populares no Ford Mustang Dark Horse do que no Mustang GT"
+},
 "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
 "o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
 "t": "Testado: o Subaru Forester Wilderness Hybrid 2027 é uma combinação bem-sucedida"
@@ -130,6 +174,10 @@
 "https://www.caranddriver.com/reviews/a74711191/1977-buick-lesabre-sport-coupe-archive-test/": {
 "o": "Test: 1977 Buick LeSabre Sport Coupe Doesn’t Beat Around the Bush",
 "t": "Teste: o Buick LeSabre Sport Coupé 1977 não enrola"
+},
+"https://www.caranddriver.com/reviews/comparison-test/a74735174/2027-nissan-rogue-honda-cr-v-toyota-rav4-hybrid-compact-suv-comparison-test/": {
+"o": "Tested: New Nissan Rogue Hybrid Takes on the Honda CR-V and Toyota RAV4",
+"t": "Testado: o novo Nissan Rogue Hybrid enfrenta o Honda CR-V e o Toyota RAV4"
 },
 "https://www.caranddriver.com/subaru/forester-hybrid": {
 "o": "2027 Subaru Forester Hybrid",
@@ -167,9 +215,9 @@
 "o": "More Than 200 Doctors Raise Concerns About Reproductive Health Surrounding Upcoming Adelaide MotoGP",
 "t": "Mais de 200 médicos manifestam preocupação com a saúde reprodutiva em relação ao próximo MotoGP de Adelaide"
 },
-"https://www.carscoops.com/2352737/mazda-mx-5-sunrise-motor-sr-01/": {
-"o": "A Mazda MX-5 With Porsche-Like Looks And A Hayabusa Heart Sounds Crazy Until You See It",
-"t": "Um Mazda MX-5 com aparência de Porsche e um coração de Hayabusa parece loucura até você vê-lo"
+"https://www.carscoops.com/2349101/2027-kia-sportage-hybrid-review-australia/": {
+"o": "The 2027 Kia Seltos Hybrid Feels Halfway To A Sportage",
+"t": "O Kia Seltos Hybrid 2027 parece estar a meio caminho de ser um Sportage"
 },
 "https://www.carscoops.com/2352803/mazda-cx-5-adventure-trekking-concepts/": {
 "o": "Mazda CX-5 Adventure And Trekking Concepts Look Ready For The Trail",
@@ -214,5 +262,29 @@
 "https://www.carscoops.com/2354334/bugatti-tourbillon-speakers-body-panels/": {
 "o": "The Bugatti Tourbillon Uses Its Body Panels To Shape Its Sound Profile, Inside And Out",
 "t": "O Bugatti Tourbillon usa seus painéis de carroceria para moldar seu perfil sonoro, por dentro e por fora"
+},
+"https://www.motor1.com/news/819826/ken-okuyama-kode28-supercar-prototype-test-photos/": {
+"o": "The Designer Behind The Ferrari Enzo Has A New Supercar",
+"t": "O designer por trás da Ferrari Enzo tem um novo supercarro"
+},
+"https://www.motor1.com/news/819892/polestar-4-gemini-custom-actions/": {
+"o": "Polestar 4 Gets Hands-Free Control Of 32 Functions With Google Gemini",
+"t": "O Polestar 4 ganha controle por comando de voz de 32 funções com o Google Gemini"
+},
+"https://www.motor1.com/news/819896/slate-auto-federal-fleet-push/": {
+"o": "Slate Could Have An Unexpected New Customer: The US Military",
+"t": "A Slate pode ter um novo cliente inesperado: as Forças Armadas dos EUA"
+},
+"https://www.motor1.com/news/819928/ferrari-enzo-manual-project-video/": {
+"o": "This Shop Is Making The Manual Enzo Ferrari Never Did",
+"t": "Esta oficina está fazendo o manual que Enzo Ferrari nunca fez"
+},
+"https://www.motor1.com/news/819932/average-new-car-payment-rises/": {
+"o": "New Car Payments Just Hit A Record High: $855 A Month",
+"t": "As parcelas de carros novos acabam de atingir um recorde: US$ 855 por mês"
+},
+"https://www.motor1.com/news/819952/volvo-says-touchscreens-arent-distracting/": {
+"o": "Volvo Says Touchscreens Aren't As Distracting As We Think",
+"t": "A Volvo afirma que as telas sensíveis ao toque não distraem tanto quanto pensamos"
 }
 }
