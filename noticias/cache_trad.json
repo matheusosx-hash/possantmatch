@@ -47,6 +47,10 @@
 "o": "Geely is shipping 1,000 E5 electric SUVs to Canada without a price",
 "t": "A Geely está enviando 1.000 SUVs elétricos E5 para o Canadá sem preço definido"
 },
+"https://electrek.co/2026/12/22/gm-starts-bringing-new-ai-assistant-to-cadillac-lyriq-drivers/": {
+"o": "GM starts bringing its new AI assistant to Cadillac Lyriq drivers",
+"t": "A GM começa a disponibilizar seu novo assistente de IA para os motoristas do Cadillac Lyriq"
+},
 "https://electrek.co/2026/12/22/rivian-r2-police-suv-hedfleet-r2pd/": {
 "o": "Rivian R2 becomes a police SUV, with first US department lined up",
 "t": "O Rivian R2 se torna um SUV policial, com o primeiro departamento dos EUA na fila"
@@ -95,6 +99,14 @@
 "o": "Subaru’s Off-Road Wilderness Trim Is Finally Coming to One of Its EVs",
 "t": "A versão Wilderness off-road da Subaru finalmente chegará a um de seus veículos elétricos"
 },
+"https://www.caranddriver.com/news/a74774574/rimac-nevera-electric-hypercar-end-production/": {
+"o": "The Rimac Nevera Hypercar Is Dead, and There Won’t Be a Successor",
+"t": "O hipercarro Rimac Nevera chegou ao fim e não terá um sucessor"
+},
+"https://www.caranddriver.com/news/a74774960/honda-civic-type-r-hrc-tokyo-auto-show-reveal/": {
+"o": "Honda to Reveal a New HRC-Tuned Civic Type R at the Tokyo Auto Show",
+"t": "A Honda vai revelar um novo Civic Type R com ajustes da HRC no Salão do Automóvel de Tóquio"
+},
 "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
 "o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
 "t": "Testado: o Subaru Forester Wilderness Hybrid 2027 é uma combinação bem-sucedida"
@@ -102,6 +114,10 @@
 "https://www.caranddriver.com/reviews/a74698890/2027-audi-q9-test/": {
 "o": "Tested: The 2027 Audi Q9 Goes Big",
 "t": "Testado: o Audi Q9 2027 chega em grande estilo"
+},
+"https://www.caranddriver.com/reviews/a74711191/1977-buick-lesabre-sport-coupe-archive-test/": {
+"o": "Test: 1977 Buick LeSabre Sport Coupe Doesn’t Beat Around the Bush",
+"t": "Teste: o Buick LeSabre Sport Coupé 1977 não enrola"
 },
 "https://www.caranddriver.com/subaru/forester-hybrid": {
 "o": "2027 Subaru Forester Hybrid",
@@ -130,6 +146,10 @@
 "https://www.carscoops.com/2349060/jensen-interceptor-liquidation/": {
 "o": "Jensen Stops Making Restomods, But The Wild Interceptor GTX Lives On",
 "t": "A Jensen para de fazer restomods, mas o Wild Interceptor GTX continua vivo"
+},
+"https://www.carscoops.com/2349061/nismo-fest-2026/": {
+"o": "Nissan's Nismo Festival Looks Like An Enthusiast's Dream",
+"t": "O Festival Nismo da Nissan parece o sonho de um entusiasta"
 },
 "https://www.carscoops.com/2351827/byd-ti7-australia-jlr-lawsuit/": {
 "o": "BYD Presses Ahead With Australian Ti7 Launch As JLR's Global Court Battle Expands",
