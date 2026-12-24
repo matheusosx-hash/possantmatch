@@ -95,6 +95,14 @@
 "o": "All I want for Christmas is a REAL electric sports car, and Nissan should build it",
 "t": "Tudo o que eu quero de Natal é um carro esportivo elétrico DE VERDADE, e a Nissan deveria fabricá-lo."
 },
+"https://electrek.co/2026/12/24/hyundai-ioniq-p-ev-spotted-big-screen-high-tech-cabin/": {
+"o": "Hyundai’s new IONIQ P EV spotted with a big screen and a high-tech cabin [Video]",
+"t": "O novo IONIQ P EV da Hyundai foi visto com uma grande tela e uma cabine de alta tecnologia [Vídeo]"
+},
+"https://electrek.co/2026/12/24/toyotas-egg-shaped-minivan-could-return-as-an-ev/": {
+"o": "Toyota’s egg-shaped minivan could be making a comeback, this time as an EV",
+"t": "A minivan em forma de ovo da Toyota pode estar voltando, desta vez como um veículo elétrico"
+},
 "https://insideevs.com/news/819611/bmw-i3-winter-range-test/": {
 "o": "How Much Charging Time Do You Need For A 1,000-Mile Winter Road Trip? Not Much, Apparently",
 "t": "Quanto tempo de carregamento você precisa para uma viagem de carro de 1.600 km no inverno? Aparentemente, não muito."
@@ -151,6 +159,10 @@
 "o": "This Might Be the Greatest Station Wagon of All Time. And It’s for Sale",
 "t": "Esta pode ser a melhor station wagon de todos os tempos. E está à venda"
 },
+"https://www.caranddriver.com/news/a74754966/10-coolest-concept-cars-revealed-2026/": {
+"o": "These Are the 10 Coolest Concept Cars Revealed in 2026",
+"t": "Estes são os 10 carros-conceito mais incríveis revelados em 2026"
+},
 "https://www.caranddriver.com/news/a74759872/stellantis-price-hike-report/": {
 "o": "Report: Stellantis to Raise Prices Despite Slow Sales, Blames AI Chips",
 "t": "Notícia: Stellantis vai aumentar os preços apesar da desaceleração nas vendas e culpa os chips de IA"
@@ -198,6 +210,14 @@
 "https://www.caranddriver.com/news/a74784856/toyota-nissan-consider-hybrid-engine-partnership/": {
 "o": "Nissan Is Reportedly Considering Sourcing Hybrid Powertrains from Toyota",
 "t": "A Nissan estaria considerando adquirir sistemas de propulsão híbridos da Toyota"
+},
+"https://www.caranddriver.com/news/a74786672/bugatti-one-off-cars-clients-chosen-explained/": {
+"o": "Bugatti Exec Explains How Clients Are Chosen for One-Off Commissions",
+"t": "Executivo da Bugatti explica como os clientes são escolhidos para encomendas exclusivas"
+},
+"https://www.caranddriver.com/news/a74790942/2028-hyundai-santa-fe-korea-details/": {
+"o": "Hyundai Reveals More Details on the 2028 Santa Fe, Including a New Trim Level",
+"t": "A Hyundai revela mais detalhes sobre o Santa Fe 2028, incluindo uma nova versão"
 },
 "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
 "o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
@@ -255,13 +275,13 @@
 "o": "This $500,000 Cummins-Powered Dodge Power Wagon Restomod Makes Luxury SUVs Look Soft",
 "t": "Este Dodge Power Wagon Restomod com motor Cummins de US$ 500 mil faz os SUVs de luxo parecerem fracos"
 },
+"https://www.carscoops.com/2350332/alpine-armoring-condor-t-armored-luxury-truck/": {
+"o": "The Condor T Is A Wild Armored Luxury Truck That You Can Actually Buy",
+"t": "O Condor T é um caminhão de luxo blindado e robusto que você realmente pode comprar"
+},
 "https://www.carscoops.com/2353625/ferrari-enzo-manual-swap/": {
 "o": "This UK Firm Is Building A Ferrari Enzo With A Manual",
 "t": "Esta empresa do Reino Unido está construindo uma Ferrari Enzo com câmbio manual"
-},
-"https://www.carscoops.com/2353631/mazda-3-spirit-racing-tokyo/": {
-"o": "Mazda Is Tempting Us With A Mazda3 Hot Hatch At Tokyo",
-"t": "A Mazda está nos provocando com um Mazda3 hot hatch em Tóquio"
 },
 "https://www.carscoops.com/2353655/nissan-primera-arizon-chinese-evs-brazil/": {
 "o": "Don't Be Fooled By The Badges, Nissan's New Primera And Arizon EVs Are Pure China",
