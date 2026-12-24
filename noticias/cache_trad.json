@@ -91,6 +91,14 @@
 "o": "Tesla Robotaxi loses a tire, keeps driving on bare rim as sparks fly",
 "t": "Robotáxi da Tesla perde um pneu e continua dirigindo com o aro exposto enquanto faíscas voam"
 },
+"https://electrek.co/2026/12/24/all-i-want-for-christmas-is-a-real-electric-sports-car-and-nissan-should-build-it/": {
+"o": "All I want for Christmas is a REAL electric sports car, and Nissan should build it",
+"t": "Tudo o que eu quero de Natal é um carro esportivo elétrico DE VERDADE, e a Nissan deveria fabricá-lo."
+},
+"https://insideevs.com/news/819611/bmw-i3-winter-range-test/": {
+"o": "How Much Charging Time Do You Need For A 1,000-Mile Winter Road Trip? Not Much, Apparently",
+"t": "Quanto tempo de carregamento você precisa para uma viagem de carro de 1.600 km no inverno? Aparentemente, não muito."
+},
 "https://insideevs.com/news/819849/tesla-model-3-model-y-vehicle-to-load-europe/": {
 "o": "Tesla’s Model Y And Model 3 Can Now Power Appliances In Europe",
 "t": "O Model Y e o Model 3 da Tesla agora podem alimentar aparelhos na Europa"
@@ -102,6 +110,10 @@
 "https://insideevs.com/news/819884/sc01-ev-sports-car-europe/": {
 "o": "China’s $32,000 Electric Sports Car Is Far More Expensive In Europe",
 "t": "O carro esportivo elétrico chinês de US$ 32 mil é muito mais caro na Europa"
+},
+"https://insideevs.com/news/819939/rivian-r2-police-interceptor-upfitting/": {
+"o": "The Rivian R2PD Is The First R2 Police Car",
+"t": "O Rivian R2PD é o primeiro carro de polícia R2"
 },
 "https://insideevs.com/news/819961/geely-e5-canada-import-boat/": {
 "o": "Geely Shipped Its First Batch Of Electric Crossovers To Canada",
@@ -122,6 +134,10 @@
 "https://www.caranddriver.com/mitsubishi/eclipse-sportback": {
 "o": "2027 Mitsubishi Eclipse Sportback",
 "t": "Mitsubishi Eclipse Sportback 2027"
+},
+"https://www.caranddriver.com/news/a74655081/santas-next-sleigh-build-price-spec/": {
+"o": "How We’d Spec It: Suggestions for Santa’s Next Sleigh",
+"t": "Como nós o projetaríamos: sugestões para o próximo trenó do Papai Noel"
 },
 "https://www.caranddriver.com/news/a74710128/bring-a-trailer-most-expensive-auction-sales-2026/": {
 "o": "These Are the 10 Most Expensive Bring a Trailer Auctions of 2026",
@@ -203,10 +219,6 @@
 "o": "2027 Subaru Forester Hybrid",
 "t": "Subaru Forester Hybrid 2027"
 },
-"https://www.carscoops.com/2348917/jaguar-xj220lm-for-sale/": {
-"o": "You'll Need Almost $6 Million To Buy This Le Mans-Winning Jaguar",
-"t": "Você precisará de quase US$ 6 milhões para comprar este Jaguar vencedor de Le Mans"
-},
 "https://www.carscoops.com/2349053/chevrolet-captiva-xl-middle-east-rebadge/": {
 "o": "Chevrolet Captiva XL Is A Rebadged Chinese SUV For The Middle East",
 "t": "O Chevrolet Captiva XL é um SUV chinês com nova marca para o Oriente Médio"
@@ -238,6 +250,10 @@
 "https://www.carscoops.com/2349120/grail-automotive-galahad-hypercar/": {
 "o": "This German Firm Wants To Turn The Revuelto Into A Legitimate Hypercar",
 "t": "Esta empresa alemã quer transformar o Revuelto em um legítimo hipercarro"
+},
+"https://www.carscoops.com/2350159/desert-power-wagons-cummins-snow-camo-suv/": {
+"o": "This $500,000 Cummins-Powered Dodge Power Wagon Restomod Makes Luxury SUVs Look Soft",
+"t": "Este Dodge Power Wagon Restomod com motor Cummins de US$ 500 mil faz os SUVs de luxo parecerem fracos"
 },
 "https://www.carscoops.com/2353625/ferrari-enzo-manual-swap/": {
 "o": "This UK Firm Is Building A Ferrari Enzo With A Manual",
@@ -310,5 +326,29 @@
 "https://www.motor1.com/news/819979/audi-level-4-autobahn-testing/": {
 "o": "Audi Gets Green Light To Test Level 4 Self-Driving Cars On The Autobahn",
 "t": "A Audi recebe luz verde para testar carros autônomos de nível 4 na Autobahn"
+},
+"https://www.motor1.com/news/819991/nissan-gtr-r36-electric-hybrid/": {
+"o": "Nissan Reportedly Ditches Plans For An All-Electric GT-R",
+"t": "A Nissan teria abandonado os planos de um GT-R totalmente elétrico"
+},
+"https://www.motor1.com/news/819995/aston-martin-valhalla-drag-record/": {
+"o": "Aston Martin's New $1.3 Million Supercar Just Ran A 9-Second Quarter-Mile",
+"t": "O novo supercarro de US$ 1,3 milhão da Aston Martin acabou de percorrer um quarto de milha em 9 segundos"
+},
+"https://www.motor1.com/news/819998/jaguar-land-rover-byd-ti7/": {
+"o": "Court Dismisses JLR Lawsuit Against BYD In Legal Battle Over Ti 7 SUV",
+"t": "Tribunal rejeita ação judicial da JLR contra a BYD em disputa legal sobre o SUV Ti 7"
+},
+"https://www.motor1.com/news/820009/toyota-gr-celica-rally1-tokyo/": {
+"o": "Toyota GR Celica Rally1 To Make World Debut Next Month",
+"t": "O Toyota GR Celica Rally1 fará sua estreia mundial no próximo mês"
+},
+"https://www.motor1.com/news/820017/tesla-cybercab-first-driverless-delivery/": {
+"o": "Tesla Cybercab Makes History With First Fully Autonomous Customer Delivery",
+"t": "O Tesla Cybercab faz história com a primeira entrega totalmente autônoma a um cliente"
+},
+"https://www.motor1.com/news/820024/honda-gm-partnership-prologue-ev/": {
+"o": "Honda Ends 25-Year GM Partnership As Prologue Dies",
+"t": "Honda encerra parceria de 25 anos com a GM com o fim do Prologue"
 }
 }
