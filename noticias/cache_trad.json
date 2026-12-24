@@ -63,6 +63,14 @@
 "o": "VW is already upgrading its ID.4 replacement, with more range and faster charging",
 "t": "A VW já está atualizando o substituto do ID.4, com mais autonomia e carregamento mais rápido"
 },
+"https://electrek.co/2026/12/23/americas-most-affordable-new-ev-is-finally-rolling-off-the-assembly-line-video/": {
+"o": "America’s most affordable new EV is finally rolling off the assembly line [video]",
+"t": "O novo veículo elétrico mais acessível dos Estados Unidos finalmente está saindo da linha de montagem [vídeo]"
+},
+"https://electrek.co/2026/12/23/another-myth-busted-19-of-19-chinese-cars-scored-5-stars-on-euro-ncap/": {
+"o": "Another myth busted: 19 of 19 Chinese cars scored 5 stars on Euro NCAP",
+"t": "Mais um mito desmentido: 19 de 19 carros chineses receberam 5 estrelas no Euro NCAP"
+},
 "https://electrek.co/2026/12/23/bmws-new-evs-meet-byds-5-minute-charging-tech-video/": {
 "o": "BMW’s new EVs get a taste of BYD’s game-changing 5-minute charging tech [Video]",
 "t": "Os novos veículos elétricos da BMW experimentam a tecnologia de carregamento em 5 minutos da BYD, que está revolucionando o mercado [Vídeo]"
@@ -100,8 +108,12 @@
 "t": "A Geely enviou seu primeiro lote de crossovers elétricos para o Canadá"
 },
 "https://insideevs.com/news/819963/tesla-delivers-its-first-cybercab/": {
-"o": "Tesla Just Delivered Its First Self-Driving Cybercab To A Customer",
-"t": "A Tesla acaba de entregar seu primeiro Cybercab autônomo a um cliente"
+"o": "Tesla Just Sold Someone A Car With No Steering Wheel",
+"t": "A Tesla acabou de vender um carro sem volante para alguém"
+},
+"https://insideevs.com/news/819973/tesla-cybercab-delivery-charging-supercharging/": {
+"o": "You Can't Charge The Tesla Cybercab At Home. Here's The Workaround",
+"t": "Você não pode carregar o Cybercab da Tesla em casa. Veja aqui a solução alternativa"
 },
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
@@ -159,9 +171,17 @@
 "o": "Honda to Reveal a New HRC-Tuned Civic Type R at the Tokyo Auto Show",
 "t": "A Honda vai revelar um novo Civic Type R com ajustes da HRC no Salão do Automóvel de Tóquio"
 },
+"https://www.caranddriver.com/news/a74776939/most-least-reliable-car-brands-survey-2027/": {
+"o": "Survey Says Honda Is the Most Reliable Automaker, Ram Is the Least",
+"t": "Pesquisa diz que a Honda é a montadora mais confiável e a Ram é a menos confiável"
+},
 "https://www.caranddriver.com/news/a74782598/ford-mustang-dark-horse-manual-transmissions-popular/": {
 "o": "Manual Transmissions Are More Popular on the Ford Mustang Dark Horse Than on the Mustang GT",
 "t": "Os câmbios manuais são mais populares no Ford Mustang Dark Horse do que no Mustang GT"
+},
+"https://www.caranddriver.com/news/a74784856/toyota-nissan-consider-hybrid-engine-partnership/": {
+"o": "Nissan Is Reportedly Considering Sourcing Hybrid Powertrains from Toyota",
+"t": "A Nissan estaria considerando adquirir sistemas de propulsão híbridos da Toyota"
 },
 "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
 "o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
@@ -182,10 +202,6 @@
 "https://www.caranddriver.com/subaru/forester-hybrid": {
 "o": "2027 Subaru Forester Hybrid",
 "t": "Subaru Forester Hybrid 2027"
-},
-"https://www.carscoops.com/2346427/2027-gmc-acadia-at4-review/": {
-"o": "The Acadia AT4 Is An SUV That GMC Fans Will Love",
-"t": "O Acadia AT4 é um SUV que os fãs da GMC vão adorar"
 },
 "https://www.carscoops.com/2347574/toyota-patent-change-lanes-beat-of-music/": {
 "o": "Toyota Wants You To Change Lanes To The Beat Of Your Music",
@@ -219,13 +235,13 @@
 "o": "The 2027 Kia Seltos Hybrid Feels Halfway To A Sportage",
 "t": "O Kia Seltos Hybrid 2027 parece estar a meio caminho de ser um Sportage"
 },
-"https://www.carscoops.com/2352803/mazda-cx-5-adventure-trekking-concepts/": {
-"o": "Mazda CX-5 Adventure And Trekking Concepts Look Ready For The Trail",
-"t": "Os conceitos Adventure e Trekking do Mazda CX-5 parecem prontos para a trilha"
+"https://www.carscoops.com/2349103/bmw-gen6-ev-batteries/": {
+"o": "Why Do BMW's Neue Klasse EVs Use Round Battery Cells?",
+"t": "Por que os veículos elétricos Neue Klasse da BMW usam células de bateria redondas?"
 },
-"https://www.carscoops.com/2353240/fake-identities-mercedes-amg-gt53-684000-fraud-scheme/": {
-"o": "Fake Identities, A Mercedes-AMG GT53, And A $684,000 Fraud Scheme",
-"t": "Identidades falsas, um Mercedes-AMG GT53 e um esquema de fraude de US$ 684 mil"
+"https://www.carscoops.com/2349120/grail-automotive-galahad-hypercar/": {
+"o": "This German Firm Wants To Turn The Revuelto Into A Legitimate Hypercar",
+"t": "Esta empresa alemã quer transformar o Revuelto em um legítimo hipercarro"
 },
 "https://www.carscoops.com/2353436/nio-et5-touring-china/": {
 "o": "Nio's All-New ET5T Is A Truly Sexy Estate For China",
@@ -262,6 +278,10 @@
 "https://www.carscoops.com/2354334/bugatti-tourbillon-speakers-body-panels/": {
 "o": "The Bugatti Tourbillon Uses Its Body Panels To Shape Its Sound Profile, Inside And Out",
 "t": "O Bugatti Tourbillon usa seus painéis de carroceria para moldar seu perfil sonoro, por dentro e por fora"
+},
+"https://www.carscoops.com/2355942/batmobile-tucson-auto-museum-auction/": {
+"o": "Even A Batmobile Has Serious Competition At This Auction",
+"t": "Até mesmo um Batmóvel tem uma concorrência de peso neste leilão"
 },
 "https://www.motor1.com/news/819826/ken-okuyama-kode28-supercar-prototype-test-photos/": {
 "o": "The Designer Behind The Ferrari Enzo Has A New Supercar",
