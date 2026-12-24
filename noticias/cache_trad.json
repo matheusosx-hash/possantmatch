@@ -203,10 +203,6 @@
 "o": "2027 Subaru Forester Hybrid",
 "t": "Subaru Forester Hybrid 2027"
 },
-"https://www.carscoops.com/2347574/toyota-patent-change-lanes-beat-of-music/": {
-"o": "Toyota Wants You To Change Lanes To The Beat Of Your Music",
-"t": "A Toyota quer que você mude de faixa ao ritmo da sua música"
-},
 "https://www.carscoops.com/2348917/jaguar-xj220lm-for-sale/": {
 "o": "You'll Need Almost $6 Million To Buy This Le Mans-Winning Jaguar",
 "t": "Você precisará de quase US$ 6 milhões para comprar este Jaguar vencedor de Le Mans"
@@ -242,10 +238,6 @@
 "https://www.carscoops.com/2349120/grail-automotive-galahad-hypercar/": {
 "o": "This German Firm Wants To Turn The Revuelto Into A Legitimate Hypercar",
 "t": "Esta empresa alemã quer transformar o Revuelto em um legítimo hipercarro"
-},
-"https://www.carscoops.com/2353436/nio-et5-touring-china/": {
-"o": "Nio's All-New ET5T Is A Truly Sexy Estate For China",
-"t": "O totalmente novo ET5T da Nio é uma station wagon realmente atraente para a China"
 },
 "https://www.carscoops.com/2353625/ferrari-enzo-manual-swap/": {
 "o": "This UK Firm Is Building A Ferrari Enzo With A Manual",
@@ -283,6 +275,14 @@
 "o": "Even A Batmobile Has Serious Competition At This Auction",
 "t": "Até mesmo um Batmóvel tem uma concorrência de peso neste leilão"
 },
+"https://www.carscoops.com/2356091/honda-civic-type-r-hrc-production/": {
+"o": "Honda's HRC Civic Type R Is Headed For Production, And It Debuts In January",
+"t": "O Civic Type R HRC da Honda está a caminho da produção e será lançado em janeiro"
+},
+"https://www.carscoops.com/2356113/nissan-students-build-silvia-from-370z-ariya/": {
+"o": "Nissan Still Hasn't Built A New Silvia, So Its Students Welded One Out Of A 370Z And An Ariya",
+"t": "A Nissan ainda não construiu um novo Silvia, então seus alunos montaram um com um 370Z e um Ariya"
+},
 "https://www.motor1.com/news/819826/ken-okuyama-kode28-supercar-prototype-test-photos/": {
 "o": "The Designer Behind The Ferrari Enzo Has A New Supercar",
 "t": "O designer por trás da Ferrari Enzo tem um novo supercarro"
@@ -306,5 +306,9 @@
 "https://www.motor1.com/news/819952/volvo-says-touchscreens-arent-distracting/": {
 "o": "Volvo Says Touchscreens Aren't As Distracting As We Think",
 "t": "A Volvo afirma que as telas sensíveis ao toque não distraem tanto quanto pensamos"
+},
+"https://www.motor1.com/news/819979/audi-level-4-autobahn-testing/": {
+"o": "Audi Gets Green Light To Test Level 4 Self-Driving Cars On The Autobahn",
+"t": "A Audi recebe luz verde para testar carros autônomos de nível 4 na Autobahn"
 }
 }
