@@ -147,6 +147,10 @@
 "o": "How We’d Spec It: Suggestions for Santa’s Next Sleigh",
 "t": "Como nós o projetaríamos: sugestões para o próximo trenó do Papai Noel"
 },
+"https://www.caranddriver.com/news/a74656221/cars-we-cant-wait-to-drive-2027/": {
+"o": "These Are the New Cars We’re Most Excited to Drive in 2027",
+"t": "Estes são os carros novos que estamos mais ansiosos para dirigir em 2027"
+},
 "https://www.caranddriver.com/news/a74710128/bring-a-trailer-most-expensive-auction-sales-2026/": {
 "o": "These Are the 10 Most Expensive Bring a Trailer Auctions of 2026",
 "t": "Estes são os 10 leilões mais caros da Bring a Trailer de 2026"
@@ -174,6 +178,10 @@
 "https://www.caranddriver.com/news/a74764360/aston-martin-amr-dreadnought-dakar-rally-2027-debut/": {
 "o": "Aston Martin Turned a Video Game Car into a Dakar Competitor",
 "t": "A Aston Martin transformou um carro de videogame em um competidor do Dakar"
+},
+"https://www.caranddriver.com/news/a74765773/first-generation-porsche-cayenne-ls-v8-swap/": {
+"o": "This Kit Lets You Swap an LS V-8 into a First-Gen Porsche Cayenne",
+"t": "Este kit permite que você substitua um LS V-8 por um Porsche Cayenne de primeira geração"
 },
 "https://www.caranddriver.com/news/a74765864/jaguar-classic-e-type-handling-package/": {
 "o": "Jaguar Classic Makes a Kit That Transforms an E-Type’s Handling",
@@ -218,6 +226,10 @@
 "https://www.caranddriver.com/news/a74786672/bugatti-one-off-cars-clients-chosen-explained/": {
 "o": "Bugatti Exec Explains How Clients Are Chosen for One-Off Commissions",
 "t": "Executivo da Bugatti explica como os clientes são escolhidos para encomendas exclusivas"
+},
+"https://www.caranddriver.com/news/a74786927/car-and-drivers-best-images-2026/": {
+"o": "Car and Driver's Best Images of 2026",
+"t": "As melhores imagens de carros e motoristas de 2026"
 },
 "https://www.caranddriver.com/news/a74790942/2028-hyundai-santa-fe-korea-details/": {
 "o": "Hyundai Reveals More Details on the 2028 Santa Fe, Including a New Trim Level",
@@ -283,6 +295,10 @@
 "o": "Russia's Stretched Lada Limo Gets A Massive 10 HP Boost And A Price Cut",
 "t": "A limusine Lada alongada da Rússia ganha um aumento de 10 cv e um corte no preço"
 },
+"https://www.carscoops.com/2350393/bentley-continental-gt-speed-convertible-picante/": {
+"o": "A London Streetwear Brand Just Put Its Stamp On A One-Off Bentley Continental GT Speed",
+"t": "Uma marca de streetwear de Londres acaba de deixar sua marca em um Bentley Continental GT Speed exclusivo"
+},
 "https://www.carscoops.com/2350398/hyundai-nexo-hydrogen-fuel-cell-vehicle-guinness-record/": {
 "o": "Hyundai's Hydrogen Nexo Drives 912 Miles To Beat Toyota's Record",
 "t": "O Hyundai Nexo movido a hidrogênio percorre 1.468 km para bater o recorde da Toyota"
@@ -290,10 +306,6 @@
 "https://www.carscoops.com/2350399/hwa-mercedes-benz-amg-hammer/": {
 "o": "HWA Is Building A New AMG Hammer With A 789 HP Twin-Turbo V8",
 "t": "A HWA está construindo um novo AMG Hammer com um V8 biturbo de 789 cv"
-},
-"https://www.carscoops.com/2353655/nissan-primera-arizon-chinese-evs-brazil/": {
-"o": "Don't Be Fooled By The Badges, Nissan's New Primera And Arizon EVs Are Pure China",
-"t": "Não se deixe enganar pelos emblemas: os novos veículos elétricos Primera e Arizon da Nissan são totalmente chineses"
 },
 "https://www.carscoops.com/2354067/aston-martin-dreadnought-dakar/": {
 "o": "Aston Martin's Insane Dreadnought Dakar Car Uses A Twin-Turbo V6",
@@ -326,10 +338,6 @@
 "https://www.motor1.com/news/819826/ken-okuyama-kode28-supercar-prototype-test-photos/": {
 "o": "The Designer Behind The Ferrari Enzo Has A New Supercar",
 "t": "O designer por trás da Ferrari Enzo tem um novo supercarro"
-},
-"https://www.motor1.com/news/819892/polestar-4-gemini-custom-actions/": {
-"o": "Polestar 4 Gets Hands-Free Control Of 32 Functions With Google Gemini",
-"t": "O Polestar 4 ganha controle por comando de voz de 32 funções com o Google Gemini"
 },
 "https://www.motor1.com/news/819896/slate-auto-federal-fleet-push/": {
 "o": "Slate Could Have An Unexpected New Customer: The US Military",
@@ -382,6 +390,18 @@
 "https://www.motor1.com/news/820050/lamborghini-murcielago-25th-anniversary/": {
 "o": "Lamborghini Murciélago: The Last Of The Analog V12 Supercars Turns 25",
 "t": "Lamborghini Murciélago: o último dos supercarros V12 analógicos completa 25 anos"
+},
+"https://www.motor1.com/news/820051/hayden-paddon-impreza-wrc-tribute/": {
+"o": "Subaru’s Iconic WRC Impreza Returns In Stunning New Replica",
+"t": "O icônico Impreza WRC da Subaru retorna em uma nova réplica impressionante"
+},
+"https://www.motor1.com/news/820052/michael-schumacher-bugatti-eb110-auction/": {
+"o": "Michael Schumacher's One-Of-A-Kind Bugatti EB110 Is Heading To Auction",
+"t": "O Bugatti EB110 único de Michael Schumacher vai a leilão"
+},
+"https://www.motor1.com/news/820053/china-recall-figure-explained/": {
+"o": "China Records 10.8 Million Vehicle Recalls In 2026, Tesla Accounts For 53%",
+"t": "A China registra 10,8 milhões de recalls de veículos em 2026, sendo 53% da Tesla"
 },
 "https://www.motor1.com/news/820055/toyota-previa-teaser-revival/": {
 "o": "Toyota’s Iconic Egg-Shaped Minivan Could Return As An Electric Vehicle",
