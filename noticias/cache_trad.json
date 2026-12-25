@@ -191,6 +191,10 @@
 "o": "Subaru’s Off-Road Wilderness Trim Is Finally Coming to One of Its EVs",
 "t": "A versão Wilderness off-road da Subaru finalmente chegará a um de seus veículos elétricos"
 },
+"https://www.caranddriver.com/news/a74773606/car-and-driver-10-most-popular-stories-2026/": {
+"o": "These Are Car and Driver's 10 Most Popular Stories of 2026",
+"t": "Estas são as 10 histórias mais populares da Car and Driver de 2026"
+},
 "https://www.caranddriver.com/news/a74774574/rimac-nevera-electric-hypercar-end-production/": {
 "o": "The Rimac Nevera Hypercar Is Dead, and There Won’t Be a Successor",
 "t": "O hipercarro Rimac Nevera chegou ao fim e não terá um sucessor"
@@ -275,6 +279,10 @@
 "o": "The Condor T Is A Wild Armored Luxury Truck That You Can Actually Buy",
 "t": "O Condor T é um caminhão de luxo blindado e robusto que você realmente pode comprar"
 },
+"https://www.carscoops.com/2350333/russia-stretched-lada-aura-limo/": {
+"o": "Russia's Stretched Lada Limo Gets A Massive 10 HP Boost And A Price Cut",
+"t": "A limusine Lada alongada da Rússia ganha um aumento de 10 cv e um corte no preço"
+},
 "https://www.carscoops.com/2350398/hyundai-nexo-hydrogen-fuel-cell-vehicle-guinness-record/": {
 "o": "Hyundai's Hydrogen Nexo Drives 912 Miles To Beat Toyota's Record",
 "t": "O Hyundai Nexo movido a hidrogênio percorre 1.468 km para bater o recorde da Toyota"
@@ -282,10 +290,6 @@
 "https://www.carscoops.com/2350399/hwa-mercedes-benz-amg-hammer/": {
 "o": "HWA Is Building A New AMG Hammer With A 789 HP Twin-Turbo V8",
 "t": "A HWA está construindo um novo AMG Hammer com um V8 biturbo de 789 cv"
-},
-"https://www.carscoops.com/2353625/ferrari-enzo-manual-swap/": {
-"o": "This UK Firm Is Building A Ferrari Enzo With A Manual",
-"t": "Esta empresa do Reino Unido está construindo uma Ferrari Enzo com câmbio manual"
 },
 "https://www.carscoops.com/2353655/nissan-primera-arizon-chinese-evs-brazil/": {
 "o": "Don't Be Fooled By The Badges, Nissan's New Primera And Arizon EVs Are Pure China",
@@ -370,5 +374,17 @@
 "https://www.motor1.com/news/820024/honda-gm-partnership-prologue-ev/": {
 "o": "Honda Ends 25-Year GM Partnership As Prologue Dies",
 "t": "Honda encerra parceria de 25 anos com a GM com o fim do Prologue"
+},
+"https://www.motor1.com/news/820047/gm-toyota-q4-sales-gap/": {
+"o": "GM And Toyota Head For A Tight Sales Race As 2026 Comes To A Close",
+"t": "GM e Toyota se preparam para uma disputa acirrada de vendas no final de 2026"
+},
+"https://www.motor1.com/news/820050/lamborghini-murcielago-25th-anniversary/": {
+"o": "Lamborghini Murciélago: The Last Of The Analog V12 Supercars Turns 25",
+"t": "Lamborghini Murciélago: o último dos supercarros V12 analógicos completa 25 anos"
+},
+"https://www.motor1.com/news/820055/toyota-previa-teaser-revival/": {
+"o": "Toyota’s Iconic Egg-Shaped Minivan Could Return As An Electric Vehicle",
+"t": "A icônica minivan em forma de ovo da Toyota pode voltar como um veículo elétrico"
 }
 }
