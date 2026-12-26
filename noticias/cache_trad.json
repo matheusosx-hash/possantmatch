@@ -247,6 +247,10 @@
 "o": "Test: 1977 Buick LeSabre Sport Coupe Doesn’t Beat Around the Bush",
 "t": "Teste: o Buick LeSabre Sport Coupé 1977 não enrola"
 },
+"https://www.caranddriver.com/reviews/a74731183/1979-plymouth-fire-arrow-achive-test/": {
+"o": "1979 Plymouth Fire Arrow Test: Shoot First, Ask Questions Later",
+"t": "Teste do Plymouth Fire Arrow 1979: atire primeiro, faça perguntas depois"
+},
 "https://www.caranddriver.com/reviews/comparison-test/a74735174/2027-nissan-rogue-honda-cr-v-toyota-rav4-hybrid-compact-suv-comparison-test/": {
 "o": "Tested: New Nissan Rogue Hybrid Takes on the Honda CR-V and Toyota RAV4",
 "t": "Testado: o novo Nissan Rogue Hybrid enfrenta o Honda CR-V e o Toyota RAV4"
@@ -339,10 +343,6 @@
 "o": "This Shop Is Making The Manual Enzo Ferrari Never Did",
 "t": "Esta oficina está fazendo o manual que Enzo Ferrari nunca fez"
 },
-"https://www.motor1.com/news/819932/average-new-car-payment-rises/": {
-"o": "New Car Payments Just Hit A Record High: $855 A Month",
-"t": "As parcelas de carros novos acabam de atingir um recorde: US$ 855 por mês"
-},
 "https://www.motor1.com/news/819952/volvo-says-touchscreens-arent-distracting/": {
 "o": "Volvo Says Touchscreens Aren't As Distracting As We Think",
 "t": "A Volvo afirma que as telas sensíveis ao toque não distraem tanto quanto pensamos"
@@ -406,5 +406,9 @@
 "https://www.motor1.com/news/820060/1981-chevrolet-corvette-restoration/": {
 "o": "Mom Surprises Son With Dream Corvette Cleaned After Years",
 "t": "Mãe surpreende o filho com o Corvette dos sonhos dele, que foi limpo depois de anos"
+},
+"https://www.motor1.com/news/820061/porsche-969-turbo-rinspeed-storia/": {
+"o": "This Porsche 911 Turbo Looks Like A Ferrari Testarossa In Disguise",
+"t": "Este Porsche 911 Turbo parece uma Ferrari Testarossa disfarçada"
 }
 }
