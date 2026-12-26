@@ -307,9 +307,9 @@
 "o": "HWA Is Building A New AMG Hammer With A 789 HP Twin-Turbo V8",
 "t": "A HWA está construindo um novo AMG Hammer com um V8 biturbo de 789 cv"
 },
-"https://www.carscoops.com/2354067/aston-martin-dreadnought-dakar/": {
-"o": "Aston Martin's Insane Dreadnought Dakar Car Uses A Twin-Turbo V6",
-"t": "O incrível carro Dakar Dreadnought da Aston Martin usa um motor V6 biturbo"
+"https://www.carscoops.com/2350401/ford-f-150-roush-supercharger-kit/": {
+"o": "Turn Your Ford F-150 Into A 725-HP Sleeper With Roush's $10,000 Supercharger",
+"t": "Transforme sua Ford F-150 em um sleeper de 725 cv com o supercharger de US$ 10 mil da Roush"
 },
 "https://www.carscoops.com/2354084/bmw-m3-electric-vs-m4-gt4-test/": {
 "o": "The Electric BMW M3 Is Quicker Around A Racetrack Than An M4 GT4",
@@ -334,14 +334,6 @@
 "https://www.carscoops.com/2356113/nissan-students-build-silvia-from-370z-ariya/": {
 "o": "Nissan Still Hasn't Built A New Silvia, So Its Students Welded One Out Of A 370Z And An Ariya",
 "t": "A Nissan ainda não construiu um novo Silvia, então seus alunos montaram um com um 370Z e um Ariya"
-},
-"https://www.motor1.com/news/819826/ken-okuyama-kode28-supercar-prototype-test-photos/": {
-"o": "The Designer Behind The Ferrari Enzo Has A New Supercar",
-"t": "O designer por trás da Ferrari Enzo tem um novo supercarro"
-},
-"https://www.motor1.com/news/819896/slate-auto-federal-fleet-push/": {
-"o": "Slate Could Have An Unexpected New Customer: The US Military",
-"t": "A Slate pode ter um novo cliente inesperado: as Forças Armadas dos EUA"
 },
 "https://www.motor1.com/news/819928/ferrari-enzo-manual-project-video/": {
 "o": "This Shop Is Making The Manual Enzo Ferrari Never Did",
@@ -400,11 +392,19 @@
 "t": "O Bugatti EB110 único de Michael Schumacher vai a leilão"
 },
 "https://www.motor1.com/news/820053/china-recall-figure-explained/": {
-"o": "China Records 10.8 Million Vehicle Recalls In 2026, Tesla Accounts For 53%",
+"o": "China Records 10.8 Million Vehicle Recalls In 2026, Tesla Accounts For 53 Percent",
 "t": "A China registra 10,8 milhões de recalls de veículos em 2026, sendo 53% da Tesla"
 },
 "https://www.motor1.com/news/820055/toyota-previa-teaser-revival/": {
 "o": "Toyota’s Iconic Egg-Shaped Minivan Could Return As An Electric Vehicle",
 "t": "A icônica minivan em forma de ovo da Toyota pode voltar como um veículo elétrico"
+},
+"https://www.motor1.com/news/820057/cadillac-escalade-sxr-power/": {
+"o": "This 1,000-HP Supercharged Cadillac Escalade Is Limited To Just 50 Units",
+"t": "Este Cadillac Escalade superalimentado de 1.000 cv é limitado a apenas 50 unidades"
+},
+"https://www.motor1.com/news/820060/1981-chevrolet-corvette-restoration/": {
+"o": "Mom Surprises Son With Dream Corvette Cleaned After Years",
+"t": "Mãe surpreende o filho com o Corvette dos sonhos dele, que foi limpo depois de anos"
 }
 }
