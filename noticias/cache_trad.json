@@ -139,6 +139,10 @@
 "o": "2027 Audi Q9",
 "t": "Audi Q9 2027"
 },
+"https://www.caranddriver.com/features/a74700166/dodge-charger-scat-pack-direct-connection-sound-aftermarket/": {
+"o": "If You Think the Hurricane Is Too Quiet, Dodge’s Direct Connection Has a Solution",
+"t": "Se você acha que o Hurricane está muito silencioso, a Direct Connection da Dodge tem uma solução"
+},
 "https://www.caranddriver.com/mitsubishi/eclipse-sportback": {
 "o": "2027 Mitsubishi Eclipse Sportback",
 "t": "Mitsubishi Eclipse Sportback 2027"
@@ -227,6 +231,10 @@
 "o": "Bugatti Exec Explains How Clients Are Chosen for One-Off Commissions",
 "t": "Executivo da Bugatti explica como os clientes são escolhidos para encomendas exclusivas"
 },
+"https://www.caranddriver.com/news/a74786807/bmw-m3-e46-hot-hatch-concept/": {
+"o": "BMW Once Built an M3 Hot Hatch Based on an E46 3-Series Cabriolet",
+"t": "A BMW já construiu um hatch esportivo M3 baseado em um Série 3 E46 conversível"
+},
 "https://www.caranddriver.com/news/a74786927/car-and-drivers-best-images-2026/": {
 "o": "Car and Driver's Best Images of 2026",
 "t": "As melhores imagens de carros e motoristas de 2026"
@@ -258,18 +266,6 @@
 "https://www.caranddriver.com/subaru/forester-hybrid": {
 "o": "2027 Subaru Forester Hybrid",
 "t": "Subaru Forester Hybrid 2027"
-},
-"https://www.carscoops.com/2349057/maserati-mcpura-v8/": {
-"o": "Maserati's MCPura Could Ditch The V6 And Get The New V8 It's Always Needed",
-"t": "O MCPura da Maserati pode abandonar o V6 e adotar o novo V8 de que sempre precisou"
-},
-"https://www.carscoops.com/2349060/jensen-interceptor-liquidation/": {
-"o": "Jensen Stops Making Restomods, But The Wild Interceptor GTX Lives On",
-"t": "A Jensen para de fazer restomods, mas o Wild Interceptor GTX continua vivo"
-},
-"https://www.carscoops.com/2349061/nismo-fest-2026/": {
-"o": "Nissan's Nismo Festival Looks Like An Enthusiast's Dream",
-"t": "O Festival Nismo da Nissan parece o sonho de um entusiasta"
 },
 "https://www.carscoops.com/2349063/adelaide-motogp-health-concerns/": {
 "o": "More Than 200 Doctors Raise Concerns About Reproductive Health Surrounding Upcoming Adelaide MotoGP",
@@ -323,9 +319,21 @@
 "o": "The Oldsmobile Cutlass Was Once America's Best-Selling Car, But It All Fell Apart",
 "t": "O Oldsmobile Cutlass já foi o carro mais vendido dos Estados Unidos, mas tudo desmoronou"
 },
-"https://www.carscoops.com/2354334/bugatti-tourbillon-speakers-body-panels/": {
-"o": "The Bugatti Tourbillon Uses Its Body Panels To Shape Its Sound Profile, Inside And Out",
-"t": "O Bugatti Tourbillon usa seus painéis de carroceria para moldar seu perfil sonoro, por dentro e por fora"
+"https://www.carscoops.com/2351459/why-mazda-rx-8-rotary-wankel-not-turbocharged/": {
+"o": "Why Wasn't The Mazda RX-8 Turbocharged?",
+"t": "Por que o Mazda RX-8 não tinha turbo?"
+},
+"https://www.carscoops.com/2351460/how-difficult-import-vintage-classic-nissan-skyline-gt-r/": {
+"o": "How Difficult Is It To Import Older Skyline GT-Rs?",
+"t": "Quão difícil é importar Skylines GT-R mais antigos?"
+},
+"https://www.carscoops.com/2351542/alpina-b6-3-5-s-bmw-e30-m3/": {
+"o": "Alpina's B6 3.5 S Was The Real OG M3",
+"t": "O B6 3.5 S da Alpina foi o verdadeiro M3 original"
+},
+"https://www.carscoops.com/2351678/why-2003-2004-terminator-new-edge-ford-mustang-svt-cobra-rising-value/": {
+"o": "Why 2003-2004 Ford Mustang SVT Cobras Are Rising In Value",
+"t": "Por que os Ford Mustang SVT Cobra de 2003 e 2004 estão ficando mais valiosos?"
 },
 "https://www.carscoops.com/2355942/batmobile-tucson-auto-museum-auction/": {
 "o": "Even A Batmobile Has Serious Competition At This Auction",
@@ -339,9 +347,9 @@
 "o": "Nissan Still Hasn't Built A New Silvia, So Its Students Welded One Out Of A 370Z And An Ariya",
 "t": "A Nissan ainda não construiu um novo Silvia, então seus alunos montaram um com um 370Z e um Ariya"
 },
-"https://www.motor1.com/news/819928/ferrari-enzo-manual-project-video/": {
-"o": "This Shop Is Making The Manual Enzo Ferrari Never Did",
-"t": "Esta oficina está fazendo o manual que Enzo Ferrari nunca fez"
+"https://www.motor1.com/news/819816/nissan-skyline-coupe-rendering/": {
+"o": "This Is The Nissan Skyline Coupe Fans Actually Want",
+"t": "Este é o Nissan Skyline Coupé que os fãs realmente querem"
 },
 "https://www.motor1.com/news/819952/volvo-says-touchscreens-arent-distracting/": {
 "o": "Volvo Says Touchscreens Aren't As Distracting As We Think",
