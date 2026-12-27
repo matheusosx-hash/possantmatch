@@ -103,6 +103,10 @@
 "o": "Toyota’s egg-shaped minivan could be making a comeback, this time as an EV",
 "t": "A minivan em forma de ovo da Toyota pode estar voltando, desta vez como um veículo elétrico"
 },
+"https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/": {
+"o": "BYD is bringing 1,500 kW flash charging to China’s coldest highways",
+"t": "A BYD está levando o carregamento ultrarrápido de 1.500 kW para as rodovias mais frias da China"
+},
 "https://electrek.co/2026/12/27/theres-more-than-one-way-to-electrify-trucking-volvo-electric-semis-get-to-work/": {
 "o": "There’s more than one way to electrify trucking: Volvo Electric semis get to work",
 "t": "Há mais de uma maneira de eletrificar o transporte de cargas: os caminhões semirreboque elétricos da Volvo entram em ação"
@@ -279,14 +283,6 @@
 "o": "2027 Subaru Forester Hybrid",
 "t": "Subaru Forester Hybrid 2027"
 },
-"https://www.carscoops.com/2350159/desert-power-wagons-cummins-snow-camo-suv/": {
-"o": "This $500,000 Cummins-Powered Dodge Power Wagon Restomod Makes Luxury SUVs Look Soft",
-"t": "Este Dodge Power Wagon Restomod com motor Cummins de US$ 500 mil faz os SUVs de luxo parecerem fracos"
-},
-"https://www.carscoops.com/2350332/alpine-armoring-condor-t-armored-luxury-truck/": {
-"o": "The Condor T Is A Wild Armored Luxury Truck That You Can Actually Buy",
-"t": "O Condor T é um caminhão de luxo blindado e robusto que você realmente pode comprar"
-},
 "https://www.carscoops.com/2350333/russia-stretched-lada-aura-limo/": {
 "o": "Russia's Stretched Lada Limo Gets A Massive 10 HP Boost And A Price Cut",
 "t": "A limusine Lada alongada da Rússia ganha um aumento de 10 cv e um corte no preço"
@@ -294,14 +290,6 @@
 "https://www.carscoops.com/2350393/bentley-continental-gt-speed-convertible-picante/": {
 "o": "A London Streetwear Brand Just Put Its Stamp On A One-Off Bentley Continental GT Speed",
 "t": "Uma marca de streetwear de Londres acaba de deixar sua marca em um Bentley Continental GT Speed exclusivo"
-},
-"https://www.carscoops.com/2350398/hyundai-nexo-hydrogen-fuel-cell-vehicle-guinness-record/": {
-"o": "Hyundai's Hydrogen Nexo Drives 912 Miles To Beat Toyota's Record",
-"t": "O Hyundai Nexo movido a hidrogênio percorre 1.468 km para bater o recorde da Toyota"
-},
-"https://www.carscoops.com/2350399/hwa-mercedes-benz-amg-hammer/": {
-"o": "HWA Is Building A New AMG Hammer With A 789 HP Twin-Turbo V8",
-"t": "A HWA está construindo um novo AMG Hammer com um V8 biturbo de 789 cv"
 },
 "https://www.carscoops.com/2350401/ford-f-150-roush-supercharger-kit/": {
 "o": "Turn Your Ford F-150 Into A 725-HP Sleeper With Roush's $10,000 Supercharger",
@@ -351,6 +339,18 @@
 "o": "If You Want 300,000 Miles Out Of Your Vehicle, These Are Your Best Bet",
 "t": "Se você quiser que seu veículo rode 300 mil milhas, estas são suas melhores opções"
 },
+"https://www.carscoops.com/2351763/cadillac-mosler-twinstar-16-cylinders/": {
+"o": "You Could Buy A Brand-New 16-Cylinder Cadillac In The '90s, But It Was Weird",
+"t": "Você podia comprar um Cadillac 16 cilindros novinho em folha nos anos 90, mas era estranho"
+},
+"https://www.carscoops.com/2351765/dct-vs-traditional-automatic-transmission-differences/": {
+"o": "What Are The Differences Between Dual Clutch And Traditional Automatic Transmissions?",
+"t": "Quais são as diferenças entre a transmissão de dupla embreagem e a transmissão automática tradicional?"
+},
+"https://www.carscoops.com/2351771/alfa-romeo-tonale-police-car-update/": {
+"o": "Police Said The Tonale Couldn't Handle Pursuits, So Alfa Romeo Fixed It",
+"t": "A polícia disse que o Tonale não conseguia fazer perseguições, então a Alfa Romeo resolveu o problema"
+},
 "https://www.carscoops.com/2351841/porsche-911-gt3-cup-rally-car-kit/": {
 "o": "This Kit Turns Retired Porsche Race Cars Into Road-Legal Rally Monsters",
 "t": "Este kit transforma carros de corrida Porsche aposentados em monstros de rali homologados para uso em vias públicas"
@@ -359,17 +359,21 @@
 "o": "The Warning Signs That Mean It May Be Time To Stop Driving",
 "t": "Os sinais de alerta de que pode ser hora de parar de dirigir"
 },
+"https://www.carscoops.com/2352406/how-horsepower-increased-nissan-skyline-gt-r-since-1969-debut/": {
+"o": "How Much The Nissan Skyline GT-R's Horsepower Has Risen Since Its 1969 Debut",
+"t": "Quanto a potência do Nissan Skyline GT-R aumentou desde seu lançamento em 1969"
+},
 "https://www.motor1.com/news/819816/nissan-skyline-coupe-rendering/": {
 "o": "This Is The Nissan Skyline Coupe Fans Actually Want",
 "t": "Este é o Nissan Skyline Coupé que os fãs realmente querem"
 },
+"https://www.motor1.com/news/819951/gordon-ramsay-ford-mustang-gtd/": {
+"o": "Gordon Ramsay Just Added A $380,000 Mustang To His Car Collection",
+"t": "Gordon Ramsay acaba de adicionar um Mustang de US$ 380 mil à sua coleção de carros"
+},
 "https://www.motor1.com/news/819959/1981-corvette-detailing-revival/": {
 "o": "This 1981 Corvette Sat In A Garage For Years. Then It Was Brought Back To Life",
 "t": "Este Corvette de 1981 ficou parado em uma garagem por anos. Então, foi trazido de volta à vida"
-},
-"https://www.motor1.com/news/819979/audi-level-4-autobahn-testing/": {
-"o": "Audi Gets Green Light To Test Level 4 Self-Driving Cars On The Autobahn",
-"t": "A Audi recebe luz verde para testar carros autônomos de nível 4 na Autobahn"
 },
 "https://www.motor1.com/news/819991/nissan-gtr-r36-electric-hybrid/": {
 "o": "Nissan Reportedly Ditches Plans For An All-Electric GT-R",
