@@ -103,6 +103,10 @@
 "o": "Toyota’s egg-shaped minivan could be making a comeback, this time as an EV",
 "t": "A minivan em forma de ovo da Toyota pode estar voltando, desta vez como um veículo elétrico"
 },
+"https://electrek.co/2026/12/27/theres-more-than-one-way-to-electrify-trucking-volvo-electric-semis-get-to-work/": {
+"o": "There’s more than one way to electrify trucking: Volvo Electric semis get to work",
+"t": "Há mais de uma maneira de eletrificar o transporte de cargas: os caminhões semirreboque elétricos da Volvo entram em ação"
+},
 "https://insideevs.com/news/819611/bmw-i3-winter-range-test/": {
 "o": "How Much Charging Time Do You Need For A 1,000-Mile Winter Road Trip? Not Much, Apparently",
 "t": "Quanto tempo de carregamento você precisa para uma viagem de carro de 1.600 km no inverno? Aparentemente, não muito."
@@ -126,6 +130,10 @@
 "https://insideevs.com/news/819961/geely-e5-canada-import-boat/": {
 "o": "Geely Shipped Its First Batch Of Electric Crossovers To Canada",
 "t": "A Geely enviou seu primeiro lote de crossovers elétricos para o Canadá"
+},
+"https://insideevs.com/news/819962/vinfast-vf8-free-ebike-deal/": {
+"o": "VinFast Will Give You A Free E-Bike If You Buy A VF8 (You Still Shouldn't)",
+"t": "A VinFast vai te dar uma e-bike grátis se você comprar um VF8 (mas ainda assim você não deve comprar)"
 },
 "https://insideevs.com/news/819963/tesla-delivers-its-first-cybercab/": {
 "o": "Tesla Just Sold Someone A Car With No Steering Wheel",
@@ -154,6 +162,10 @@
 "https://www.caranddriver.com/news/a74656221/cars-we-cant-wait-to-drive-2027/": {
 "o": "These Are the New Cars We’re Most Excited to Drive in 2027",
 "t": "Estes são os carros novos que estamos mais ansiosos para dirigir em 2027"
+},
+"https://www.caranddriver.com/news/a74709273/porsche-911-future-expanded-lineup-details/": {
+"o": "Porsche’s 911 Family to Expand with New Models Starting in 2027",
+"t": "A família 911 da Porsche vai se expandir com novos modelos a partir de 2027"
 },
 "https://www.caranddriver.com/news/a74710128/bring-a-trailer-most-expensive-auction-sales-2026/": {
 "o": "These Are the 10 Most Expensive Bring a Trailer Auctions of 2026",
@@ -267,10 +279,6 @@
 "o": "2027 Subaru Forester Hybrid",
 "t": "Subaru Forester Hybrid 2027"
 },
-"https://www.carscoops.com/2349120/grail-automotive-galahad-hypercar/": {
-"o": "This German Firm Wants To Turn The Revuelto Into A Legitimate Hypercar",
-"t": "Esta empresa alemã quer transformar o Revuelto em um legítimo hipercarro"
-},
 "https://www.carscoops.com/2350159/desert-power-wagons-cummins-snow-camo-suv/": {
 "o": "This $500,000 Cummins-Powered Dodge Power Wagon Restomod Makes Luxury SUVs Look Soft",
 "t": "Este Dodge Power Wagon Restomod com motor Cummins de US$ 500 mil faz os SUVs de luxo parecerem fracos"
@@ -339,21 +347,25 @@
 "o": "Nissan Just Killed Its Cheapest And Longest-Range Leaf",
 "t": "A Nissan acabou de descontinuar seu Leaf mais barato e de maior autonomia"
 },
-"https://www.carscoops.com/2356091/honda-civic-type-r-hrc-production/": {
-"o": "Honda's HRC Civic Type R Is Headed For Production, And It Debuts In January",
-"t": "O Civic Type R HRC da Honda está a caminho da produção e será lançado em janeiro"
+"https://www.carscoops.com/2351762/vehicles-that-can-last-300000-miles/": {
+"o": "If You Want 300,000 Miles Out Of Your Vehicle, These Are Your Best Bet",
+"t": "Se você quiser que seu veículo rode 300 mil milhas, estas são suas melhores opções"
 },
-"https://www.carscoops.com/2356113/nissan-students-build-silvia-from-370z-ariya/": {
-"o": "Nissan Still Hasn't Built A New Silvia, So Its Students Welded One Out Of A 370Z And An Ariya",
-"t": "A Nissan ainda não construiu um novo Silvia, então seus alunos montaram um com um 370Z e um Ariya"
+"https://www.carscoops.com/2351841/porsche-911-gt3-cup-rally-car-kit/": {
+"o": "This Kit Turns Retired Porsche Race Cars Into Road-Legal Rally Monsters",
+"t": "Este kit transforma carros de corrida Porsche aposentados em monstros de rali homologados para uso em vias públicas"
+},
+"https://www.carscoops.com/2352302/when-should-someone-stop-driving/": {
+"o": "The Warning Signs That Mean It May Be Time To Stop Driving",
+"t": "Os sinais de alerta de que pode ser hora de parar de dirigir"
 },
 "https://www.motor1.com/news/819816/nissan-skyline-coupe-rendering/": {
 "o": "This Is The Nissan Skyline Coupe Fans Actually Want",
 "t": "Este é o Nissan Skyline Coupé que os fãs realmente querem"
 },
 "https://www.motor1.com/news/819959/1981-corvette-detailing-revival/": {
-"o": "This 1981 Corvette Sat In A Garage For Years. Then It Was Brought It Back To Life",
-"t": "Este Corvette de 1981 ficou parado em uma garagem por anos. Depois, foi trazido de volta à vida"
+"o": "This 1981 Corvette Sat In A Garage For Years. Then It Was Brought Back To Life",
+"t": "Este Corvette de 1981 ficou parado em uma garagem por anos. Então, foi trazido de volta à vida"
 },
 "https://www.motor1.com/news/819979/audi-level-4-autobahn-testing/": {
 "o": "Audi Gets Green Light To Test Level 4 Self-Driving Cars On The Autobahn",
