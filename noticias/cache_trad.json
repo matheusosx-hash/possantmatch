@@ -151,6 +151,14 @@
 "o": "You Can't Charge The Tesla Cybercab At Home. Here's The Workaround",
 "t": "Você não pode carregar o Cybercab da Tesla em casa. Veja aqui a solução alternativa"
 },
+"https://insideevs.com/news/820137/2027-bmw-ix5-range-increase-before-us-deliveries/": {
+"o": "The 2027 BMW iX5 Gets Another Range Bump Ahead Of U.S. Deliveries",
+"t": "O BMW iX5 2027 recebe mais um aumento de autonomia antes das entregas nos EUA"
+},
+"https://insideevs.com/news/820164/byd-assisted-driving-free-china/": {
+"o": "BYD Is Giving 3 Million Drivers Its Answer To Tesla FSD For Free",
+"t": "A BYD está oferecendo gratuitamente a 3 milhões de motoristas sua resposta ao FSD da Tesla"
+},
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
 "t": "Audi Q9 2027"
@@ -291,10 +299,6 @@
 "o": "Mansory's Lamborghini Temerario Is Like An SV, But Way Tackier",
 "t": "O Lamborghini Temerario da Mansory é como um SV, mas muito mais cafona"
 },
-"https://www.carscoops.com/2351448/zero-star-ancap-crash-test-ratings/": {
-"o": "These Three Asian Cars Just Received Zero-Star Crash Ratings",
-"t": "Estes três carros asiáticos acabaram de receber classificações de zero estrelas em testes de colisão"
-},
 "https://www.carscoops.com/2351458/oldsmobile-cutlass-america-best-selling-car/": {
 "o": "The Oldsmobile Cutlass Was Once America's Best-Selling Car, But It All Fell Apart",
 "t": "O Oldsmobile Cutlass já foi o carro mais vendido dos Estados Unidos, mas tudo desmoronou"
@@ -367,6 +371,10 @@
 "o": "Why The Ford Mustang Shelby GT350's Flat-Plane Voodoo V8 Has A Reputation For Engine Failure",
 "t": "Por que o V8 Voodoo de plano reto do Ford Mustang Shelby GT350 tem a reputação de ter problemas no motor"
 },
+"https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/": {
+"o": "Zeekr's New 009 Has Real Diamonds And Jades",
+"t": "O novo 009 da Zeekr tem diamantes e jades de verdade"
+},
 "https://www.motor1.com/news/819816/nissan-skyline-coupe-rendering/": {
 "o": "This Is The Nissan Skyline Coupe Fans Actually Want",
 "t": "Este é o Nissan Skyline Coupé que os fãs realmente querem"
@@ -378,26 +386,6 @@
 "https://www.motor1.com/news/819959/1981-corvette-detailing-revival/": {
 "o": "This 1981 Corvette Sat In A Garage For Years. Then It Was Brought Back To Life",
 "t": "Este Corvette de 1981 ficou parado em uma garagem por anos. Então, foi trazido de volta à vida"
-},
-"https://www.motor1.com/news/819991/nissan-gtr-r36-electric-hybrid/": {
-"o": "Nissan Reportedly Ditches Plans For An All-Electric GT-R",
-"t": "A Nissan teria abandonado os planos de um GT-R totalmente elétrico"
-},
-"https://www.motor1.com/news/819995/aston-martin-valhalla-drag-record/": {
-"o": "Aston Martin's New $1.3 Million Supercar Just Ran A 9-Second Quarter-Mile",
-"t": "O novo supercarro de US$ 1,3 milhão da Aston Martin acabou de percorrer um quarto de milha em 9 segundos"
-},
-"https://www.motor1.com/news/819998/jaguar-land-rover-byd-ti7/": {
-"o": "Court Dismisses JLR Lawsuit Against BYD In Legal Battle Over Ti 7 SUV",
-"t": "Tribunal rejeita ação judicial da JLR contra a BYD em disputa legal sobre o SUV Ti 7"
-},
-"https://www.motor1.com/news/820009/toyota-gr-celica-rally1-tokyo/": {
-"o": "Toyota GR Celica Rally1 To Make World Debut Next Month",
-"t": "O Toyota GR Celica Rally1 fará sua estreia mundial no próximo mês"
-},
-"https://www.motor1.com/news/820017/tesla-cybercab-first-driverless-delivery/": {
-"o": "Tesla Cybercab Makes History With First Fully Autonomous Customer Delivery",
-"t": "O Tesla Cybercab faz história com a primeira entrega totalmente autônoma a um cliente"
 },
 "https://www.motor1.com/news/820024/honda-gm-partnership-prologue-ev/": {
 "o": "Honda Ends 25-Year GM Partnership As Prologue Dies",
@@ -438,5 +426,29 @@
 "https://www.motor1.com/news/820061/porsche-969-turbo-rinspeed-storia/": {
 "o": "This Porsche 911 Turbo Looks Like A Ferrari Testarossa In Disguise",
 "t": "Este Porsche 911 Turbo parece uma Ferrari Testarossa disfarçada"
+},
+"https://www.motor1.com/news/820118/renault-alpine-a390-inverter-recall/": {
+"o": "Alpine Recalls 2,200 A390 EVs Over Fire Risk, Tells Owners To Stop Driving",
+"t": "A Alpine faz recall de 2.200 veículos elétricos A390 devido a risco de incêndio e orienta os proprietários a pararem de dirigir"
+},
+"https://www.motor1.com/news/820122/lamborghini-diablo-gt-barn-find/": {
+"o": "This Forgotten Lamborghini Diablo GT Is A $2 Million Barn Find",
+"t": "Esta Lamborghini Diablo GT esquecida é um achado de celeiro de US$ 2 milhões"
+},
+"https://www.motor1.com/news/820134/chevy-blazer-ev-future/": {
+"o": "Chevy Blazer EV Future In Doubt After 79 Percent Sales Plunge",
+"t": "Futuro do Chevy Blazer EV em dúvida após queda de 79% nas vendas"
+},
+"https://www.motor1.com/news/820144/japan-driverless-car-rules-tesla/": {
+"o": "Tesla Cybercab Gets Regulatory Boost As Japan Drops Steering Wheel Rules",
+"t": "O Cybercab da Tesla recebe um impulso regulatório com a revogação das regras sobre volantes no Japão"
+},
+"https://www.motor1.com/news/820154/ferrari-hypercar-design-patents/": {
+"o": "Ferrari's Next Hypercar May Have Just Been Revealed In Patent Filing",
+"t": "O próximo hipercarro da Ferrari pode ter acabado de ser revelado em um pedido de patente"
+},
+"https://www.motor1.com/news/820169/porsche-718-boxster-gts-electric/": {
+"o": "Porsche Confirms 718 GTS Badge For Electric Boxster In Final Teaser",
+"t": "Porsche confirma o emblema 718 GTS para o Boxster elétrico no teaser final"
 }
 }
