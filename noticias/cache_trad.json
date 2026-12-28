@@ -115,6 +115,26 @@
 "o": "There’s more than one way to electrify trucking: Volvo Electric semis get to work",
 "t": "Há mais de uma maneira de eletrificar o transporte de cargas: os caminhões semirreboque elétricos da Volvo entram em ação"
 },
+"https://electrek.co/2026/12/28/chevys-bigger-electric-suv-could-be-running-out-of-time/": {
+"o": "Chevy’s bigger electric SUV could be running out of time",
+"t": "O maior SUV elétrico da Chevrolet pode estar ficando sem tempo"
+},
+"https://electrek.co/2026/12/28/hyundai-ioniq-9-60k-starting-price-fanciest-trim-costs-less/": {
+"o": "The Hyundai IONIQ 9 keeps its $60K starting price, but its fanciest trim costs less",
+"t": "O Hyundai IONIQ 9 mantém seu preço inicial de US$ 60 mil, mas sua versão mais sofisticada custa menos"
+},
+"https://electrek.co/2026/12/28/tesla-ai4-self-driving-computer-backup-patents/": {
+"o": "Tesla still doesn’t know how much compute self-driving needs",
+"t": "A Tesla ainda não sabe quanto de computação é necessário para os veículos autônomos"
+},
+"https://electrek.co/2026/12/28/toyota-reveals-closer-look-at-next-corolla-video/": {
+"o": "Toyota reveals a closer look at the next Corolla [Video]",
+"t": "A Toyota revela um olhar mais atento sobre o próximo Corolla [Vídeo]"
+},
+"https://electrek.co/2026/12/28/volkswagens-next-affordable-ev-spotted-images/": {
+"o": "Volkswagen’s next affordable EV has just been spotted for the first time [Images]",
+"t": "O próximo veículo elétrico acessível da Volkswagen acaba de ser visto pela primeira vez [Imagens]"
+},
 "https://insideevs.com/news/819611/bmw-i3-winter-range-test/": {
 "o": "How Much Charging Time Do You Need For A 1,000-Mile Winter Road Trip? Not Much, Apparently",
 "t": "Quanto tempo de carregamento você precisa para uma viagem de carro de 1.600 km no inverno? Aparentemente, não muito."
@@ -152,12 +172,24 @@
 "t": "Você não pode carregar o Cybercab da Tesla em casa. Veja aqui a solução alternativa"
 },
 "https://insideevs.com/news/820137/2027-bmw-ix5-range-increase-before-us-deliveries/": {
-"o": "The 2027 BMW iX5 Gets Another Range Bump Ahead Of U.S. Deliveries",
-"t": "O BMW iX5 2027 recebe mais um aumento de autonomia antes das entregas nos EUA"
+"o": "The 2027 BMW iX5 Gets A Range Boost To 456 Miles",
+"t": "O BMW iX5 2027 recebe um aumento de autonomia para 456 milhas"
 },
 "https://insideevs.com/news/820164/byd-assisted-driving-free-china/": {
 "o": "BYD Is Giving 3 Million Drivers Its Answer To Tesla FSD For Free",
 "t": "A BYD está oferecendo gratuitamente a 3 milhões de motoristas sua resposta ao FSD da Tesla"
+},
+"https://insideevs.com/news/820185/aptera-real-world-solar-range/": {
+"o": "The Aptera Solar EV Went On A Road Trip. Here's How Much It Charged Itself",
+"t": "O veículo elétrico solar da Aptera fez uma viagem de carro. Veja quanto ele se carregou"
+},
+"https://insideevs.com/news/820219/byd-us-needs-more-ev-competition/": {
+"o": "BYD Exec Says The U.S. EV Market Needs More Competition, Not Protection",
+"t": "Executivo da BYD afirma que o mercado de veículos elétricos dos EUA precisa de mais concorrência, não de proteção"
+},
+"https://insideevs.com/news/820235/sales-leapmotor-one-million-china/": {
+"o": "Leapmotor Was A Tiny Chinese Startup. Now It Has A Partnership With Stellantis And A Million Annual Sales",
+"t": "A Leapmotor era uma pequena startup chinesa. Agora, ela tem uma parceria com a Stellantis e vende um milhão de veículos por ano"
 },
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
@@ -166,6 +198,18 @@
 "https://www.caranddriver.com/features/a74700166/dodge-charger-scat-pack-direct-connection-sound-aftermarket/": {
 "o": "If You Think the Hurricane Is Too Quiet, Dodge’s Direct Connection Has a Solution",
 "t": "Se você acha que o Hurricane está muito silencioso, a Direct Connection da Dodge tem uma solução"
+},
+"https://www.caranddriver.com/features/a74764946/car-books-holiday-reading/": {
+"o": "What Car Books We’re Reading Over the Holidays",
+"t": "Quais livros sobre carros estamos lendo nas férias"
+},
+"https://www.caranddriver.com/features/g28985154/future-cars/": {
+"o": "Future Cars Worth Waiting For: 2027–2031",
+"t": "Carros do futuro pelos quais vale a pena esperar: 2027–2031"
+},
+"https://www.caranddriver.com/kia/seltos": {
+"o": "2027 Kia Seltos",
+"t": "Kia Seltos 2027"
 },
 "https://www.caranddriver.com/mitsubishi/eclipse-sportback": {
 "o": "2027 Mitsubishi Eclipse Sportback",
@@ -186,10 +230,6 @@
 "https://www.caranddriver.com/news/a74710128/bring-a-trailer-most-expensive-auction-sales-2026/": {
 "o": "These Are the 10 Most Expensive Bring a Trailer Auctions of 2026",
 "t": "Estes são os 10 leilões mais caros da Bring a Trailer de 2026"
-},
-"https://www.caranddriver.com/news/a74750431/porsche-911-gt3-cup-rally-gt-kit-details/": {
-"o": "The Porsche 911 GT3 Cup Gets a Rally Kit to Take on Gravel Stages",
-"t": "O Porsche 911 GT3 Cup recebe um kit de rali para enfrentar trechos de cascalho"
 },
 "https://www.caranddriver.com/news/a74753723/volvo-850-super-touring-greatest-station-wagon-for-sale/": {
 "o": "This Might Be the Greatest Station Wagon of All Time. And It’s for Sale",
@@ -271,6 +311,14 @@
 "o": "Hyundai Reveals More Details on the 2028 Santa Fe, Including a New Trim Level",
 "t": "A Hyundai revela mais detalhes sobre o Santa Fe 2028, incluindo uma nova versão"
 },
+"https://www.caranddriver.com/news/a74805278/chevy-blazer-ev-not-getting-second-generation/": {
+"o": "Report: The Chevy Blazer EV Looks Like It Won’t Get a Second Generation",
+"t": "Notícia: Parece que o Chevy Blazer EV não terá uma segunda geração"
+},
+"https://www.caranddriver.com/news/a74805696/2027-mercedes-benz-cla-class-awd-4matic/": {
+"o": "The AWD Version of the New Mercedes-Benz CLA Hybrid Will Arrive in Mid-2027",
+"t": "A versão AWD do novo Mercedes-Benz CLA Hybrid chegará em meados de 2027"
+},
 "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
 "o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
 "t": "Testado: o Subaru Forester Wilderness Hybrid 2027 é uma combinação bem-sucedida"
@@ -287,6 +335,10 @@
 "o": "1979 Plymouth Fire Arrow Test: Shoot First, Ask Questions Later",
 "t": "Teste do Plymouth Fire Arrow 1979: atire primeiro, faça perguntas depois"
 },
+"https://www.caranddriver.com/reviews/a74772360/2027-kia-seltos-ex-test/": {
+"o": "Tested: The FWD 2027 Kia Seltos EX Prioritizes Stuff and Smoothness over Speed",
+"t": "Testado: o Kia Seltos EX 2027 com tração dianteira prioriza os recursos e a suavidade em vez da velocidade"
+},
 "https://www.caranddriver.com/reviews/comparison-test/a74735174/2027-nissan-rogue-honda-cr-v-toyota-rav4-hybrid-compact-suv-comparison-test/": {
 "o": "Tested: New Nissan Rogue Hybrid Takes on the Honda CR-V and Toyota RAV4",
 "t": "Testado: o novo Nissan Rogue Hybrid enfrenta o Honda CR-V e o Toyota RAV4"
@@ -299,22 +351,6 @@
 "o": "Mansory's Lamborghini Temerario Is Like An SV, But Way Tackier",
 "t": "O Lamborghini Temerario da Mansory é como um SV, mas muito mais cafona"
 },
-"https://www.carscoops.com/2351458/oldsmobile-cutlass-america-best-selling-car/": {
-"o": "The Oldsmobile Cutlass Was Once America's Best-Selling Car, But It All Fell Apart",
-"t": "O Oldsmobile Cutlass já foi o carro mais vendido dos Estados Unidos, mas tudo desmoronou"
-},
-"https://www.carscoops.com/2351459/why-mazda-rx-8-rotary-wankel-not-turbocharged/": {
-"o": "Why Wasn't The Mazda RX-8 Turbocharged?",
-"t": "Por que o Mazda RX-8 não tinha turbo?"
-},
-"https://www.carscoops.com/2351460/how-difficult-import-vintage-classic-nissan-skyline-gt-r/": {
-"o": "How Difficult Is It To Import Older Skyline GT-Rs?",
-"t": "Quão difícil é importar Skylines GT-R mais antigos?"
-},
-"https://www.carscoops.com/2351542/alpina-b6-3-5-s-bmw-e30-m3/": {
-"o": "Alpina's B6 3.5 S Was The Real OG M3",
-"t": "O B6 3.5 S da Alpina foi o verdadeiro M3 original"
-},
 "https://www.carscoops.com/2351674/downsides-nitrogen-filled-tires/": {
 "o": "3 Downsides Of Nitrogen-Filled Tires That Are Easy To Overlook",
 "t": "3 desvantagens dos pneus cheios de nitrogênio que são fáceis de ignorar"
@@ -322,14 +358,6 @@
 "https://www.carscoops.com/2351675/toyota-land-cruisers-expensive-alternatives-cheaper/": {
 "o": "Toyota Land Cruisers Are Expensive, But These Alternatives Cost Much Less",
 "t": "Os Toyota Land Cruisers são caros, mas essas alternativas custam muito menos"
-},
-"https://www.carscoops.com/2351676/california-lead-wheel-weight-ban-explained/": {
-"o": "Why California Banned Lead Wheel Weights (And What Replaced Them)",
-"t": "Por que a Califórnia proibiu os contrapesos de chumbo para rodas (e o que os substituiu)"
-},
-"https://www.carscoops.com/2351678/why-2003-2004-terminator-new-edge-ford-mustang-svt-cobra-rising-value/": {
-"o": "Why 2003-2004 Ford Mustang SVT Cobras Are Rising In Value",
-"t": "Por que os Ford Mustang SVT Cobra de 2003 e 2004 estão ficando mais valiosos?"
 },
 "https://www.carscoops.com/2351694/2027-nissan-leaf-higher-price-lower-range/": {
 "o": "Nissan Just Killed Its Cheapest And Longest-Range Leaf",
@@ -375,6 +403,26 @@
 "o": "Zeekr's New 009 Has Real Diamonds And Jades",
 "t": "O novo 009 da Zeekr tem diamantes e jades de verdade"
 },
+"https://www.carscoops.com/2353928/e39-bmw-m5-touring-prototype/": {
+"o": "BMW Reveals Another Stillborn M Car From Its Vault",
+"t": "A BMW revela outro carro M natimorto de seu acervo"
+},
+"https://www.carscoops.com/2353934/nissan-z-tokyo-auto-salon/": {
+"o": "Nissan Heads To The Tokyo Auto Show With The Perfect Fairlady Z",
+"t": "A Nissan vai ao Salão do Automóvel de Tóquio com o Fairlady Z perfeito"
+},
+"https://www.carscoops.com/2357778/toyota-corolla-next-gen-video-contest/": {
+"o": "Toyota Gave This Next-Gen Corolla Video Its Blessing, But It's Not What You Think",
+"t": "A Toyota deu sua bênção a este vídeo do Corolla de última geração, mas não é o que você está pensando"
+},
+"https://www.carscoops.com/2357868/toyota-celica-wrc-tokyo-auto-salon/": {
+"o": "Toyota's Celica WRC Car Is Launching Next Month",
+"t": "O carro Celica WRC da Toyota será lançado no mês que vem"
+},
+"https://www.carscoops.com/2358104/deadly-gases-ford-escape-bronco-sport-recall/": {
+"o": "Deadly Gases Could Seep Into Ford Escape And Bronco Sport, Even As They're Being Driven",
+"t": "Gases letais podem se infiltrar no Ford Escape e no Bronco Sport, mesmo enquanto estão sendo dirigidos"
+},
 "https://www.motor1.com/news/819816/nissan-skyline-coupe-rendering/": {
 "o": "This Is The Nissan Skyline Coupe Fans Actually Want",
 "t": "Este é o Nissan Skyline Coupé que os fãs realmente querem"
@@ -387,33 +435,9 @@
 "o": "This 1981 Corvette Sat In A Garage For Years. Then It Was Brought Back To Life",
 "t": "Este Corvette de 1981 ficou parado em uma garagem por anos. Então, foi trazido de volta à vida"
 },
-"https://www.motor1.com/news/820024/honda-gm-partnership-prologue-ev/": {
-"o": "Honda Ends 25-Year GM Partnership As Prologue Dies",
-"t": "Honda encerra parceria de 25 anos com a GM com o fim do Prologue"
-},
-"https://www.motor1.com/news/820047/gm-toyota-q4-sales-gap/": {
-"o": "GM And Toyota Head For A Tight Sales Race As 2026 Comes To A Close",
-"t": "GM e Toyota se preparam para uma disputa acirrada de vendas no final de 2026"
-},
-"https://www.motor1.com/news/820050/lamborghini-murcielago-25th-anniversary/": {
-"o": "Lamborghini Murciélago: The Last Of The Analog V12 Supercars Turns 25",
-"t": "Lamborghini Murciélago: o último dos supercarros V12 analógicos completa 25 anos"
-},
-"https://www.motor1.com/news/820051/hayden-paddon-impreza-wrc-tribute/": {
-"o": "Subaru’s Iconic WRC Impreza Returns In Stunning New Replica",
-"t": "O icônico Impreza WRC da Subaru retorna em uma nova réplica impressionante"
-},
-"https://www.motor1.com/news/820052/michael-schumacher-bugatti-eb110-auction/": {
-"o": "Michael Schumacher's One-Of-A-Kind Bugatti EB110 Is Heading To Auction",
-"t": "O Bugatti EB110 único de Michael Schumacher vai a leilão"
-},
-"https://www.motor1.com/news/820053/china-recall-figure-explained/": {
-"o": "China Records 10.8 Million Vehicle Recalls In 2026, Tesla Accounts For 53 Percent",
-"t": "A China registra 10,8 milhões de recalls de veículos em 2026, sendo 53% da Tesla"
-},
-"https://www.motor1.com/news/820055/toyota-previa-teaser-revival/": {
-"o": "Toyota’s Iconic Egg-Shaped Minivan Could Return As An Electric Vehicle",
-"t": "A icônica minivan em forma de ovo da Toyota pode voltar como um veículo elétrico"
+"https://www.motor1.com/news/820026/corvair-flat-six-teardown/": {
+"o": "He Bought A 60-Year-Old Chevy Engine For $100. What He Found Inside Was Wild",
+"t": "Ele comprou um motor de Chevy de 60 anos por US$ 100. O que ele encontrou dentro foi inacreditável"
 },
 "https://www.motor1.com/news/820057/cadillac-escalade-sxr-power/": {
 "o": "This 1,000-HP Supercharged Cadillac Escalade Is Limited To Just 50 Units",
@@ -450,5 +474,25 @@
 "https://www.motor1.com/news/820169/porsche-718-boxster-gts-electric/": {
 "o": "Porsche Confirms 718 GTS Badge For Electric Boxster In Final Teaser",
 "t": "Porsche confirma o emblema 718 GTS para o Boxster elétrico no teaser final"
+},
+"https://www.motor1.com/news/820182/mini-recall-cluster-fault/": {
+"o": "BMW Recalls 106,000 Minis Over Instrument Panel Failure",
+"t": "A BMW faz recall de 106 mil Minis devido a falha no painel de instrumentos"
+},
+"https://www.motor1.com/news/820200/porsche-911-big-changes-2027/": {
+"o": "Porsche Has Big Plans For The 911, With Three New Models Coming In 2027: Report",
+"t": "A Porsche tem grandes planos para o 911, com três novos modelos chegando em 2027: relatório"
+},
+"https://www.motor1.com/news/820203/romulus-predator-supercar-reborn-2027/": {
+"o": "A Forgotten 1990s Supercar Is Coming Back With 1,200 Horsepower",
+"t": "Um supercarro esquecido dos anos 1990 está voltando com 1.200 cavalos de potência"
+},
+"https://www.motor1.com/news/820223/mazda-cx3-hybrid-2027-report/": {
+"o": "Mazda's Smallest SUV Could Return With Hybrid Power",
+"t": "O menor SUV da Mazda pode voltar com motor híbrido"
+},
+"https://www.motor1.com/news/820243/bugatti-veyron-frank-heyl-custom-instagram-videos/": {
+"o": "Bugatti's Design Boss Has Been Showing Off His Custom Veyron. It's Gorgeous",
+"t": "O chefe de design da Bugatti tem exibido seu Veyron personalizado. Ele é lindo."
 }
 }
