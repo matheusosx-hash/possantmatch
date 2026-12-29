@@ -147,6 +147,10 @@
 "o": "How Much Charging Time Do You Need For A 1,000-Mile Winter Road Trip? Not Much, Apparently",
 "t": "Quanto tempo de carregamento você precisa para uma viagem de carro de 1.600 km no inverno? Aparentemente, não muito."
 },
+"https://insideevs.com/news/819748/volkswagen-id-up-every1-ev-name-official/": {
+"o": "Volkswagen ID. Up: VW’s $22,000 EV With Rivian Software Has A Name",
+"t": "Volkswagen ID. Up: o veículo elétrico da VW de US$ 22 mil com software da Rivian tem um nome"
+},
 "https://insideevs.com/news/819849/tesla-model-3-model-y-vehicle-to-load-europe/": {
 "o": "Tesla’s Model Y And Model 3 Can Now Power Appliances In Europe",
 "t": "O Model Y e o Model 3 da Tesla agora podem alimentar aparelhos na Europa"
@@ -198,6 +202,10 @@
 "https://insideevs.com/news/820235/sales-leapmotor-one-million-china/": {
 "o": "Leapmotor Was A Tiny Chinese Startup. Now It Has A Partnership With Stellantis And A Million Annual Sales",
 "t": "A Leapmotor era uma pequena startup chinesa. Agora, ela tem uma parceria com a Stellantis e vende um milhão de veículos por ano"
+},
+"https://insideevs.com/news/820257/waymo-pennsilvania-philadelphia-pittsburgh-next/": {
+"o": "Waymo Is Bringing Its Driverless Taxis to Pennsylvania. Winter Weather Will Be the Real Test",
+"t": "A Waymo está levando seus táxis autônomos para a Pensilvânia. O clima de inverno será o verdadeiro teste"
 },
 "https://www.caranddriver.com/audi/q9": {
 "o": "2027 Audi Q9",
@@ -327,6 +335,10 @@
 "o": "The AWD Version of the New Mercedes-Benz CLA Hybrid Will Arrive in Mid-2027",
 "t": "A versão AWD do novo Mercedes-Benz CLA Hybrid chegará em meados de 2027"
 },
+"https://www.caranddriver.com/news/a74805924/volkswagen-id-up-name-announced/": {
+"o": "Volkswagen Revives the Up Nameplate for Its Tiniest Electric City Car",
+"t": "A Volkswagen resgata o nome Up para seu menor carro elétrico urbano"
+},
 "https://www.caranddriver.com/news/a74805967/toyota-solid-state-batteries-on-track-2027-2028/": {
 "o": "Toyota Plans to Start Producing Solid-State Batteries as Soon as 2027",
 "t": "A Toyota planeja começar a produzir baterias de estado sólido já em 2027"
@@ -359,18 +371,6 @@
 "o": "Mansory's Lamborghini Temerario Is Like An SV, But Way Tackier",
 "t": "O Lamborghini Temerario da Mansory é como um SV, mas muito mais cafona"
 },
-"https://www.carscoops.com/2351694/2027-nissan-leaf-higher-price-lower-range/": {
-"o": "Nissan Just Killed Its Cheapest And Longest-Range Leaf",
-"t": "A Nissan acabou de descontinuar seu Leaf mais barato e de maior autonomia"
-},
-"https://www.carscoops.com/2351762/vehicles-that-can-last-300000-miles/": {
-"o": "If You Want 300,000 Miles Out Of Your Vehicle, These Are Your Best Bet",
-"t": "Se você quiser que seu veículo rode 300 mil milhas, estas são suas melhores opções"
-},
-"https://www.carscoops.com/2351763/cadillac-mosler-twinstar-16-cylinders/": {
-"o": "You Could Buy A Brand-New 16-Cylinder Cadillac In The '90s, But It Was Weird",
-"t": "Você podia comprar um Cadillac 16 cilindros novinho em folha nos anos 90, mas era estranho"
-},
 "https://www.carscoops.com/2351765/dct-vs-traditional-automatic-transmission-differences/": {
 "o": "What Are The Differences Between Dual Clutch And Traditional Automatic Transmissions?",
 "t": "Quais são as diferenças entre a transmissão de dupla embreagem e a transmissão automática tradicional?"
@@ -378,14 +378,6 @@
 "https://www.carscoops.com/2351771/alfa-romeo-tonale-police-car-update/": {
 "o": "Police Said The Tonale Couldn't Handle Pursuits, So Alfa Romeo Fixed It",
 "t": "A polícia disse que o Tonale não conseguia fazer perseguições, então a Alfa Romeo resolveu o problema"
-},
-"https://www.carscoops.com/2351841/porsche-911-gt3-cup-rally-car-kit/": {
-"o": "This Kit Turns Retired Porsche Race Cars Into Road-Legal Rally Monsters",
-"t": "Este kit transforma carros de corrida Porsche aposentados em monstros de rali homologados para uso em vias públicas"
-},
-"https://www.carscoops.com/2352302/when-should-someone-stop-driving/": {
-"o": "The Warning Signs That Mean It May Be Time To Stop Driving",
-"t": "Os sinais de alerta de que pode ser hora de parar de dirigir"
 },
 "https://www.carscoops.com/2352406/how-horsepower-increased-nissan-skyline-gt-r-since-1969-debut/": {
 "o": "How Much The Nissan Skyline GT-R's Horsepower Has Risen Since Its 1969 Debut",
@@ -415,6 +407,10 @@
 "o": "Nissan Heads To The Tokyo Auto Show With The Perfect Fairlady Z",
 "t": "A Nissan vai ao Salão do Automóvel de Tóquio com o Fairlady Z perfeito"
 },
+"https://www.carscoops.com/2357752/porsche-boxster-electric-launch/": {
+"o": "Porsche Set To Unwrap Its Electric Boxster February 23",
+"t": "Porsche se prepara para lançar seu Boxster elétrico em 23 de fevereiro"
+},
 "https://www.carscoops.com/2357778/toyota-corolla-next-gen-video-contest/": {
 "o": "Toyota Gave This Next-Gen Corolla Video Its Blessing, But It's Not What You Think",
 "t": "A Toyota deu sua bênção a este vídeo do Corolla de última geração, mas não é o que você está pensando"
@@ -431,41 +427,25 @@
 "o": "This Trio Of Porsche Halo Cars Are A Little Late For Halloween",
 "t": "Este trio de carros icônicos da Porsche chegou um pouco tarde para o Halloween"
 },
-"https://www.motor1.com/news/819816/nissan-skyline-coupe-rendering/": {
-"o": "This Is The Nissan Skyline Coupe Fans Actually Want",
-"t": "Este é o Nissan Skyline Coupé que os fãs realmente querem"
+"https://www.carscoops.com/2358541/toyota-could-supply-nissan-hybrids/": {
+"o": "Toyota Could Supply Long-Time Rival Nissan With Its Hybrids: Report",
+"t": "A Toyota pode fornecer seus híbridos à sua rival de longa data, a Nissan: relatório"
 },
-"https://www.motor1.com/news/819951/gordon-ramsay-ford-mustang-gtd/": {
-"o": "Gordon Ramsay Just Added A $380,000 Mustang To His Car Collection",
-"t": "Gordon Ramsay acaba de adicionar um Mustang de US$ 380 mil à sua coleção de carros"
+"https://www.carscoops.com/2358553/fiat-teases-small-car-brussels-motor-show-2027/": {
+"o": "Fiat Teases Yet Another Small Car For Brussels Debut",
+"t": "A Fiat apresenta mais um carro compacto para o lançamento em Bruxelas"
 },
-"https://www.motor1.com/news/819959/1981-corvette-detailing-revival/": {
-"o": "This 1981 Corvette Sat In A Garage For Years. Then It Was Brought Back To Life",
-"t": "Este Corvette de 1981 ficou parado em uma garagem por anos. Então, foi trazido de volta à vida"
+"https://www.carscoops.com/2358565/first-tesla-cybercab-delivery/": {
+"o": "First Tesla Cybercab 'Customer' Takes Delivery Of Car He Can't Drive",
+"t": "O primeiro \"cliente\" do Tesla Cybercab recebe um carro que não pode dirigir"
+},
+"https://www.carscoops.com/2358573/50-years-f-series-ford-best-selling-truck/": {
+"o": "Ford F-Series Celebrates 50 Years As America's Best-Selling Pickup",
+"t": "A Ford F-Series comemora 50 anos como a picape mais vendida dos Estados Unidos"
 },
 "https://www.motor1.com/news/820026/corvair-flat-six-teardown/": {
 "o": "He Bought A 60-Year-Old Chevy Engine For $100. What He Found Inside Was Wild",
 "t": "Ele comprou um motor de Chevy de 60 anos por US$ 100. O que ele encontrou dentro foi inacreditável"
-},
-"https://www.motor1.com/news/820060/1981-chevrolet-corvette-restoration/": {
-"o": "Mom Surprises Son With Dream Corvette Cleaned After Years",
-"t": "Mãe surpreende o filho com o Corvette dos sonhos dele, que foi limpo depois de anos"
-},
-"https://www.motor1.com/news/820061/porsche-969-turbo-rinspeed-storia/": {
-"o": "This Porsche 911 Turbo Looks Like A Ferrari Testarossa In Disguise",
-"t": "Este Porsche 911 Turbo parece uma Ferrari Testarossa disfarçada"
-},
-"https://www.motor1.com/news/820118/renault-alpine-a390-inverter-recall/": {
-"o": "Alpine Recalls 2,200 A390 EVs Over Fire Risk, Tells Owners To Stop Driving",
-"t": "A Alpine faz recall de 2.200 veículos elétricos A390 devido a risco de incêndio e orienta os proprietários a pararem de dirigir"
-},
-"https://www.motor1.com/news/820122/lamborghini-diablo-gt-barn-find/": {
-"o": "This Forgotten Lamborghini Diablo GT Is A $2 Million Barn Find",
-"t": "Esta Lamborghini Diablo GT esquecida é um achado de celeiro de US$ 2 milhões"
-},
-"https://www.motor1.com/news/820134/chevy-blazer-ev-future/": {
-"o": "Chevy Blazer EV Future In Doubt After 79 Percent Sales Plunge",
-"t": "Futuro do Chevy Blazer EV em dúvida após queda de 79% nas vendas"
 },
 "https://www.motor1.com/news/820144/japan-driverless-car-rules-tesla/": {
 "o": "Tesla Cybercab Gets Regulatory Boost As Japan Drops Steering Wheel Rules",
@@ -495,8 +475,32 @@
 "o": "Mazda's Smallest SUV Could Return With Hybrid Power",
 "t": "O menor SUV da Mazda pode voltar com motor híbrido"
 },
+"https://www.motor1.com/news/820237/ford-fseries-best-selling-truck-2026/": {
+"o": "Ford F-Series Is Still America's Best-Selling Truck After 50 Years",
+"t": "A Ford F-Series ainda é a caminhonete mais vendida dos Estados Unidos depois de 50 anos"
+},
 "https://www.motor1.com/news/820243/bugatti-veyron-frank-heyl-custom-instagram-videos/": {
 "o": "Bugatti's Design Boss Has Been Showing Off His Custom Veyron. It's Gorgeous",
 "t": "O chefe de design da Bugatti tem exibido seu Veyron personalizado. Ele é lindo."
+},
+"https://www.motor1.com/news/820284/kia-sportage-redesign-timing/": {
+"o": "Kia's Compact SUV Could Already Be Getting A Major Overhaul",
+"t": "O SUV compacto da Kia já pode estar passando por uma grande reformulação"
+},
+"https://www.motor1.com/news/820291/koenigsegg-sadairs-spear-lap-record/": {
+"o": "Koenigsegg Sadair’s Spear Sets New Top Gear Lap Record, Beating The Valkyrie",
+"t": "O Koenigsegg Jesko Absolut estabelece novo recorde de volta no Top Gear, superando o Valkyrie"
+},
+"https://www.motor1.com/news/820302/ram-airbag-recall-trucks/": {
+"o": "Ram Recalls Over 62,000 Trucks Over Potentially Rupturing Airbags",
+"t": "A Ram faz recall de mais de 62 mil caminhonetes devido a airbags com risco de rompimento"
+},
+"https://www.motor1.com/news/820310/suzuki-hayabusa-concept-history/": {
+"o": "The Suzuki Hayabusa Prototype Was A 1,200-Pound Gullwing Sports Car",
+"t": "O protótipo da Suzuki Hayabusa era um carro esportivo com portas tipo asa de gaivota e 544 quilos"
+},
+"https://www.motor1.com/news/820315/volkswagen-id-up-electric-city/": {
+"o": "Volkswagen's New Budget EV Brings Back A Familiar Name",
+"t": "O novo veículo elétrico econômico da Volkswagen traz de volta um nome familiar"
 }
 }
