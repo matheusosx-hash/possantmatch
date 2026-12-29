@@ -124,7 +124,8 @@
       "pais": "INT",
       "licenca": "link",
       "max_itens": 6,
-      "ativo": true
+      "ativo": true,
+      "peso": 1
     },
     {
       "nome": "InsideEVs",
@@ -133,7 +134,8 @@
       "pais": "INT",
       "licenca": "link",
       "max_itens": 6,
-      "ativo": true
+      "ativo": true,
+      "peso": 1
     },
     {
       "nome": "Electrek",
@@ -144,7 +146,8 @@
       "max_itens": 5,
       "excluir": "mining|e-?bikes?|scooter|solar|powerwall|home batter|energy storage|boat|ebike|electric bike|motorcycle|motorbike|podcast|deals?\\b|green deals",
       "ativo": true,
-      "filtro": "\\b(evs?|cars?|suvs?|sedan|hatch|pickup|trucks?|tesla|byd|kia|hyundai|bmw|ford|chevy|gm|toyota|volvo|rivian|lucid|slate|porsche|audi|mercedes|volkswagen|vw|nissan|honda|xiaomi|charging|charger|autopilot|robotaxi)\\b"
+      "filtro": "\\b(evs?|cars?|suvs?|sedan|hatch|pickup|trucks?|tesla|byd|kia|hyundai|bmw|ford|chevy|gm|toyota|volvo|rivian|lucid|slate|porsche|audi|mercedes|volkswagen|vw|nissan|honda|xiaomi|charging|charger|autopilot|robotaxi)\\b",
+      "peso": 1
     },
     {
       "nome": "Car and Driver",
@@ -154,7 +157,8 @@
       "licenca": "link",
       "max_itens": 6,
       "ativo": true,
-      "excluir": "^view .*photos|^photos?\\b|^see photos|gallery"
+      "excluir": "^view .*photos|^photos?\\b|^see photos|gallery",
+      "peso": 1
     },
     {
       "nome": "Carscoops",
@@ -163,7 +167,8 @@
       "pais": "INT",
       "licenca": "link",
       "max_itens": 5,
-      "ativo": true
+      "ativo": true,
+      "peso": 1
     },
     {
       "nome": "NHTSA (governo dos EUA)",
@@ -173,7 +178,8 @@
       "licenca": "domínio público",
       "max_itens": 5,
       "ativo": false,
-      "nota": "nhtsa.gov responde 403 (Akamai) a acesso automatizado em 21/12/2026; Autoblog (403) e Mobiauto (sem RSS) também descartados."
+      "nota": "nhtsa.gov responde 403 (Akamai) a acesso automatizado em 21/12/2026; Autoblog (403) e Mobiauto (sem RSS) também descartados.",
+      "peso": 1
     },
     {
       "nome": "InsideEVs Brasil",
@@ -281,6 +287,106 @@
       "pais": "BR",
       "licenca": "link",
       "max_itens": 8,
+      "ativo": true
+    },
+    {
+      "nome": "Autocar (Reino Unido)",
+      "url": "https://www.autocar.co.uk/rss",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 6,
+      "peso": 1.2,
+      "ativo": true
+    },
+    {
+      "nome": "CarExpert (Austrália)",
+      "url": "https://www.carexpert.com.au/feed",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 4,
+      "peso": 0.7,
+      "ativo": true
+    },
+    {
+      "nome": "CarNewsChina",
+      "url": "https://carnewschina.com/feed/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 6,
+      "peso": 1.1,
+      "ativo": true
+    },
+    {
+      "nome": "Paul Tan (Malásia)",
+      "url": "https://paultan.org/feed/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 4,
+      "peso": 0.6,
+      "ativo": true
+    },
+    {
+      "nome": "Electrive",
+      "url": "https://www.electrive.com/feed/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 4,
+      "peso": 0.8,
+      "ativo": true
+    },
+    {
+      "nome": "CnEVPost (China)",
+      "url": "https://cnevpost.com/feed/",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 6,
+      "peso": 1,
+      "ativo": true
+    },
+    {
+      "nome": "The Drive (EUA)",
+      "url": "https://www.thedrive.com/feed",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 5,
+      "peso": 1,
+      "ativo": true
+    },
+    {
+      "nome": "Auto Express (Reino Unido)",
+      "url": "https://www.autoexpress.co.uk/feed/all",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 6,
+      "peso": 1.1,
+      "ativo": true
+    },
+    {
+      "nome": "Jalopnik (EUA)",
+      "url": "https://www.jalopnik.com/rss",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 4,
+      "peso": 0.8,
+      "ativo": true
+    },
+    {
+      "nome": "RushLane (Índia)",
+      "url": "https://www.rushlane.com/feed",
+      "tipo": "rss",
+      "pais": "INT",
+      "licenca": "link",
+      "max_itens": 4,
+      "peso": 0.6,
       "ativo": true
     }
   ]
