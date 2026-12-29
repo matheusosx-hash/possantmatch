@@ -3,10 +3,11 @@
 
 Lê fontes.json, baixa cada feed RSS/Atom/RDF (15 s por feed; falha de um não
 derruba os outros), filtra, limpa HTML, remove duplicados/patrocinados/antigos,
-traduz títulos internacionais (MyMemory, sem chave, com cache por URL) e grava
-noticias.json ao lado deste arquivo. Se os itens não mudaram, o arquivo não é
+mantém os títulos do mundo no inglês original, ordena essas notícias por
+relevância (campo "relev", 1 = mais relevante) e grava noticias.json ao lado deste arquivo. Se os itens não mudaram, o arquivo não é
 reescrito (o commit do GitHub Action só acontece quando há novidade).
 """
+import http.client
 import datetime as dt
 import gzip
 import hashlib
@@ -18,7 +19,6 @@ import ssl
 import sys
 import time
 import unicodedata
-import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zlib
@@ -27,15 +27,13 @@ from email.utils import parsedate_to_datetime
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ARQ_FONTES = os.path.join(AQUI, "fontes.json")
 ARQ_SAIDA = os.path.join(AQUI, "noticias.json")
-ARQ_CACHE = os.path.join(AQUI, "cache_trad.json")
 
 TIMEOUT = 15
 MAX_ITENS = 160
-MAX_INT = 45                 # teto de itens internacionais, para o Brasil não sumir
+MAX_INT = 90                 # notícias do mundo, à parte das do Brasil
 MAX_DIAS = 21
 MAX_RESUMO = 200
 MAX_RESUMO_CC = 300          # Agência Brasil (CC BY 4.0) pode um pouco mais
-MAX_TRAD_POR_RODADA = 60     # protege o limite diário anônimo do MyMemory
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126 Safari/537.36 PossantMatchNoticias/1.0")
 
@@ -68,8 +66,6 @@ NS = {
 MESES_PT = {"jan": "Jan", "fev": "Feb", "mar": "Mar", "abr": "Apr", "mai": "May",
             "jun": "Jun", "jul": "Jul", "ago": "Aug", "set": "Sep", "out": "Oct",
             "nov": "Nov", "dez": "Dec"}
-DIAS_PT = {"seg": "Mon", "ter": "Tue", "qua": "Wed", "qui": "Thu", "sex": "Fri",
-           "sab": "Sat", "sáb": "Sat", "dom": "Sun"}
 
 
 def _contexto_ssl():
@@ -99,7 +95,7 @@ def sem_acento(s):
 
 
 def norm_titulo(s):
-    return re.sub(r"[^a-z0-9]+", " ", sem_acento(s)).strip()
+    return re.sub(r"[\W_]+", " ", sem_acento(s)).strip()
 
 
 def limpa_html(s):
@@ -128,6 +124,17 @@ def corta(s, n):
 
 
 def baixa(url, timeout=TIMEOUT):
+    """Conexão que cai no meio ganha mais duas tentativas; recusa do site (HTTPError) não."""
+    for i in range(3):
+        try:
+            return _baixa(url, timeout)
+        except (http.client.HTTPException, ConnectionError):
+            if i == 2:
+                raise
+            time.sleep(2)
+
+
+def _baixa(url, timeout=TIMEOUT):
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
         "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
@@ -184,11 +191,9 @@ def le_data(s):
     except (TypeError, ValueError, IndexError):
         d = None
     if d is None:
-        t = s
+        t = re.sub(r"^[^\W\d]+\.?,\s*", "", s)
         for pt, en in MESES_PT.items():
             t = re.sub(r"\b%s\w*\b" % pt, en, t, flags=re.I)
-        for pt, en in DIAS_PT.items():
-            t = re.sub(r"^%s\w*" % pt, en, t, flags=re.I)
         try:
             d = parsedate_to_datetime(t)
         except (TypeError, ValueError, IndexError):
@@ -276,54 +281,103 @@ def carrega_json(caminho, padrao):
         return padrao
 
 
-class Tradutor:
-    URL = "https://api.mymemory.translated.net/get"
+# ---------------- notícias do mundo (em inglês): assunto e relevância ----------------
+MARCAS = {k: k for k in (
+    "toyota honda nissan mazda subaru suzuki mitsubishi lexus infiniti acura hyundai kia genesis "
+    "volkswagen audi porsche bmw mercedes opel mini ford chevrolet cadillac gmc buick tesla rivian lucid "
+    "jeep dodge chrysler ram fiat peugeot citroen renault dacia alpine abarth lancia maserati ferrari "
+    "lamborghini bugatti bentley mclaren jaguar volvo polestar skoda seat cupra byd nio xpeng zeekr geely "
+    "chery gwm haval xiaomi leapmotor omoda jaecoo avatr aito deepal denza changan saic hongqi stellantis "
+    "smart togg vinfast foton isuzu daihatsu proton perodua vauxhall pagani koenigsegg waymo tata mahindra").split()}
+MARCAS.update({"vw": "volkswagen", "gm": "chevrolet", "chevy": "chevrolet", "corvette": "chevrolet",
+               "mg": "saic", "rolls": "rolls-royce", "aston": "aston-martin", "alfa": "alfa-romeo",
+               "defender": "land-rover", "rover": "land-rover", "cybercab": "tesla", "cybertruck": "tesla"})
+GRANDES = set("toyota honda volkswagen hyundai kia ford chevrolet tesla byd bmw mercedes audi renault fiat "
+              "peugeot jeep nissan volvo porsche ferrari stellantis xiaomi geely gwm chery".split())
+RE_CARRO_MUNDO = re.compile(
+    r"\b(cars?|suvs?|crossovers?|sedans?|hatch\w*|wagons?|coupes?|roadster|supercars?|hypercars?|pick-?ups?|trucks?|"
+    r"vehicles?|drivers?|driving|motorists?|auto(s|makers?|motive)?|evs?|phevs?|hybrids?|robotaxis?|petrol|diesel|"
+    r"gas prices|tires?|tyres?|charg(er|ers|ing)|v6|v8|v12|horsepower|awd)\b")
+RE_FORA = re.compile(r"\b(motorcycles?|motorbikes?|scooters?|\d{2,3}cc|e-?bikes?|bicycles?|lawn ?mowers?|obituary|lego|"
+                     r"hot wheels|toys?|quiz|podcast|newsletter|gift guide|black friday|prime day|power stations?|solar generators?)\b|"
+                     r"deal of the day|green deals|best deals|% off|coupon|qotw")
+RE_LANC = re.compile(r"\b(reveal\w*|unveil\w*|debut\w*|launch\w*|teas\w+|facelift\w*|spied|spy shots?|first look|"
+                     r"all-new|concept|official(ly)?|confirm\w*|will be called)\b")
+RE_SEG = re.compile(r"\b(recall\w*|nhtsa|euro ncap|crash tests?|investigation|probe|fire risk|defects?)\b")
+RE_NEGOCIO = re.compile(r"\b(sales|tariffs?|factory|plant|production|exports?|ban|bans|banned|subsid\w+|emissions|"
+                        r"batter(y|ies)|autonomous|self-driving|robotaxis?|merger|bankrupt\w*|layoffs?)\b")
+RE_FORTE = re.compile(r"\b(world'?s? first|record|biggest|best-selling|ends? production|discontinu\w*|bankrupt\w*|"
+                      r"merger|acqui(res?|red|sition)|tariffs?|recalls?|ban(s|ned)?)\b")
+RE_FRACO = re.compile(r"\b(review|reviewed|gallery|auction\w*|for sale|bring a trailer|police|cops?|arrest\w*|stolen|thief|thieves|"
+                      r"crashe[sd]|would you|dealer(ship)?|barn find|restor\w+|nostalg\w*|podcast|used|lease|worst|quiz|"
+                      r"f1|formula 1|nascar|motogp|wec|rally|le mans|dakar|verstappen|hamilton|how to|things to know)\b|\?$|\$\d{1,2},\d{3}\b")
+STOP = set("the and for with from this that its new will your you are was has have can what why how when who car cars suv "
+           "suvs truck trucks electric hybrid first more than but not all just gets get could may into over about after "
+           "year years price prices sales range battery model models plug-in ev evs phev awd china chinese europe european "
+           "american america review test drive driven here 2025 2026 2027 2028 2029 most best back next long wheel luxury "
+           "sports sport edition world global family pickup sedan crossover coupe launch launches recall recalls production "
+           "debuts revealed official brand auto look looks like makes make made still only sold every now down brings name "
+           "their they off out one two three gen variant market".split())
 
-    def __init__(self):
-        self.cache = carrega_json(ARQ_CACHE, {})
-        self.bloqueado = False
-        self.falhas = 0
-        self.feitas = 0
-        self.do_cache = 0
 
-    def _falhou(self):
-        # insiste em até 3 falhas (com pausa) antes de desistir nesta rodada
-        self.falhas += 1
-        self.bloqueado = self.falhas >= 3
-        time.sleep(4)
+def marcas_de(titulo):
+    return {MARCAS[w] for w in re.findall(r"\b[a-z]+\b", sem_acento(titulo)) if w in MARCAS}
 
-    def traduz(self, url, titulo):
-        c = self.cache.get(url)
-        if c and c.get("o") == titulo and c.get("t"):
-            self.do_cache += 1
-            return c["t"], True
-        if self.bloqueado or self.feitas >= MAX_TRAD_POR_RODADA:
-            return titulo, False
-        q = urllib.parse.urlencode({"q": titulo[:450], "langpair": "en|pt-BR"})
-        try:
-            req = urllib.request.Request(self.URL + "?" + q, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=TIMEOUT, context=SSL_CTX) as r:
-                j = json.loads(r.read().decode("utf-8"))
-            self.feitas += 1
-            t = html.unescape(((j.get("responseData") or {}).get("translatedText") or "")).strip()
-            if j.get("quotaFinished") or str(j.get("responseStatus")) != "200" \
-                    or not t or "MYMEMORY WARNING" in t.upper() or "QUERY LENGTH LIMIT" in t.upper():
-                self._falhou()
-                log("  tradução indisponível:", j.get("responseDetails") or t[:120])
-                return titulo, False
-            time.sleep(0.3)
-            self.cache[url] = {"o": titulo, "t": t}
-            return t, True
-        except Exception as e:  # noqa: BLE001
-            self._falhou()
-            log("  tradução falhou:", repr(e)[:160])
-            return titulo, False
 
-    def salva(self, urls_vivas):
-        # mantém só traduções de itens ainda presentes nos feeds (cache não cresce sem fim)
-        novo = {u: v for u, v in self.cache.items() if u in urls_vivas}
-        with open(ARQ_CACHE, "w", encoding="utf-8") as f:
-            json.dump(novo, f, ensure_ascii=False, indent=0, sort_keys=True)
+def fala_de_carro(titulo):
+    """Feeds do mundo misturam assuntos: só passa título sobre carro."""
+    t = sem_acento(titulo)
+    return not RE_FORA.search(t) and bool(marcas_de(titulo) or RE_CARRO_MUNDO.search(t))
+
+
+def palavras_chave(titulo):
+    t = re.sub(r"[’']s\b", "", sem_acento(titulo))
+    out = {w.strip(".-") for w in re.findall(r"[a-z0-9][a-z0-9.\-]*", t)}
+    return {w for w in out if (len(w) > 2 or w in ("up", "id")) and not w.isdigit() and w not in STOP and w not in MARCAS}
+
+
+def ordena_mundo(itens, por_nome, agora):
+    """Relevância = quantos sites deram o mesmo assunto + novidade + peso do assunto, da marca
+    e da fonte. Depois alterna fontes e marcas, e não repete o mesmo assunto no topo."""
+    for it in itens:
+        it["_m"], it["_n"] = marcas_de(it["titulo"]), palavras_chave(it["titulo"])
+    for it in itens:
+        fontes, it["_irmaos"] = {it["fonte"]}, set()
+        for o in itens:
+            if o is it or abs((o["_d"] - it["_d"]).total_seconds()) > 3 * 86400:
+                continue
+            comuns = it["_n"] & o["_n"]
+            if it["_m"] & o["_m"] and (len(comuns) >= 2 or any(re.search(r"\d", w) or w in ("up", "id") for w in comuns)):
+                fontes.add(o["fonte"])
+                it["_irmaos"].add(o["id"])
+        it["sites"] = len(fontes)
+        t = sem_acento(it["titulo"])
+        horas = max(0.0, (agora - it["_d"]).total_seconds() / 3600)
+        p = 5 * 0.5 ** (horas / 30) + 1.5 * min(4, it["sites"] - 1)
+        p += float(por_nome.get(it["fonte"], {}).get("peso", 1))
+        p += 0.8 if it["_m"] & GRANDES else (0.3 if it["_m"] else 0)
+        p += 0.9 if RE_LANC.search(t) or RE_SEG.search(t) else 0
+        p += 0.6 if RE_NEGOCIO.search(t) else 0
+        p += 1.0 if RE_FORTE.search(t) else 0
+        p -= 2.2 if RE_FRACO.search(t) else 0
+        it["_p"] = p
+    resto, saida = list(itens), []
+    while resto:
+        ult, postos = saida[-8:], {x["id"] for x in saida}
+
+        def nota(x):
+            return (x["_p"] - 0.9 * sum(y["fonte"] == x["fonte"] for y in ult)
+                    - 0.7 * sum(bool(y["_m"] & x["_m"]) for y in ult)
+                    - (6 if x["_irmaos"] & postos else 0))
+        m = max(resto, key=nota)
+        resto.remove(m)
+        saida.append(m)
+    for i, it in enumerate(saida, 1):
+        it["relev"] = i
+    for it in saida:
+        for k in ("_m", "_n", "_p", "_irmaos"):
+            it.pop(k, None)
+    return saida
 
 
 def coleta():
@@ -331,7 +385,7 @@ def coleta():
     agora = dt.datetime.now(dt.timezone.utc)
     limite = agora - dt.timedelta(days=MAX_DIAS)
     re_patro = re.compile(PATROCINADO)
-    candidatos, urls_vivas, relatorio = [], set(), []
+    candidatos, relatorio = [], []
 
     for f in cfg.get("fontes", []):
         if not f.get("ativo", True):
@@ -354,7 +408,6 @@ def coleta():
                 link = (b["url"] or "").strip()
                 if not titulo or not link.startswith("http"):
                     continue
-                urls_vivas.add(link)
                 d = le_data(b["data"])
                 if d is None or d < limite or d > agora + dt.timedelta(hours=6):
                     continue
@@ -368,6 +421,8 @@ def coleta():
                     no_texto = {m.group(0) for m in re_filtro.finditer(sem_acento(resumo_cheio[:300]))}
                     if not no_titulo and len(no_texto) < 2:
                         continue
+                if f.get("pais") == "INT" and not fala_de_carro(titulo):
+                    continue
                 if re_excl and re_excl.search(sem_acento(titulo + " " + " ".join(b["cats"]))):
                     continue
                 cc = f.get("licenca") == "CC BY 4.0"
@@ -384,7 +439,6 @@ def coleta():
                     "data": d.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
                     "licenca": "CC BY 4.0" if cc else "link",
                     "imagem": b["imagem"] or None,
-                    "traduzido": False,
                     "_d": d,
                 })
             aceitos.sort(key=lambda x: x["_d"], reverse=True)
@@ -408,7 +462,9 @@ def coleta():
                 and not re_patro.search(sem_acento(it.get("titulo", ""))) \
                 and not (it["fonte"] in excl_por_fonte
                          and excl_por_fonte[it["fonte"]].search(sem_acento(it.get("titulo", "")).lower())):
-            velho = dict(it)
+            velho = {k: v for k, v in it.items() if k not in ("traduzido", "titulo_original", "relev", "sites", "temas")}
+            if it.get("titulo_original"):
+                velho["titulo"] = it["titulo_original"]
             velho["_d"] = d
             candidatos.append(velho)
 
@@ -423,14 +479,9 @@ def coleta():
         vistos_u.add(it["url"])
         unicos.append(it)
     unicos.sort(key=lambda x: x["_d"], reverse=True)
-    n_int, dosados = 0, []
-    for it in unicos:
-        if it["pais"] == "INT":
-            n_int += 1
-            if n_int > MAX_INT:
-                continue
-        dosados.append(it)
-    unicos = dosados
+    por_nome = {f["nome"]: f for f in cfg.get("fontes", [])}
+    mundo = ordena_mundo([x for x in unicos if x["pais"] == "INT"], por_nome, agora)[:MAX_INT]
+    unicos = [x for x in unicos if x["pais"] != "INT"]
     final = unicos[:MAX_ITENS]
     # reserva até 8 vagas para conteúdo livre (CC BY 4.0, ex.: Agência Brasil) dos 21 dias,
     # que senão some atrás do volume dos sites de carro
@@ -443,22 +494,9 @@ def coleta():
                 break
     final.sort(key=lambda x: x["_d"], reverse=True)
 
-    trad = Tradutor()
+    final += mundo          # Brasil por data; mundo por relevância
     for it in final:
-        if it["pais"] == "INT" and not it.get("traduzido"):
-            t, ok = trad.traduz(it["url"], it["titulo"])
-            if ok:
-                it["titulo_original"] = it["titulo"]
-                it["titulo"] = t
-                it["traduzido"] = True
-        del it["_d"]
-    trad.salva(urls_vivas)
-    # só publica em português: o que não foi traduzido fica para a próxima rodada
-    espera = sum(1 for x in final if x["pais"] == "INT" and not x["traduzido"])
-    final = [x for x in final if x["pais"] != "INT" or x["traduzido"]]
-    log("aguardando tradução: %d" % espera)
-    log("traduções: %d novas, %d do cache%s" % (trad.feitas, trad.do_cache,
-                                                 " (serviço bloqueado nesta rodada)" if trad.bloqueado else ""))
+        it.pop("_d", None)
 
     saida = {"gerado": agora.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
              "itens": final}
