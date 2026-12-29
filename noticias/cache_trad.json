@@ -119,9 +119,17 @@
 "o": "Chevy’s bigger electric SUV could be running out of time",
 "t": "O maior SUV elétrico da Chevrolet pode estar ficando sem tempo"
 },
+"https://electrek.co/2026/12/28/genesis-gv70-ev-beats-epa-range-can-it-keep-up-with-luxury-rivals/": {
+"o": "The Genesis GV70 EV beat its EPA range, but how does it fare against luxury rivals?",
+"t": "O Genesis GV70 EV superou sua autonomia estimada pela EPA, mas como se sai em comparação com seus concorrentes de luxo?"
+},
 "https://electrek.co/2026/12/28/hyundai-ioniq-9-60k-starting-price-fanciest-trim-costs-less/": {
 "o": "The Hyundai IONIQ 9 keeps its $60K starting price, but its fanciest trim costs less",
 "t": "O Hyundai IONIQ 9 mantém seu preço inicial de US$ 60 mil, mas sua versão mais sofisticada custa menos"
+},
+"https://electrek.co/2026/12/28/patent-drawings-may-show-the-next-ferrari-ev-and-it-is-nothing-like-the-luce/": {
+"o": "Patent drawings may show the next Ferrari EV – and it is NOTHING like the Luce",
+"t": "Desenhos de patente podem mostrar o próximo veículo elétrico da Ferrari – e ele NÃO SE PARECE EM NADA com o Luce"
 },
 "https://electrek.co/2026/12/28/tesla-ai4-self-driving-computer-backup-patents/": {
 "o": "Tesla still doesn’t know how much compute self-driving needs",
@@ -319,13 +327,13 @@
 "o": "The AWD Version of the New Mercedes-Benz CLA Hybrid Will Arrive in Mid-2027",
 "t": "A versão AWD do novo Mercedes-Benz CLA Hybrid chegará em meados de 2027"
 },
+"https://www.caranddriver.com/news/a74805967/toyota-solid-state-batteries-on-track-2027-2028/": {
+"o": "Toyota Plans to Start Producing Solid-State Batteries as Soon as 2027",
+"t": "A Toyota planeja começar a produzir baterias de estado sólido já em 2027"
+},
 "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/": {
 "o": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up",
 "t": "Testado: o Subaru Forester Wilderness Hybrid 2027 é uma combinação bem-sucedida"
-},
-"https://www.caranddriver.com/reviews/a74698890/2027-audi-q9-test/": {
-"o": "Tested: The 2027 Audi Q9 Goes Big",
-"t": "Testado: o Audi Q9 2027 chega em grande estilo"
 },
 "https://www.caranddriver.com/reviews/a74711191/1977-buick-lesabre-sport-coupe-archive-test/": {
 "o": "Test: 1977 Buick LeSabre Sport Coupe Doesn’t Beat Around the Bush",
@@ -350,14 +358,6 @@
 "https://www.carscoops.com/2346422/mansory-lamborghini-temerario/": {
 "o": "Mansory's Lamborghini Temerario Is Like An SV, But Way Tackier",
 "t": "O Lamborghini Temerario da Mansory é como um SV, mas muito mais cafona"
-},
-"https://www.carscoops.com/2351674/downsides-nitrogen-filled-tires/": {
-"o": "3 Downsides Of Nitrogen-Filled Tires That Are Easy To Overlook",
-"t": "3 desvantagens dos pneus cheios de nitrogênio que são fáceis de ignorar"
-},
-"https://www.carscoops.com/2351675/toyota-land-cruisers-expensive-alternatives-cheaper/": {
-"o": "Toyota Land Cruisers Are Expensive, But These Alternatives Cost Much Less",
-"t": "Os Toyota Land Cruisers são caros, mas essas alternativas custam muito menos"
 },
 "https://www.carscoops.com/2351694/2027-nissan-leaf-higher-price-lower-range/": {
 "o": "Nissan Just Killed Its Cheapest And Longest-Range Leaf",
@@ -399,6 +399,10 @@
 "o": "Why The Ford Mustang Shelby GT350's Flat-Plane Voodoo V8 Has A Reputation For Engine Failure",
 "t": "Por que o V8 Voodoo de plano reto do Ford Mustang Shelby GT350 tem a reputação de ter problemas no motor"
 },
+"https://www.carscoops.com/2353920/m55-rs-type-b-dodge-challenger-clone/": {
+"o": "Only 10 Drivers Will Get This Manual Honda Civic In A Blacked-Out Dodge Challenger Suit",
+"t": "Apenas 10 motoristas terão este Honda Civic manual com visual de Dodge Challenger escurecido"
+},
 "https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/": {
 "o": "Zeekr's New 009 Has Real Diamonds And Jades",
 "t": "O novo 009 da Zeekr tem diamantes e jades de verdade"
@@ -423,6 +427,10 @@
 "o": "Deadly Gases Could Seep Into Ford Escape And Bronco Sport, Even As They're Being Driven",
 "t": "Gases letais podem se infiltrar no Ford Escape e no Bronco Sport, mesmo enquanto estão sendo dirigidos"
 },
+"https://www.carscoops.com/2358427/porsche-918-carrera-gt-959-auction/": {
+"o": "This Trio Of Porsche Halo Cars Are A Little Late For Halloween",
+"t": "Este trio de carros icônicos da Porsche chegou um pouco tarde para o Halloween"
+},
 "https://www.motor1.com/news/819816/nissan-skyline-coupe-rendering/": {
 "o": "This Is The Nissan Skyline Coupe Fans Actually Want",
 "t": "Este é o Nissan Skyline Coupé que os fãs realmente querem"
@@ -438,10 +446,6 @@
 "https://www.motor1.com/news/820026/corvair-flat-six-teardown/": {
 "o": "He Bought A 60-Year-Old Chevy Engine For $100. What He Found Inside Was Wild",
 "t": "Ele comprou um motor de Chevy de 60 anos por US$ 100. O que ele encontrou dentro foi inacreditável"
-},
-"https://www.motor1.com/news/820057/cadillac-escalade-sxr-power/": {
-"o": "This 1,000-HP Supercharged Cadillac Escalade Is Limited To Just 50 Units",
-"t": "Este Cadillac Escalade superalimentado de 1.000 cv é limitado a apenas 50 unidades"
 },
 "https://www.motor1.com/news/820060/1981-chevrolet-corvette-restoration/": {
 "o": "Mom Surprises Son With Dream Corvette Cleaned After Years",
