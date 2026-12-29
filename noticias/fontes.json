@@ -174,6 +174,114 @@
       "max_itens": 5,
       "ativo": false,
       "nota": "nhtsa.gov responde 403 (Akamai) a acesso automatizado em 21/12/2026; Autoblog (403) e Mobiauto (sem RSS) também descartados."
+    },
+    {
+      "nome": "InsideEVs Brasil",
+      "url": "https://insideevs.uol.com.br/rss/news/all/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 10,
+      "ativo": true
+    },
+    {
+      "nome": "InfoMoney",
+      "url": "https://www.infomoney.com.br/tudo-sobre/carros/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 8,
+      "ativo": true,
+      "filtro": "auto"
+    },
+    {
+      "nome": "Folha Mercado",
+      "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true,
+      "filtro": "auto"
+    },
+    {
+      "nome": "g1 Economia",
+      "url": "https://g1.globo.com/rss/g1/economia/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true,
+      "filtro": "auto"
+    },
+    {
+      "nome": "Exame",
+      "url": "https://exame.com/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 5,
+      "ativo": true,
+      "filtro": "auto"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/carros-e-tecnologia/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 6,
+      "ativo": true,
+      "filtro": "auto"
+    },
+    {
+      "nome": "Agência Senado",
+      "url": "https://www12.senado.leg.br/noticias/feed/todasnoticias/RSS",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 5,
+      "ativo": true,
+      "filtro": "auto",
+      "excluir": "^audio|^video|veiculos do legislativo|veiculos de comunicacao|\\bposse\\b"
+    },
+    {
+      "nome": "Câmara dos Deputados",
+      "url": "https://www.camara.leg.br/noticias/rss/ultimas-noticias",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 5,
+      "ativo": true,
+      "filtro": "auto",
+      "excluir": "^audio|^video|veiculos do legislativo|veiculos de comunicacao|\\bposse\\b"
+    },
+    {
+      "nome": "Portal do Trânsito",
+      "url": "https://www.portaldotransito.com.br/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 8,
+      "ativo": true
+    },
+    {
+      "nome": "ABVE",
+      "url": "https://abve.org.br/feed/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 4,
+      "ativo": true
+    },
+    {
+      "nome": "Motorsport Brasil",
+      "url": "https://motorsport.uol.com.br/rss/f1/news/",
+      "tipo": "rss",
+      "pais": "BR",
+      "licenca": "link",
+      "max_itens": 8,
+      "ativo": true
     }
   ]
 }

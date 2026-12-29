@@ -30,7 +30,8 @@ ARQ_SAIDA = os.path.join(AQUI, "noticias.json")
 ARQ_CACHE = os.path.join(AQUI, "cache_trad.json")
 
 TIMEOUT = 15
-MAX_ITENS = 80
+MAX_ITENS = 160
+MAX_INT = 45                 # teto de itens internacionais, para o Brasil não sumir
 MAX_DIAS = 21
 MAX_RESUMO = 200
 MAX_RESUMO_CC = 300          # Agência Brasil (CC BY 4.0) pode um pouco mais
@@ -343,63 +344,70 @@ def coleta():
             log("FALHOU  %-22s %s  (%s)" % (nome, url, repr(e)[:120]))
             relatorio.append({"fonte": nome, "url": url, "ok": False, "erro": repr(e)[:200], "itens": 0})
             continue
-        filtro = f.get("filtro")
-        re_filtro = re.compile(FILTRO_AUTO if filtro == "auto" else filtro) if filtro else None
-        re_excl = re.compile(f["excluir"]) if f.get("excluir") else None
-        aceitos = []
-        for b in brutos:
-            titulo = limpa_html(b["titulo"])
-            link = (b["url"] or "").strip()
-            if not titulo or not link.startswith("http"):
-                continue
-            urls_vivas.add(link)
-            d = le_data(b["data"])
-            if d is None or d < limite or d > agora + dt.timedelta(hours=6):
-                continue
-            resumo_cheio = limpa_html(b["html"])
-            base = sem_acento(" ".join([titulo, resumo_cheio[:400], " ".join(b["cats"])]))
-            if re_patro.search(base) or re.search(r"/(publieditorial|patrocinado|sponsored|deals?|ofertas?|shopping)/", link, re.I):
-                continue
-            if re_filtro:
-                # fonte geral: palavra de carro no título, ou 2+ palavras distintas no começo do texto
-                no_titulo = re_filtro.search(sem_acento(titulo))
-                no_texto = {m.group(0) for m in re_filtro.finditer(sem_acento(resumo_cheio[:300]))}
-                if not no_titulo and len(no_texto) < 2:
+        try:
+            filtro = f.get("filtro")
+            re_filtro = re.compile(FILTRO_AUTO if filtro == "auto" else filtro) if filtro else None
+            re_excl = re.compile(f["excluir"]) if f.get("excluir") else None
+            aceitos = []
+            for b in brutos:
+                titulo = limpa_html(b["titulo"])
+                link = (b["url"] or "").strip()
+                if not titulo or not link.startswith("http"):
                     continue
-            if re_excl and re_excl.search(sem_acento(titulo + " " + " ".join(b["cats"]))):
-                continue
-            cc = f.get("licenca") == "CC BY 4.0"
-            resumo = corta(resumo_cheio, MAX_RESUMO_CC if cc else MAX_RESUMO)
-            if norm_titulo(resumo).startswith(norm_titulo(titulo)) and len(resumo) <= len(titulo) + 5:
-                resumo = ""
-            aceitos.append({
-                "id": id_de(link),
-                "titulo": titulo,
-                "resumo": resumo,
-                "url": link,
-                "fonte": nome,
-                "pais": f.get("pais", "BR"),
-                "data": d.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-                "licenca": "CC BY 4.0" if cc else "link",
-                "imagem": b["imagem"] or None,
-                "traduzido": False,
-                "_d": d,
-            })
-        aceitos.sort(key=lambda x: x["_d"], reverse=True)
-        aceitos = aceitos[: int(f.get("max_itens", 10))]
-        log("ok      %-22s %3d no feed -> %2d aceitos  %s" % (nome, len(brutos), len(aceitos), url))
-        relatorio.append({"fonte": nome, "url": url, "ok": True, "no_feed": len(brutos), "itens": len(aceitos)})
-        candidatos.extend(aceitos)
+                urls_vivas.add(link)
+                d = le_data(b["data"])
+                if d is None or d < limite or d > agora + dt.timedelta(hours=6):
+                    continue
+                resumo_cheio = limpa_html(b["html"])
+                base = sem_acento(" ".join([titulo, resumo_cheio[:400], " ".join(b["cats"])]))
+                if re_patro.search(base) or re.search(r"/(publieditorial|patrocinado|sponsored|deals?|ofertas?|shopping)/", link, re.I):
+                    continue
+                if re_filtro:
+                    # fonte geral: palavra de carro no título, ou 2+ palavras distintas no começo do texto
+                    no_titulo = re_filtro.search(sem_acento(titulo))
+                    no_texto = {m.group(0) for m in re_filtro.finditer(sem_acento(resumo_cheio[:300]))}
+                    if not no_titulo and len(no_texto) < 2:
+                        continue
+                if re_excl and re_excl.search(sem_acento(titulo + " " + " ".join(b["cats"]))):
+                    continue
+                cc = f.get("licenca") == "CC BY 4.0"
+                resumo = corta(resumo_cheio, MAX_RESUMO_CC if cc else MAX_RESUMO)
+                if norm_titulo(resumo).startswith(norm_titulo(titulo)) and len(resumo) <= len(titulo) + 5:
+                    resumo = ""
+                aceitos.append({
+                    "id": id_de(link),
+                    "titulo": titulo,
+                    "resumo": resumo,
+                    "url": link,
+                    "fonte": nome,
+                    "pais": f.get("pais", "BR"),
+                    "data": d.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+                    "licenca": "CC BY 4.0" if cc else "link",
+                    "imagem": b["imagem"] or None,
+                    "traduzido": False,
+                    "_d": d,
+                })
+            aceitos.sort(key=lambda x: x["_d"], reverse=True)
+            aceitos = aceitos[: int(f.get("max_itens", 10))]
+            log("ok      %-22s %3d no feed -> %2d aceitos  %s" % (nome, len(brutos), len(aceitos), url))
+            relatorio.append({"fonte": nome, "url": url, "ok": True, "no_feed": len(brutos), "itens": len(aceitos)})
+            candidatos.extend(aceitos)
+        except Exception as e:  # noqa: BLE001  item estranho numa fonte não derruba as outras
+            log("FALHOU  %-22s %s  (%s)" % (nome, url, repr(e)[:120]))
+            relatorio.append({"fonte": nome, "url": url, "ok": False, "erro": repr(e)[:200], "itens": 0})
 
     # mantém itens da rodada anterior ainda dentro de 21 dias (feeds só mostram os últimos N),
     # desde que a fonte continue ativa e o item não tenha voltado nesta rodada
     antigo = carrega_json(ARQ_SAIDA, {})
     ativas = {f["nome"] for f in cfg.get("fontes", []) if f.get("ativo", True)}
+    excl_por_fonte = {f["nome"]: re.compile(f["excluir"]) for f in cfg.get("fontes", []) if f.get("excluir")}
     urls_novas = {c["url"] for c in candidatos}
     for it in antigo.get("itens", []):
         d = le_data(it.get("data"))
         if d and d >= limite and it.get("fonte") in ativas and it.get("url") not in urls_novas \
-                and not re_patro.search(sem_acento(it.get("titulo", ""))):
+                and not re_patro.search(sem_acento(it.get("titulo", ""))) \
+                and not (it["fonte"] in excl_por_fonte
+                         and excl_por_fonte[it["fonte"]].search(sem_acento(it.get("titulo", "")).lower())):
             velho = dict(it)
             velho["_d"] = d
             candidatos.append(velho)
@@ -415,6 +423,14 @@ def coleta():
         vistos_u.add(it["url"])
         unicos.append(it)
     unicos.sort(key=lambda x: x["_d"], reverse=True)
+    n_int, dosados = 0, []
+    for it in unicos:
+        if it["pais"] == "INT":
+            n_int += 1
+            if n_int > MAX_INT:
+                continue
+        dosados.append(it)
+    unicos = dosados
     final = unicos[:MAX_ITENS]
     # reserva até 8 vagas para conteúdo livre (CC BY 4.0, ex.: Agência Brasil) dos 21 dias,
     # que senão some atrás do volume dos sites de carro
